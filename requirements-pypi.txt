@@ -1,0 +1,6 @@
+anndata==0.12.19
+numpy==2.4.6
+pandas==2.3.3
+scanpy==1.11.5
+scikit-learn==1.9.0
+threadpoolctl==3.6.0

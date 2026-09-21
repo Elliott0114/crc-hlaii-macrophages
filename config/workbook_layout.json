@@ -1,0 +1,1360 @@
+{
+  "01_Resources": {
+    "title": "Data resources and analysis populations",
+    "blocks": [
+      {
+        "id": "D01",
+        "title_row": 4,
+        "title": "Dataset D01. Data resources, study roles and access information",
+        "note": null,
+        "header_row": 7,
+        "headers": [
+          "Resource",
+          "Number included",
+          "Unit of observation",
+          "Role",
+          "Comparison",
+          "Measurement",
+          "Source family",
+          "Source URL"
+        ],
+        "n_rows": 12
+      },
+      {
+        "id": "D02",
+        "title_row": 23,
+        "title": "Dataset D02. Source studies and nested patient counts",
+        "note": "Estimates are tumour-minus-normal differences in SPP1 detection probability (0–1 scale). The patient sets defined by sequencing depth and shared-state coverage are nested.",
+        "header_row": 26,
+        "headers": [
+          "Study",
+          "Cohort",
+          "Primary tumour–normal pairs (n)",
+          "SPP1 detection difference",
+          "95% CI, lower",
+          "95% CI, upper",
+          "Pairs meeting myeloid depth criteria (n)",
+          "Pairs meeting macrophage depth criteria (n)",
+          "Pairs meeting shared-state criteria (n)",
+          "DOI",
+          "PubMed ID"
+        ],
+        "n_rows": 10
+      },
+      {
+        "id": "D03",
+        "title_row": 40,
+        "title": "Dataset D03. Study datasets with a common source",
+        "note": null,
+        "header_row": 43,
+        "headers": [
+          "Source study or dataset",
+          "Related datasets and analyses"
+        ],
+        "n_rows": 11
+      },
+      {
+        "id": "D04",
+        "title_row": 58,
+        "title": "Dataset D04. Additional Atlas studies included in RNA analysis",
+        "note": null,
+        "header_row": 61,
+        "headers": [
+          "Study identifier",
+          "Patients (n)",
+          "Cells (n)",
+          "DOI"
+        ],
+        "n_rows": 5
+      },
+      {
+        "id": "D05",
+        "title_row": 70,
+        "title": "Dataset D05. Availability of samples in additional Atlas studies",
+        "note": null,
+        "header_row": 73,
+        "headers": [
+          "Study identifier",
+          "Patients (n)",
+          "Cells (n)",
+          "DOI"
+        ],
+        "n_rows": 7
+      }
+    ]
+  },
+  "02_Paired_tissue": {
+    "title": "Paired tumour–normal results",
+    "blocks": [
+      {
+        "id": "D06",
+        "title_row": 4,
+        "title": "Dataset D06. Paired macrophage detection and abundance summaries",
+        "note": null,
+        "header_row": 7,
+        "headers": [
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Studies (n)",
+          "Estimate",
+          "95% CI, lower",
+          "95% CI, upper",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Holm-adjusted P value (3)",
+          "Expression scale"
+        ],
+        "n_rows": 6
+      },
+      {
+        "id": "D07",
+        "title_row": 17,
+        "title": "Dataset D07. SPP1 detection differences by study and cohort",
+        "note": "Tumour-minus-normal differences in SPP1 detection probability (0–1 scale). Discovery and external studies are identified in the Cohort column.",
+        "header_row": 20,
+        "headers": [
+          "Study",
+          "Cohort",
+          "Pairs (n)",
+          "SPP1 detection difference",
+          "95% CI, lower",
+          "95% CI, upper"
+        ],
+        "n_rows": 13
+      },
+      {
+        "id": "D08",
+        "title_row": 37,
+        "title": "Dataset D08. Coarse-lineage decomposition of paired tissue differences",
+        "note": null,
+        "header_row": 40,
+        "headers": [
+          "Analysis method",
+          "Grouping",
+          "Expression measure",
+          "Members",
+          "Component",
+          "Pairs (n)",
+          "Studies (n)",
+          "Estimate with equal study weights",
+          "Hierarchical-bootstrap 95% CI, lower",
+          "Hierarchical-bootstrap 95% CI, upper",
+          "Exact study-level sign-flip P value",
+          "Positive studies (n)",
+          "Negative studies (n)",
+          "Zero studies (n)",
+          "Study direction concordance",
+          "Studies in REML model (n)",
+          "REML estimate",
+          "REML 95% CI, lower",
+          "REML 95% CI, upper",
+          "REML P value",
+          "Prediction interval, lower",
+          "Prediction interval, upper",
+          "Between-study variance (τ²)",
+          "Heterogeneity (I², %)",
+          "FDR-adjusted P value (six tests)",
+          "Interval excludes zero",
+          "Meets study-level evidence criteria"
+        ],
+        "n_rows": 6
+      }
+    ]
+  },
+  "03_Cell_states": {
+    "title": "Macrophage states and shared-state coverage",
+    "blocks": [
+      {
+        "id": "D09",
+        "title_row": 4,
+        "title": "Dataset D09. Shared-state component estimates across analysis settings",
+        "note": "Components describe within-state expression, cell-state composition and their shared-state total; full-population differences use all eligible cells. Holm P values apply to the three within-state comparisons with four states and at least five cells per state and tissue. Other rows are sensitivity analyses.",
+        "header_row": 7,
+        "headers": [
+          "Cell states (n)",
+          "Minimum cells per state and tissue",
+          "Outcome or expression measure",
+          "Component",
+          "Patients (n)",
+          "Studies (n)",
+          "Estimate",
+          "95% CI, lower",
+          "95% CI, upper",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Holm-adjusted P value"
+        ],
+        "n_rows": 144
+      },
+      {
+        "id": "D10",
+        "title_row": 155,
+        "title": "Dataset D10. Patient coverage under shared-state inclusion rules",
+        "note": null,
+        "header_row": 158,
+        "headers": [
+          "Study identifier",
+          "Donor identifier",
+          "Cell states (n)",
+          "Minimum cells per state and tissue",
+          "States present in both tissues (n)",
+          "Non-tumour cells in shared states (proportion)",
+          "Tumour cells in shared states (proportion)",
+          "Meets inclusion criteria"
+        ],
+        "n_rows": 204
+      },
+      {
+        "id": "D11",
+        "title_row": 366,
+        "title": "Dataset D11. Cell-state estimates after omitting each study",
+        "note": "Within-state tumour-minus-normal differences in expected detection at 1,500 UMIs, with one study omitted at a time. The analysis uses four states and at least five cells per state and tissue.",
+        "header_row": 369,
+        "headers": [
+          "Outcome or expression measure",
+          "Omitted study",
+          "Patients (n)",
+          "Studies (n)",
+          "Estimate",
+          "95% CI, lower",
+          "95% CI, upper",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate"
+        ],
+        "n_rows": 27
+      }
+    ]
+  },
+  "04_RNA_results": {
+    "title": "Within-patient RNA results",
+    "blocks": [
+      {
+        "id": "D12",
+        "title_row": 4,
+        "title": "Dataset D12. Combined within-patient RNA correlations",
+        "note": "Holm correction is applied to seven HLA-II modules within each sample-type and target combination. Individual-transcript results are descriptive; their adjusted P-value cells are blank.",
+        "header_row": 7,
+        "headers": [
+          "Sample type",
+          "Outcome or expression measure",
+          "Target",
+          "Patients (n)",
+          "Studies (n)",
+          "Estimate (Fisher z)",
+          "95% CI, lower (Fisher z)",
+          "95% CI, upper (Fisher z)",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Spearman correlation (ρ)",
+          "95% CI for ρ, lower",
+          "95% CI for ρ, upper",
+          "Holm-adjusted P value (7 modules)"
+        ],
+        "n_rows": 136
+      },
+      {
+        "id": "D13",
+        "title_row": 147,
+        "title": "Dataset D13. Combined gene-set associations",
+        "note": null,
+        "header_row": 150,
+        "headers": [
+          "Gene set",
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Studies (n)",
+          "Estimate (Fisher z)",
+          "95% CI, lower (Fisher z)",
+          "95% CI, upper (Fisher z)",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Spearman correlation (ρ)",
+          "95% CI for ρ, lower",
+          "95% CI for ρ, upper",
+          "Holm-adjusted P value (eight gene-set comparisons)"
+        ],
+        "n_rows": 8
+      },
+      {
+        "id": "D14",
+        "title_row": 162,
+        "title": "Dataset D14. Gene-set associations by patient",
+        "note": null,
+        "header_row": 165,
+        "headers": [
+          "Study identifier",
+          "Donor identifier",
+          "Sample type",
+          "Cells (n)",
+          "Gene set",
+          "Outcome or expression measure",
+          "Spearman correlation (ρ)",
+          "Fisher z"
+        ],
+        "n_rows": 408
+      }
+    ]
+  },
+  "05_RNA_sensitivity": {
+    "title": "RNA sensitivity analyses",
+    "blocks": [
+      {
+        "id": "D15",
+        "title_row": 4,
+        "title": "Dataset D15. Joint SPP1 and CXCL9 RNA association summaries",
+        "note": "SPP1 and CXCL9 rows report their associations with HLA-II. The contrast is CXCL9 minus SPP1 on the Fisher-z scale. Back-transformed effects equal correlations for the association rows; the transformed contrast is not a correlation coefficient.",
+        "header_row": 7,
+        "headers": [
+          "Adjusted for cell state",
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Studies (n)",
+          "Estimate on analysis scale",
+          "95% CI on analysis scale, lower",
+          "95% CI on analysis scale, upper",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Effect on reporting scale",
+          "95% CI on reporting scale, lower",
+          "95% CI on reporting scale, upper"
+        ],
+        "n_rows": 6
+      },
+      {
+        "id": "D16",
+        "title_row": 17,
+        "title": "Dataset D16. RNA normalization, state adjustment and positive-cell sensitivities",
+        "note": "SPP1 and CXCL9 rows report their associations with HLA-II under each measurement and adjustment setting. The contrast is CXCL9 minus SPP1 on the Fisher-z scale; its tanh-transformed value is not a correlation coefficient.",
+        "header_row": 20,
+        "headers": [
+          "Expression scale",
+          "Adjusted for cell state",
+          "At least five positive cells required",
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Studies (n)",
+          "Estimate on analysis scale",
+          "95% CI on analysis scale, lower",
+          "95% CI on analysis scale, upper",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Effect on reporting scale",
+          "95% CI on reporting scale, lower",
+          "95% CI on reporting scale, upper"
+        ],
+        "n_rows": 36
+      },
+      {
+        "id": "D17",
+        "title_row": 60,
+        "title": "Dataset D17. Combined gene-set sensitivity analyses",
+        "note": null,
+        "header_row": 63,
+        "headers": [
+          "RNA measurement method",
+          "Gene set",
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Studies (n)",
+          "Estimate (Fisher z)",
+          "95% CI, lower (Fisher z)",
+          "95% CI, upper (Fisher z)",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Spearman correlation (ρ)",
+          "95% CI for ρ, lower",
+          "95% CI for ρ, upper"
+        ],
+        "n_rows": 56
+      },
+      {
+        "id": "D18",
+        "title_row": 123,
+        "title": "Dataset D18. Combined between-patient RNA associations",
+        "note": "Point estimates and confidence limits are on the correlation scale. Study estimates are combined on the Fisher-z scale and then back-transformed.",
+        "header_row": 126,
+        "headers": [
+          "Sample type",
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Studies (n)",
+          "Spearman correlation (ρ)",
+          "95% CI for ρ, lower",
+          "95% CI for ρ, upper",
+          "Estimator"
+        ],
+        "n_rows": 14
+      },
+      {
+        "id": "D19",
+        "title_row": 144,
+        "title": "Dataset D19. SPP1 detection thresholds in non-tumour tissue",
+        "note": "Tumour-minus-non-tumour differences are calculated on the Fisher-z scale using matched patients. The displayed tissue correlations are back-transformed study-weighted estimates.",
+        "header_row": 147,
+        "headers": [
+          "Outcome or expression measure",
+          "Minimum positive cells per tissue (n)",
+          "Non-tumour correlation (ρ)",
+          "Tumour correlation (ρ)",
+          "Patients (n)",
+          "Studies (n)",
+          "Tumour − non-tumour difference (Fisher z)",
+          "95% CI for Fisher-z difference, lower",
+          "95% CI for Fisher-z difference, upper",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Holm-adjusted P value (7 modules)"
+        ],
+        "n_rows": 21
+      },
+      {
+        "id": "D20",
+        "title_row": 172,
+        "title": "Dataset D20. Combined paired tumour–normal RNA associations",
+        "note": "Differences and their confidence limits are on the Fisher-z scale (tumour minus non-tumour), using patients with measurable correlations in both tissues.",
+        "header_row": 175,
+        "headers": [
+          "Outcome or expression measure",
+          "Target",
+          "Patients (n)",
+          "Studies (n)",
+          "Tumour − non-tumour difference (Fisher z)",
+          "95% CI for Fisher-z difference, lower",
+          "95% CI for Fisher-z difference, upper",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Matched non-tumour correlation (ρ)",
+          "Matched tumour correlation (ρ)"
+        ],
+        "n_rows": 68
+      }
+    ]
+  },
+  "06_Additional_RNA": {
+    "title": "RNA results from additional studies",
+    "blocks": [
+      {
+        "id": "D21",
+        "title_row": 4,
+        "title": "Dataset D21. Combined RNA associations in additional studies",
+        "note": null,
+        "header_row": 7,
+        "headers": [
+          "Target",
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Studies (n)",
+          "Estimate (Fisher z)",
+          "95% CI, lower (Fisher z)",
+          "95% CI, upper (Fisher z)",
+          "Study-level sign-flip P value",
+          "Studies with positive estimates (n)",
+          "Studies with negative estimates (n)",
+          "Lowest study estimate",
+          "Highest study estimate",
+          "Spearman correlation (ρ)",
+          "95% CI for ρ, lower",
+          "95% CI for ρ, upper",
+          "Holm-adjusted P value (six tests)"
+        ],
+        "n_rows": 6
+      },
+      {
+        "id": "D22",
+        "title_row": 17,
+        "title": "Dataset D22. RNA associations by additional study",
+        "note": null,
+        "header_row": 20,
+        "headers": [
+          "Study identifier",
+          "Target",
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Mean Fisher z"
+        ],
+        "n_rows": 30
+      }
+    ]
+  },
+  "07_RNA_matching": {
+    "title": "Matched-cell measurements and RNA results",
+    "blocks": [
+      {
+        "id": "D23",
+        "title_row": 4,
+        "title": "Dataset D23. RNA covariates with no within-patient variation",
+        "note": null,
+        "header_row": 7,
+        "headers": [
+          "Study identifier",
+          "Donor identifier",
+          "Cells (n)",
+          "Constant SPP1",
+          "Constant CXCL9",
+          "Constant depth"
+        ],
+        "n_rows": 51
+      },
+      {
+        "id": "D24",
+        "title_row": 62,
+        "title": "Dataset D24. Patients and cells included in RNA matching analyses",
+        "note": null,
+        "header_row": 65,
+        "headers": [
+          "Study identifier",
+          "Donor identifier",
+          "Gene set",
+          "Cells (n)",
+          "SPP1-positive cells (n)",
+          "Analysis",
+          "Lower expression cutpoint",
+          "Upper expression cutpoint",
+          "Cells meeting analysis criteria (n)",
+          "Pairs (n)",
+          "Meets inclusion criteria",
+          "Lower-expression candidates (n)",
+          "Higher-expression candidates (n)",
+          "Cells excluded for overlapping ties (n)"
+        ],
+        "n_rows": 204
+      },
+      {
+        "id": "D25",
+        "title_row": 273,
+        "title": "Dataset D25. Covariate balance before and after cell matching",
+        "note": null,
+        "header_row": 276,
+        "headers": [
+          "Study identifier",
+          "Donor identifier",
+          "Gene set",
+          "Covariate",
+          "Meets inclusion criteria",
+          "Pairs (n)",
+          "Before standardized rank difference",
+          "After standardized rank difference",
+          "Largest pair difference"
+        ],
+        "n_rows": 306
+      },
+      {
+        "id": "D26",
+        "title_row": 586,
+        "title": "Dataset D26. Higher-SPP1 and matched RNA associations by patient",
+        "note": "Higher-SPP1 analyses use Fisher z for analysis and correlation (ρ) for reporting. Matched-cell analyses use the high-minus-low mean HLA-II percentile-rank difference (0–1 scale) in both effect columns.",
+        "header_row": 589,
+        "headers": [
+          "Study identifier",
+          "Donor identifier",
+          "Gene set",
+          "Outcome or expression measure",
+          "Analysis",
+          "Cells (n)",
+          "Pairs (n)",
+          "Effect on analysis scale",
+          "Effect on reporting scale"
+        ],
+        "n_rows": 342
+      },
+      {
+        "id": "D27",
+        "title_row": 935,
+        "title": "Dataset D27. Combined higher-SPP1 and matched RNA associations",
+        "note": "Higher-SPP1 rows report correlations; matched-cell rows report high-minus-low mean HLA-II percentile-rank differences (0–1 scale). All eight comparisons share one Holm correction.",
+        "header_row": 938,
+        "headers": [
+          "Analysis",
+          "Gene set",
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Studies (n)",
+          "Effect estimate (see note)",
+          "95% CI, lower",
+          "95% CI, upper",
+          "P value",
+          "Groups with positive estimates (n)",
+          "Groups with negative estimates (n)",
+          "Holm-adjusted P value"
+        ],
+        "n_rows": 8
+      }
+    ]
+  },
+  "08_Protein_measurements": {
+    "title": "Macrophage identification and protein measurements",
+    "blocks": [
+      {
+        "id": "D28",
+        "title_row": 4,
+        "title": "Dataset D28. Lineage-marker rules for macrophage identification",
+        "note": null,
+        "header_row": 7,
+        "headers": [
+          "Region",
+          "Patient identifier",
+          "Cells (n)",
+          "Macrophages identified by gating (n)",
+          "Rule"
+        ],
+        "n_rows": 21
+      },
+      {
+        "id": "D29",
+        "title_row": 32,
+        "title": "Dataset D29. Performance of the classifier excluding SPP1 and HLA-DR",
+        "note": "Performance is measured with each patient held out of training. The classifier excludes SPP1 and HLA-DR features and withholds SPP1-labelled macrophages from training.",
+        "header_row": 35,
+        "headers": [
+          "Patient identifier",
+          "Reference cells (n)",
+          "Macro-averaged balanced accuracy",
+          "Fraction assigned a cell type"
+        ],
+        "n_rows": 17
+      },
+      {
+        "id": "D30",
+        "title_row": 56,
+        "title": "Dataset D30. Classification of SPP1 macrophages excluded from training",
+        "note": null,
+        "header_row": 59,
+        "headers": [
+          "Patient identifier",
+          "Epithelial",
+          "Fibroblast",
+          "Macrophage",
+          "Other",
+          "Unassigned",
+          "Total",
+          "Proportion: Macrophage",
+          "Proportion: Unassigned",
+          "Proportion: Epithelial",
+          "Proportion: Fibroblast",
+          "Proportion: Other"
+        ],
+        "n_rows": 14
+      },
+      {
+        "id": "D31",
+        "title_row": 77,
+        "title": "Dataset D31. Performance of the classifier excluding FOLR2, SPP1 and HLA-DR",
+        "note": "Performance is measured with each patient held out of training. FOLR2, SPP1 and HLA-DR features, and FOLR2- and SPP1-labelled macrophage training populations, are excluded.",
+        "header_row": 80,
+        "headers": [
+          "Patient identifier",
+          "Training cells (n)",
+          "Test reference cells (n)",
+          "Balanced accuracy",
+          "Excluded cell types present in training (n)",
+          "Test-patient cells present in training (n)"
+        ],
+        "n_rows": 17
+      },
+      {
+        "id": "D32",
+        "title_row": 101,
+        "title": "Dataset D32. FOLR2 protein variation by tissue region",
+        "note": null,
+        "header_row": 104,
+        "headers": [
+          "Region",
+          "Patient identifier",
+          "Site",
+          "Cells (n)",
+          "Cells with finite measurements (n)",
+          "Distinct measured values (n)",
+          "Minimum",
+          "25th percentile",
+          "Median",
+          "75th percentile",
+          "Maximum"
+        ],
+        "n_rows": 21
+      },
+      {
+        "id": "D33",
+        "title_row": 129,
+        "title": "Dataset D33. Classification of macrophage types excluded from training",
+        "note": null,
+        "header_row": 132,
+        "headers": [
+          "Patient identifier",
+          "Author cell type",
+          "Predicted cell type",
+          "Cells (n)"
+        ],
+        "n_rows": 130
+      }
+    ]
+  },
+  "09_Protein_results": {
+    "title": "Direct and adjusted protein associations",
+    "blocks": [
+      {
+        "id": "D34",
+        "title_row": 4,
+        "title": "Dataset D34. Direct protein association sensitivities",
+        "note": "Correlation analyses use Fisher z for analysis and back-transformed correlations for reporting. The quartile comparison uses a rank difference in both sets of effect and interval columns.",
+        "header_row": 7,
+        "headers": [
+          "Analysis method",
+          "Effect scale",
+          "Patients (n)",
+          "Estimate on analysis scale",
+          "95% CI on analysis scale, lower",
+          "95% CI on analysis scale, upper",
+          "90% CI on analysis scale, lower",
+          "90% CI on analysis scale, upper",
+          "Effect on reporting scale",
+          "95% CI on reporting scale, lower",
+          "95% CI on reporting scale, upper",
+          "90% CI on reporting scale, lower",
+          "90% CI on reporting scale, upper",
+          "Sign-flip P value"
+        ],
+        "n_rows": 8
+      },
+      {
+        "id": "D35",
+        "title_row": 19,
+        "title": "Dataset D35. Combined protein correlations",
+        "note": null,
+        "header_row": 22,
+        "headers": [
+          "Cell identification method",
+          "Adjustment variables",
+          "Analysis method",
+          "Effect scale",
+          "Patients (n)",
+          "Estimate (Fisher z)",
+          "95% CI, lower",
+          "95% CI, upper",
+          "90% CI, lower",
+          "90% CI, upper",
+          "Correlation after inverse Fisher transformation",
+          "95% CI for correlation, lower",
+          "95% CI for correlation, upper",
+          "90% CI for correlation, lower",
+          "90% CI for correlation, upper",
+          "Sign-flip P value"
+        ],
+        "n_rows": 9
+      },
+      {
+        "id": "D36",
+        "title_row": 35,
+        "title": "Dataset D36. Combined protein-adjusted associations",
+        "note": "Combined partial correlations and confidence limits are on the correlation scale. Models include the mean rank of panel proteins other than FOLR2, SPP1 and HLA-DR, and its square.",
+        "header_row": 38,
+        "headers": [
+          "Cell identification method",
+          "Relation",
+          "Patients (n)",
+          "Patient groups (n)",
+          "Combined correlation (ρ)",
+          "95% CI, lower",
+          "95% CI, upper",
+          "P value",
+          "Groups with positive estimates (n)",
+          "Groups with negative estimates (n)"
+        ],
+        "n_rows": 9
+      }
+    ]
+  },
+  "10_Spatial_results": {
+    "title": "Combined spatial protein results",
+    "blocks": [
+      {
+        "id": "D37",
+        "title_row": 4,
+        "title": "Dataset D37. Combined spatial protein associations",
+        "note": "Combined partial correlations and confidence limits are on the correlation scale. Holm P values are provided for the six designated spatial comparisons; other models are sensitivity analyses. Regions are averaged within patients before patients receive equal weight.",
+        "header_row": 7,
+        "headers": [
+          "Cell identification method",
+          "Relation",
+          "Adjustment variables",
+          "Site",
+          "Patients (n)",
+          "Patient groups (n)",
+          "Combined correlation (ρ)",
+          "95% CI, lower",
+          "95% CI, upper",
+          "P value",
+          "Groups with positive estimates (n)",
+          "Groups with negative estimates (n)",
+          "Holm-adjusted P value",
+          "Included in the six-comparison spatial test family"
+        ],
+        "n_rows": 624
+      }
+    ]
+  },
+  "11_Spatial_sensitivity": {
+    "title": "Spatial sensitivity analyses and tissue coverage",
+    "blocks": [
+      {
+        "id": "D38",
+        "title_row": 4,
+        "title": "Dataset D38. Combined results for alternative T-cell measurements",
+        "note": null,
+        "header_row": 7,
+        "headers": [
+          "Subset",
+          "Exposure",
+          "Adjustment variables",
+          "Analysis method",
+          "Effect scale",
+          "Patients (n)",
+          "Estimate (Fisher z)",
+          "95% CI, lower",
+          "95% CI, upper",
+          "90% CI, lower",
+          "90% CI, upper",
+          "Correlation after inverse Fisher transformation",
+          "95% CI for correlation, lower",
+          "95% CI for correlation, upper",
+          "90% CI for correlation, lower",
+          "90% CI for correlation, upper",
+          "Sign-flip P value"
+        ],
+        "n_rows": 8
+      },
+      {
+        "id": "D39",
+        "title_row": 19,
+        "title": "Dataset D39. Combined protein and neighbourhood associations",
+        "note": "The two-comparison Holm correction applies to the designated 20-neighbour T-cell and epithelial analyses. Other rows describe sensitivity to cell identification, covariates or neighbourhood size.",
+        "header_row": 22,
+        "headers": [
+          "Cell identification method",
+          "Adjustment variables",
+          "Neighbours (n)",
+          "Neighbourhood cell type",
+          "Analysis method",
+          "Effect scale",
+          "Patients (n)",
+          "Estimate (Fisher z)",
+          "95% CI, lower",
+          "95% CI, upper",
+          "90% CI, lower",
+          "90% CI, upper",
+          "Correlation after inverse Fisher transformation",
+          "95% CI for correlation, lower",
+          "95% CI for correlation, upper",
+          "90% CI for correlation, lower",
+          "90% CI for correlation, upper",
+          "Sign-flip P value",
+          "Holm-adjusted P value (two neighborhoods)"
+        ],
+        "n_rows": 54
+      },
+      {
+        "id": "D40",
+        "title_row": 80,
+        "title": "Dataset D40. Spatial associations after omitting each patient",
+        "note": null,
+        "header_row": 83,
+        "headers": [
+          "Neighbourhood cell type",
+          "Omitted patient",
+          "Analysis method",
+          "Effect scale",
+          "Patients (n)",
+          "Estimate (Fisher z)",
+          "95% CI, lower",
+          "95% CI, upper",
+          "90% CI, lower",
+          "90% CI, upper",
+          "Correlation after inverse Fisher transformation",
+          "95% CI for correlation, lower",
+          "95% CI for correlation, upper",
+          "90% CI for correlation, lower",
+          "90% CI for correlation, upper",
+          "Sign-flip P value"
+        ],
+        "n_rows": 28
+      },
+      {
+        "id": "D41",
+        "title_row": 115,
+        "title": "Dataset D41. Cells retained after spatial-block adjustment",
+        "note": null,
+        "header_row": 118,
+        "headers": [
+          "Region",
+          "Patient identifier",
+          "Site",
+          "Cell identification method",
+          "Grid",
+          "Cells before spatial filtering (n)",
+          "Cells after spatial filtering (n)",
+          "Blocks (n)"
+        ],
+        "n_rows": 336
+      },
+      {
+        "id": "D42",
+        "title_row": 458,
+        "title": "Dataset D42. Protein markers of T-cell labels",
+        "note": null,
+        "header_row": 461,
+        "headers": [
+          "Region",
+          "Label",
+          "Marker",
+          "Cells (n)",
+          "Mean marker rank"
+        ],
+        "n_rows": 252
+      }
+    ]
+  },
+  "12_Spatial_patients": {
+    "title": "Patient-level spatial measurements",
+    "blocks": [
+      {
+        "id": "D43",
+        "title_row": 4,
+        "title": "Dataset D43. Spatial protein associations by patient",
+        "note": "Region Fisher-z estimates are averaged within each patient and back-transformed to correlations. Models pool tumour centres and invasive fronts and adjust for SPP1, with or without total local T-cell proportion. Site-specific and spatial-grid results are in the Spatial_results worksheet.",
+        "header_row": 7,
+        "headers": [
+          "Patient identifier",
+          "Patient mean Fisher z",
+          "Regions (n)",
+          "Cells (n)",
+          "Patient-level correlation (ρ)",
+          "Cell identification method",
+          "Relation",
+          "Adjustment variables",
+          "Site"
+        ],
+        "n_rows": 560
+      }
+    ]
+  },
+  "13_Treatment_results": {
+    "title": "Longitudinal treatment results",
+    "blocks": [
+      {
+        "id": "D44",
+        "title_row": 4,
+        "title": "Dataset D44. Treatment associations for seven expression measures",
+        "note": "Seven expression measures are evaluated in five CRC analyses: pretreatment measurements; treatment-associated changes, with or without MMR and chemotherapy adjustment; and treatment-associated changes in patients with at least 20 myeloid cells per stage, with or without these adjustments.",
+        "header_row": 7,
+        "headers": [
+          "Analysis",
+          "Timing",
+          "Expression measure",
+          "Patients (n)",
+          "Adjusted for MMR and chemotherapy",
+          "Spearman correlation (ρ)",
+          "95% CI for ρ, lower",
+          "95% CI for ρ, upper",
+          "Permutation P value",
+          "Holm-adjusted P value (7 endpoints)",
+          "Maximum-statistic-adjusted P value",
+          "Monte Carlo standard error of P",
+          "Lowest leave-one-patient-out ρ",
+          "Highest leave-one-patient-out ρ",
+          "Leave-one-patient-out sign agreement",
+          "Fraction of valid bootstrap draws",
+          "Permutations (n)",
+          "Bootstrap draws (n)",
+          "Bootstrap sampling"
+        ],
+        "n_rows": 35
+      },
+      {
+        "id": "D45",
+        "title_row": 46,
+        "title": "Dataset D45. Treatment associations by gene and cell population",
+        "note": "The macrophage-lineage population includes the monocyte/macrophage and SPP1-macrophage annotations; the separate monocyte/macrophage population excludes SPP1-macrophage annotations. Holm correction is applied within each cell population, analysis and endpoint family.",
+        "header_row": 49,
+        "headers": [
+          "Outcome or expression measure",
+          "Outcome",
+          "Patients (n)",
+          "Adjusted for MMR and chemotherapy",
+          "Spearman correlation (ρ)",
+          "95% CI for ρ, lower",
+          "95% CI for ρ, upper",
+          "Permutation P value",
+          "Holm-adjusted P value",
+          "Tests in adjustment family (n)",
+          "Fraction of valid bootstrap draws",
+          "Compartment",
+          "Analysis",
+          "Multiple-testing family"
+        ],
+        "n_rows": 185
+      },
+      {
+        "id": "D46",
+        "title_row": 238,
+        "title": "Dataset D46. Myeloid composition and tumour regression",
+        "note": null,
+        "header_row": 241,
+        "headers": [
+          "Outcome or expression measure",
+          "Outcome",
+          "Patients (n)",
+          "Adjusted for MMR and chemotherapy",
+          "Spearman correlation (ρ)",
+          "95% CI for ρ, lower",
+          "95% CI for ρ, upper",
+          "Permutation P value",
+          "Holm-adjusted P value",
+          "Tests in adjustment family (n)",
+          "Fraction of valid bootstrap draws"
+        ],
+        "n_rows": 4
+      },
+      {
+        "id": "D47",
+        "title_row": 249,
+        "title": "Dataset D47. Treatment correlations in all myeloid cells versus the macrophage lineage",
+        "note": "The macrophage lineage includes the monocyte/macrophage and SPP1-macrophage annotations. Differences are the whole-myeloid correlation minus the macrophage-lineage correlation, using the same patients.",
+        "header_row": 252,
+        "headers": [
+          "Outcome or expression measure",
+          "Patients (n)",
+          "Whole-myeloid correlation (ρ)",
+          "Macrophage-lineage correlation (ρ)",
+          "Rho difference",
+          "95% CI, lower",
+          "95% CI, upper",
+          "Bonferroni 97.5% CI, lower",
+          "Bonferroni 97.5% CI, upper"
+        ],
+        "n_rows": 2
+      },
+      {
+        "id": "D48",
+        "title_row": 258,
+        "title": "Dataset D48. Correlations between treatment-associated RNA changes",
+        "note": "Macrophage-lineage analyses include SPP1-macrophage annotations; separate monocyte/macrophage analyses exclude them. Each cell-population and analysis combination has a five-comparison Holm correction.",
+        "header_row": 261,
+        "headers": [
+          "Outcome or expression measure",
+          "Outcome",
+          "Patients (n)",
+          "Adjusted for MMR and chemotherapy",
+          "Spearman correlation (ρ)",
+          "95% CI for ρ, lower",
+          "95% CI for ρ, upper",
+          "Permutation P value",
+          "Holm-adjusted P value",
+          "Tests in adjustment family (n)",
+          "Fraction of valid bootstrap draws",
+          "Compartment",
+          "Analysis"
+        ],
+        "n_rows": 65
+      },
+      {
+        "id": "D49",
+        "title_row": 330,
+        "title": "Dataset D49. Direct contrasts between treatment correlations",
+        "note": null,
+        "header_row": 333,
+        "headers": [
+          "Analysis",
+          "Contrast",
+          "Patients (n)",
+          "Rho difference",
+          "95% CI, lower",
+          "95% CI, upper",
+          "Bonferroni 97.5% CI, lower",
+          "Bonferroni 97.5% CI, upper"
+        ],
+        "n_rows": 8
+      }
+    ]
+  },
+  "14_Treatment_patients": {
+    "title": "Longitudinal patient measurements",
+    "blocks": [
+      {
+        "id": "D50",
+        "title_row": 4,
+        "title": "Dataset D50. CRC patient characteristics and expression measurements",
+        "note": "Clinical characteristics and expression measurements for 20 colorectal cancer patients. For dMMR and chemotherapy indicators, 1 denotes yes and 0 denotes no. MMR and MSI are separate recorded fields; analyses use the dMMR indicator.",
+        "header_row": 7,
+        "headers": [
+          "Patient identifier",
+          "Cancer type",
+          "Colorectal cancer",
+          "dMMR status",
+          "Combination chemotherapy",
+          "Tumour regression ratio",
+          "Pretreatment: SPP1",
+          "Change: SPP1",
+          "Pretreatment: Six-gene HLA-II",
+          "Change: Six-gene HLA-II",
+          "Pretreatment: APOE/LGALS3/TREM2 gene set",
+          "Change: APOE/LGALS3/TREM2 gene set",
+          "Pretreatment: HLA-II transcriptional regulators",
+          "Change: HLA-II transcriptional regulators",
+          "Pretreatment: Antigen processing and loading",
+          "Change: Antigen processing and loading",
+          "Pretreatment: HLA-II heterodimer transcripts",
+          "Change: HLA-II heterodimer transcripts",
+          "Pretreatment: costimulation",
+          "Change: costimulation",
+          "Pretreatment cells (n)",
+          "Post-treatment cells (n)",
+          "At least 20 cells at both stages",
+          "Age",
+          "Gender",
+          "Tumour location",
+          "TNM",
+          "Tumour stage",
+          "MMR classification (dMMR/pMMR)",
+          "MSI classification (MSI/MSS)",
+          "Treatment regimen"
+        ],
+        "n_rows": 20
+      },
+      {
+        "id": "D51",
+        "title_row": 31,
+        "title": "Dataset D51. Patients and cells available for treatment analyses",
+        "note": "The macrophage lineage combines monocyte/macrophage and SPP1-macrophage annotations. The separate monocyte/macrophage population excludes SPP1-macrophage annotations. Inferential results require at least eight patients.",
+        "header_row": 34,
+        "headers": [
+          "Compartment",
+          "Analysis",
+          "Patients (n)",
+          "Patient identifiers",
+          "Sufficient for inference"
+        ],
+        "n_rows": 15
+      },
+      {
+        "id": "D52",
+        "title_row": 53,
+        "title": "Dataset D52. Treatment-associated RNA changes by patient",
+        "note": "Changes are post-treatment minus pretreatment. The macrophage lineage includes SPP1-macrophage annotations; the separate monocyte/macrophage population excludes them.",
+        "header_row": 56,
+        "headers": [
+          "Patient identifier",
+          "dMMR status",
+          "Combination chemotherapy",
+          "Tumour regression ratio",
+          "Pretreatment cells (n)",
+          "Post-treatment cells (n)",
+          "Change: SPP1",
+          "Change: Six-gene HLA-II",
+          "Change: HLA-II heterodimer transcripts",
+          "Change: DR",
+          "Change: DP",
+          "Change: DQ",
+          "Change: HLA-II transcriptional regulators",
+          "Change: Antigen processing and loading",
+          "Change: Six-gene HLA-II (excluding HLA-DRA)",
+          "Change: Six-gene HLA-II (excluding HLA-DRB1)",
+          "Change: Six-gene HLA-II (excluding HLA-DPA1)",
+          "Change: Six-gene HLA-II (excluding HLA-DPB1)",
+          "Change: Six-gene HLA-II (excluding CD74)",
+          "Change: Six-gene HLA-II (excluding CIITA)",
+          "Change: HLA-II heterodimer transcripts (excluding HLA-DRA)",
+          "Change: HLA-II heterodimer transcripts (excluding HLA-DRB1)",
+          "Change: HLA-II heterodimer transcripts (excluding HLA-DPA1)",
+          "Change: HLA-II heterodimer transcripts (excluding HLA-DPB1)",
+          "Change: HLA-II heterodimer transcripts (excluding HLA-DQA1)",
+          "Change: HLA-II heterodimer transcripts (excluding HLA-DQB1)",
+          "Change: CD74",
+          "Change: CIITA",
+          "Change: CTSS",
+          "Change: HLA-DMA",
+          "Change: HLA-DMB",
+          "Change: HLA-DPA1",
+          "Change: HLA-DPB1",
+          "Change: HLA-DQA1",
+          "Change: HLA-DQB1",
+          "Change: HLA-DRA",
+          "Change: HLA-DRB1",
+          "Change: IFI30",
+          "Change: RFX5",
+          "Change: RFXANK",
+          "Change: RFXAP",
+          "At least 20 cells at both stages",
+          "Compartment"
+        ],
+        "n_rows": 60
+      },
+      {
+        "id": "D53",
+        "title_row": 120,
+        "title": "Dataset D53. Myeloid cell proportions before and after treatment",
+        "note": "Monocyte/macrophage, SPP1-macrophage, dendritic-cell and neutrophil annotations form distinct categories. The macrophage lineage is the union of the first two categories. Proportions use all eligible myeloid cells as the denominator.",
+        "header_row": 123,
+        "headers": [
+          "Patient identifier",
+          "Treatment stage",
+          "Monocytes/macrophages excluding SPP1 macrophages (n)",
+          "Dendritic cells",
+          "SPP1 macrophages",
+          "Neutrophils",
+          "Immune cells (n)",
+          "Eligible myeloid cells (n)",
+          "Additive log-ratio: Monocytes and macrophages",
+          "Additive log-ratio: Dendritic cells",
+          "Additive log-ratio: SPP1 macrophages",
+          "Additive log-ratio: neutrophil",
+          "Log ratio: myeloid versus other immune cells",
+          "Macrophage lineage (n)",
+          "Additive log-ratio: SPP1 within macrophage",
+          "Proportion: Monocytes and macrophages",
+          "Proportion: SPP1 macrophages",
+          "Proportion: Dendritic cells",
+          "Proportion: neutrophil"
+        ],
+        "n_rows": 40
+      }
+    ]
+  },
+  "15_Inflammatory_data": {
+    "title": "Inflammatory reference measurements",
+    "blocks": [
+      {
+        "id": "D54",
+        "title_row": 4,
+        "title": "Dataset D54. Inflammatory reference measurements by donor",
+        "note": null,
+        "header_row": 7,
+        "headers": [
+          "Sample",
+          "Condition",
+          "SPP1",
+          "CXCL9",
+          "Six-gene HLA-II",
+          "Cells (n)"
+        ],
+        "n_rows": 15
+      },
+      {
+        "id": "D55",
+        "title_row": 26,
+        "title": "Dataset D55. Inflammatory reference sample flow and cell counts",
+        "note": null,
+        "header_row": 29,
+        "headers": [
+          "Sample",
+          "Condition",
+          "Author-annotated macrophages (n)",
+          "Cells with at least 1,500 UMIs (n)",
+          "Matrix barcodes (n)",
+          "Non-zero matrix entries (n)",
+          "Features (n)"
+        ],
+        "n_rows": 18
+      }
+    ]
+  },
+  "16_Post_treatment": {
+    "title": "Detailed post-treatment results",
+    "blocks": [
+      {
+        "id": "D56",
+        "title_row": 4,
+        "title": "Dataset D56. SPP1 expression and HLA-II and neutrophil gene-set scores by pathological response",
+        "note": "pCR denotes pathological complete response. Direction-adjusted effects are positive for higher HLA-II or lower SPP1/neutrophil scores in pCR. The maxT correction covers all three expression measures. Analyses use patient-level myeloid pseudobulk expression.",
+        "header_row": 7,
+        "headers": [
+          "Cell-selection criteria",
+          "Expression measure",
+          "Genes in expression measure",
+          "Expected direction",
+          "Patients (n)",
+          "pCR patients (n)",
+          "Non-pCR patients (n)",
+          "pCR median",
+          "Non-pCR median",
+          "Median difference (pCR − non-pCR)",
+          "Direction-adjusted median difference",
+          "Direction-adjusted median 95% CI, lower",
+          "Direction-adjusted median 95% CI, upper",
+          "Direction-adjusted Cliff’s δ",
+          "Direction-adjusted δ: 95% CI, lower",
+          "Direction-adjusted δ: 95% CI, upper",
+          "Two-sided exact P value",
+          "maxT-adjusted P value",
+          "Exact response-label allocations (n)",
+          "Regimen-stratified exact P value",
+          "Regimen-stratified maxT-adjusted P value",
+          "Regimen-stratified label allocations (n)",
+          "Positive-effect fraction after omitting each non-pCR patient",
+          "Analysis unit",
+          "Holm-adjusted exact P value",
+          "Sensitivity analyses with expected effect direction (fraction)"
+        ],
+        "n_rows": 3
+      },
+      {
+        "id": "D57",
+        "title_row": 14,
+        "title": "Dataset D57. Antigen-presentation and related expression measures by pathological response",
+        "note": "Effects compare pCR with non-pCR. Westfall–Young correction covers four antigen-presentation modules. The combined rank score is the sum of their standardized ranks divided by two; the relative rank score is the heterodimer rank minus the mean rank of the other three modules. The checkpoint score uses CD274 and PDCD1LG2. These three additional scores are descriptive.",
+        "header_row": 17,
+        "headers": [
+          "Expression measure type",
+          "Expression measure",
+          "Patients (n)",
+          "pCR patients (n)",
+          "Non-pCR patients (n)",
+          "pCR median",
+          "Non-pCR median",
+          "Median difference (pCR − non-pCR)",
+          "Median difference CI, lower",
+          "Median difference CI, upper",
+          "Cliff’s δ (pCR versus non-pCR)",
+          "Cliff’s δ: 95% CI, lower",
+          "Cliff’s δ: 95% CI, upper",
+          "One-sided exact P value",
+          "Two-sided exact P value",
+          "Westfall–Young adjusted P value (four modules)",
+          "Exact response-label allocations (n)",
+          "Positive-effect fraction after omitting each non-pCR patient",
+          "Lowest leave-one-non-pCR-out Cliff’s δ",
+          "Highest leave-one-non-pCR-out Cliff’s δ"
+        ],
+        "n_rows": 7
+      }
+    ]
+  }
+}

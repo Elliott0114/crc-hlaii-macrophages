@@ -1,0 +1,158 @@
+{
+  "cohorts": [
+    {
+      "resource": "GSE132465",
+      "unit": "paired patients",
+      "role": "Discovery",
+      "comparison": "Primary colorectal tumour versus normal",
+      "measurement": "raw UMI counts",
+      "source_family": "Lee_2020_Nat_Genet",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132465"
+    },
+    {
+      "resource": "GSE146771",
+      "unit": "paired patients",
+      "role": "Detection-only discovery",
+      "comparison": "Primary colorectal tumour versus normal",
+      "measurement": "processed TPM",
+      "source_family": "Zhang_2020_Cell",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE146771"
+    },
+    {
+      "resource": "GSE200997",
+      "unit": "paired patients",
+      "role": "Discovery",
+      "comparison": "Primary colorectal tumour versus normal",
+      "measurement": "raw UMI counts",
+      "source_family": "Khaliq_2022_Genome_Biol",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200997"
+    },
+    {
+      "resource": "CRC Atlas",
+      "unit": "paired patients / 10 studies",
+      "role": "External myeloid comparison",
+      "comparison": "Untreated colorectal tumour versus normal",
+      "measurement": "Raw counts from the CRC Atlas snapshot",
+      "source_family": "10 source-study keys in S1b",
+      "source_url": "https://crc.i-med.ac.at/"
+    },
+    {
+      "resource": "CRC Atlas depth myeloid",
+      "unit": "paired patients / 9 studies",
+      "role": "Nested depth analysis",
+      "comparison": "Same-cell observed versus 1500-UMI expectation",
+      "measurement": "raw counts",
+      "source_family": "Subset of external 77",
+      "source_url": "https://crc.i-med.ac.at/"
+    },
+    {
+      "resource": "CRC Atlas depth macrophage",
+      "unit": "paired patients / 9 studies",
+      "role": "Nested macrophage analysis",
+      "comparison": "Paired tissues; 33712 cells",
+      "measurement": "raw counts",
+      "source_family": "Subset of external 77",
+      "source_url": "https://crc.i-med.ac.at/"
+    },
+    {
+      "resource": "CRC Atlas intracellular",
+      "unit": "patients / 9 studies",
+      "role": "Nested tumour RNA correlations",
+      "comparison": "Both SPP1 and CXCL9 relationships measurable",
+      "measurement": "raw counts and log-normalized expression",
+      "source_family": "Subset of macrophage 51",
+      "source_url": "https://crc.i-med.ac.at/"
+    },
+    {
+      "resource": "CRC Atlas shared state",
+      "unit": "paired patients / 9 studies",
+      "role": "Nested common-support analysis",
+      "comparison": "k=4, >=5 cells/state/tissue, >=70% support",
+      "measurement": "raw counts",
+      "source_family": "Subset of macrophage 51",
+      "source_url": "https://crc.i-med.ac.at/"
+    },
+    {
+      "resource": "Matusiak_2024_CODEX",
+      "unit": "patients / 21 tumour regions",
+      "role": "Spatial protein context",
+      "comparison": "Source-selected CT/IF regions",
+      "measurement": "standardized protein matrix",
+      "source_family": "Matusiak et al. 2024",
+      "source_url": "https://doi.org/10.1158/2159-8290.CD-23-1300"
+    },
+    {
+      "resource": "GSE236581",
+      "unit": "CRC patients with paired stages",
+      "role": "Longitudinal analysis",
+      "comparison": "Colorectal cancer patients; two non-colorectal cases excluded",
+      "measurement": "patient-stage raw-count pseudobulk",
+      "source_family": "Chen_2024_Cancer_Cell",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236581"
+    },
+    {
+      "resource": "GSE236581 min20",
+      "unit": "CRC patients with paired stages",
+      "role": "Cell-coverage sensitivity",
+      "comparison": ">=20 myeloid cells at each stage",
+      "measurement": "same pseudobulks",
+      "source_family": "Subset of CRC20",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236581"
+    },
+    {
+      "resource": "GSE214695",
+      "unit": "donors: HC5 UC6 CD4",
+      "role": "Inflammatory context",
+      "comparison": "15 eligible from HC6 UC6 CD6",
+      "measurement": "author-filtered macrophage barcodes, raw counts",
+      "source_family": "GarridoTrigo_2023_Nat_Commun",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214695"
+    }
+  ],
+  "source_families": [
+    {
+      "Source study or dataset": "Lee_2020_Nat_Genet",
+      "Related datasets and analyses": "GSE132465 discovery; CRC Atlas Lee_2020"
+    },
+    {
+      "Source study or dataset": "Zhang_2020_Cell",
+      "Related datasets and analyses": "GSE146771 discovery; CRC Atlas Zhang_2020"
+    },
+    {
+      "Source study or dataset": "Khaliq_2022_Genome_Biol",
+      "Related datasets and analyses": "GSE200997 discovery; CRC Atlas Khaliq_2022"
+    },
+    {
+      "Source study or dataset": "Chen_2024_Cancer_Cell",
+      "Related datasets and analyses": "GSE236581 longitudinal analyses; CRC Atlas Chen_2024"
+    },
+    {
+      "Source study or dataset": "Li_2023_Cancer_Cell",
+      "Related datasets and analyses": "GSE205506 response analyses; CRC Atlas Li_2023"
+    },
+    {
+      "Source study or dataset": "Wang_2023_Sci_Adv",
+      "Related datasets and analyses": "GSE225857 spatial/scRNA reference; CRC Atlas Wang_2023"
+    },
+    {
+      "Source study or dataset": "GSE132465",
+      "Related datasets and analyses": "raw UMI; normalized matrix; multiple analysis scales"
+    },
+    {
+      "Source study or dataset": "GSE146771",
+      "Related datasets and analyses": "10x TPM; Smart-seq2; multiple analysis scales"
+    },
+    {
+      "Source study or dataset": "CRC ATLAS EXTERNAL",
+      "Related datasets and analyses": "primary detection; composition decomposition; fixed-depth sensitivity"
+    },
+    {
+      "Source study or dataset": "GSE274623",
+      "Related datasets and analyses": "source publication; seven-lesion secondary reanalysis; unpaired adjacent specimen"
+    },
+    {
+      "Source study or dataset": "GSE164522",
+      "Related datasets and analyses": "published 17-patient study; deposited selected 10-patient subset"
+    }
+  ]
+}

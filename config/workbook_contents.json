@@ -1,0 +1,608 @@
+{
+  "1": [
+    "Supplementary Data",
+    null,
+    null,
+    null
+  ],
+  "2": [
+    "Cellular and spatial correlates of HLA-II expression in colorectal cancer macrophages",
+    null,
+    null,
+    null
+  ],
+  "3": [
+    "Journal: Human Genomics",
+    null,
+    null,
+    null
+  ],
+  "4": [
+    "Authors: Yiming Lv, Xiya Jia, Runzi Chen, Yiyi Chen, Sijie Yin and Sheng Dai",
+    null,
+    null,
+    null
+  ],
+  "5": [
+    "Corresponding author: Sheng Dai, Department of Colorectal Surgery, Sir Run Run Shaw Hospital, Zhejiang University School of Medicine, Hangzhou, China. Email: daimd@zju.edu.cn",
+    null,
+    null,
+    null
+  ],
+  "7": [
+    "Patient-level analysis data and detailed statistical results supporting the figures and supplementary tables. Browse a topic below or use the dataset links to locate a specific analysis.",
+    null,
+    null,
+    null
+  ],
+  "9": [
+    "Topics",
+    null,
+    null,
+    "Datasets"
+  ],
+  "10": [
+    "01",
+    "Data resources and analysis populations",
+    null,
+    5
+  ],
+  "11": [
+    "02",
+    "Paired tumour–normal results",
+    null,
+    3
+  ],
+  "12": [
+    "03",
+    "Macrophage states and shared-state coverage",
+    null,
+    3
+  ],
+  "13": [
+    "04",
+    "Within-patient RNA results",
+    null,
+    3
+  ],
+  "14": [
+    "05",
+    "RNA sensitivity analyses",
+    null,
+    6
+  ],
+  "15": [
+    "06",
+    "RNA results from additional studies",
+    null,
+    2
+  ],
+  "16": [
+    "07",
+    "Matched-cell measurements and RNA results",
+    null,
+    5
+  ],
+  "17": [
+    "08",
+    "Macrophage identification and protein measurements",
+    null,
+    6
+  ],
+  "18": [
+    "09",
+    "Direct and adjusted protein associations",
+    null,
+    3
+  ],
+  "19": [
+    "10",
+    "Combined spatial protein results",
+    null,
+    1
+  ],
+  "20": [
+    "11",
+    "Spatial sensitivity analyses and tissue coverage",
+    null,
+    5
+  ],
+  "21": [
+    "12",
+    "Patient-level spatial measurements",
+    null,
+    1
+  ],
+  "22": [
+    "13",
+    "Longitudinal treatment results",
+    null,
+    6
+  ],
+  "23": [
+    "14",
+    "Longitudinal patient measurements",
+    null,
+    4
+  ],
+  "24": [
+    "15",
+    "Inflammatory reference measurements",
+    null,
+    2
+  ],
+  "25": [
+    "16",
+    "Detailed post-treatment results",
+    null,
+    2
+  ],
+  "29": [
+    "Dataset",
+    "Topic",
+    "Contents",
+    "Rows"
+  ],
+  "30": [
+    "D01",
+    "Data resources and analysis populations",
+    "Data resources, study roles and access information",
+    12
+  ],
+  "31": [
+    "D02",
+    "Data resources and analysis populations",
+    "Source studies and nested patient counts",
+    10
+  ],
+  "32": [
+    "D03",
+    "Data resources and analysis populations",
+    "Study datasets with a common source",
+    11
+  ],
+  "33": [
+    "D04",
+    "Data resources and analysis populations",
+    "Additional Atlas studies included in RNA analysis",
+    5
+  ],
+  "34": [
+    "D05",
+    "Data resources and analysis populations",
+    "Availability of samples in additional Atlas studies",
+    7
+  ],
+  "35": [
+    "D06",
+    "Paired tumour–normal results",
+    "Paired macrophage detection and abundance summaries",
+    6
+  ],
+  "36": [
+    "D07",
+    "Paired tumour–normal results",
+    "SPP1 detection differences by study and cohort",
+    13
+  ],
+  "37": [
+    "D08",
+    "Paired tumour–normal results",
+    "Coarse-lineage decomposition of paired tissue differences",
+    6
+  ],
+  "38": [
+    "D09",
+    "Macrophage states and shared-state coverage",
+    "Shared-state component estimates across analysis settings",
+    144
+  ],
+  "39": [
+    "D10",
+    "Macrophage states and shared-state coverage",
+    "Patient coverage under shared-state inclusion rules",
+    204
+  ],
+  "40": [
+    "D11",
+    "Macrophage states and shared-state coverage",
+    "Cell-state estimates after omitting each study",
+    27
+  ],
+  "41": [
+    "D12",
+    "Within-patient RNA results",
+    "Combined within-patient RNA correlations",
+    136
+  ],
+  "42": [
+    "D13",
+    "Within-patient RNA results",
+    "Combined gene-set associations",
+    8
+  ],
+  "43": [
+    "D14",
+    "Within-patient RNA results",
+    "Gene-set associations by patient",
+    408
+  ],
+  "44": [
+    "D15",
+    "RNA sensitivity analyses",
+    "Joint SPP1 and CXCL9 RNA association summaries",
+    6
+  ],
+  "45": [
+    "D16",
+    "RNA sensitivity analyses",
+    "RNA normalization, state adjustment and positive-cell sensitivities",
+    36
+  ],
+  "46": [
+    "D17",
+    "RNA sensitivity analyses",
+    "Combined gene-set sensitivity analyses",
+    56
+  ],
+  "47": [
+    "D18",
+    "RNA sensitivity analyses",
+    "Combined between-patient RNA associations",
+    14
+  ],
+  "48": [
+    "D19",
+    "RNA sensitivity analyses",
+    "SPP1 detection thresholds in non-tumour tissue",
+    21
+  ],
+  "49": [
+    "D20",
+    "RNA sensitivity analyses",
+    "Combined paired tumour–normal RNA associations",
+    68
+  ],
+  "50": [
+    "D21",
+    "RNA results from additional studies",
+    "Combined RNA associations in additional studies",
+    6
+  ],
+  "51": [
+    "D22",
+    "RNA results from additional studies",
+    "RNA associations by additional study",
+    30
+  ],
+  "52": [
+    "D23",
+    "Matched-cell measurements and RNA results",
+    "RNA covariates with no within-patient variation",
+    51
+  ],
+  "53": [
+    "D24",
+    "Matched-cell measurements and RNA results",
+    "Patients and cells included in RNA matching analyses",
+    204
+  ],
+  "54": [
+    "D25",
+    "Matched-cell measurements and RNA results",
+    "Covariate balance before and after cell matching",
+    306
+  ],
+  "55": [
+    "D26",
+    "Matched-cell measurements and RNA results",
+    "Higher-SPP1 and matched RNA associations by patient",
+    342
+  ],
+  "56": [
+    "D27",
+    "Matched-cell measurements and RNA results",
+    "Combined higher-SPP1 and matched RNA associations",
+    8
+  ],
+  "57": [
+    "D28",
+    "Macrophage identification and protein measurements",
+    "Lineage-marker rules for macrophage identification",
+    21
+  ],
+  "58": [
+    "D29",
+    "Macrophage identification and protein measurements",
+    "Performance of the classifier excluding SPP1 and HLA-DR",
+    17
+  ],
+  "59": [
+    "D30",
+    "Macrophage identification and protein measurements",
+    "Classification of SPP1 macrophages excluded from training",
+    14
+  ],
+  "60": [
+    "D31",
+    "Macrophage identification and protein measurements",
+    "Performance of the classifier excluding FOLR2, SPP1 and HLA-DR",
+    17
+  ],
+  "61": [
+    "D32",
+    "Macrophage identification and protein measurements",
+    "FOLR2 protein variation by tissue region",
+    21
+  ],
+  "62": [
+    "D33",
+    "Macrophage identification and protein measurements",
+    "Classification of macrophage types excluded from training",
+    130
+  ],
+  "63": [
+    "D34",
+    "Direct and adjusted protein associations",
+    "Direct protein association sensitivities",
+    8
+  ],
+  "64": [
+    "D35",
+    "Direct and adjusted protein associations",
+    "Combined protein correlations",
+    9
+  ],
+  "65": [
+    "D36",
+    "Direct and adjusted protein associations",
+    "Combined protein-adjusted associations",
+    9
+  ],
+  "66": [
+    "D37",
+    "Combined spatial protein results",
+    "Combined spatial protein associations",
+    624
+  ],
+  "67": [
+    "D38",
+    "Spatial sensitivity analyses and tissue coverage",
+    "Combined results for alternative T-cell measurements",
+    8
+  ],
+  "68": [
+    "D39",
+    "Spatial sensitivity analyses and tissue coverage",
+    "Combined protein and neighbourhood associations",
+    54
+  ],
+  "69": [
+    "D40",
+    "Spatial sensitivity analyses and tissue coverage",
+    "Spatial associations after omitting each patient",
+    28
+  ],
+  "70": [
+    "D41",
+    "Spatial sensitivity analyses and tissue coverage",
+    "Cells retained after spatial-block adjustment",
+    336
+  ],
+  "71": [
+    "D42",
+    "Spatial sensitivity analyses and tissue coverage",
+    "Protein markers of T-cell labels",
+    252
+  ],
+  "72": [
+    "D43",
+    "Patient-level spatial measurements",
+    "Spatial protein associations by patient",
+    560
+  ],
+  "73": [
+    "D44",
+    "Longitudinal treatment results",
+    "Treatment associations for seven expression measures",
+    35
+  ],
+  "74": [
+    "D45",
+    "Longitudinal treatment results",
+    "Treatment associations by gene and cell population",
+    185
+  ],
+  "75": [
+    "D46",
+    "Longitudinal treatment results",
+    "Myeloid composition and tumour regression",
+    4
+  ],
+  "76": [
+    "D47",
+    "Longitudinal treatment results",
+    "Treatment correlations in all myeloid cells versus the macrophage lineage",
+    2
+  ],
+  "77": [
+    "D48",
+    "Longitudinal treatment results",
+    "Correlations between treatment-associated RNA changes",
+    65
+  ],
+  "78": [
+    "D49",
+    "Longitudinal treatment results",
+    "Direct contrasts between treatment correlations",
+    8
+  ],
+  "79": [
+    "D50",
+    "Longitudinal patient measurements",
+    "CRC patient characteristics and expression measurements",
+    20
+  ],
+  "80": [
+    "D51",
+    "Longitudinal patient measurements",
+    "Patients and cells available for treatment analyses",
+    15
+  ],
+  "81": [
+    "D52",
+    "Longitudinal patient measurements",
+    "Treatment-associated RNA changes by patient",
+    60
+  ],
+  "82": [
+    "D53",
+    "Longitudinal patient measurements",
+    "Myeloid cell proportions before and after treatment",
+    40
+  ],
+  "83": [
+    "D54",
+    "Inflammatory reference measurements",
+    "Inflammatory reference measurements by donor",
+    15
+  ],
+  "84": [
+    "D55",
+    "Inflammatory reference measurements",
+    "Inflammatory reference sample flow and cell counts",
+    18
+  ],
+  "85": [
+    "D56",
+    "Detailed post-treatment results",
+    "SPP1 expression and HLA-II and neutrophil gene-set scores by pathological response",
+    3
+  ],
+  "86": [
+    "D57",
+    "Detailed post-treatment results",
+    "Antigen-presentation and related expression measures by pathological response",
+    7
+  ],
+  "88": [
+    "Revised manuscript: use the analysis index for current figure mapping. Original data cells are retained.",
+    null,
+    null,
+    null
+  ],
+  "89": [
+    "New held-out R² is descriptive. Historical region-held-out accuracy is not patient-held-out accuracy. Original/bootstrap seeds and depth specifications remain identified separately.",
+    null,
+    null,
+    null
+  ],
+  "90": [
+    "17_Analysis_index",
+    "Current figure / method / result mapping",
+    null,
+    null
+  ],
+  "91": [
+    "18_RNA_backgrounds",
+    "Background-adjusted summaries",
+    null,
+    null
+  ],
+  "92": [
+    "19_RNA_components",
+    "Four-component family",
+    null,
+    null
+  ],
+  "93": [
+    "20_Study_holdout",
+    "Descriptive equal-study performance; no CI or P",
+    null,
+    null
+  ],
+  "94": [
+    "21_Protein_identity",
+    "Selected counts per patient",
+    null,
+    null
+  ],
+  "95": [
+    "22_Training_coverage",
+    "Fixed diagnostic: remove versus retain phenotype anchors",
+    null,
+    null
+  ],
+  "96": [
+    "23_Local_T_magnitude",
+    "Descriptive high-low difference in percentage points",
+    null,
+    null
+  ],
+  "97": [
+    "24_Clinical_baseline",
+    "Patient baseline and changes in two compartments",
+    null,
+    null
+  ],
+  "98": [
+    "25_Costimulation",
+    "Individual post-treatment values and raw counts",
+    null,
+    null
+  ],
+  "99": [
+    "26_Gene_depth_definitions",
+    "Explicit gene sets; original and expanded depth remain distinct",
+    null,
+    null
+  ],
+  "100": [
+    "27_Raw_count_sensitivity",
+    "Eight pre-existing comparisons; overlapping discovery resources",
+    null,
+    null
+  ],
+  "101": [
+    "28_Matched_cell_pairs",
+    "Original matched-cell pair identifiers; no replacement",
+    null,
+    null
+  ],
+  "103": [
+    "Current figure source index",
+    "29_Figure_locations",
+    "59 functional panels",
+    "Original result families retained"
+  ],
+  "104": [
+    "Current plotted values",
+    "30_Figure_values",
+    "Exact selected result rows",
+    "Spatial coordinates supplied in frozen source files"
+  ],
+  "105": [
+    "Table S4 patient values",
+    "31_Post_treatment_patients",
+    "13 patients",
+    "CD40/CD80/CD86 expression, counts and coverage"
+  ],
+  "106": [
+    "Baseline-adjusted associations",
+    "32_Baseline_associations",
+    "All existing specifications",
+    "Descriptive; no added CI/P"
+  ],
+  "108": [
+    "Eight-target BH family",
+    "02_Paired_tissue",
+    "8 genes; 77 pairs; 10 studies",
+    "Original stored results; no new analysis"
+  ],
+  "109": [
+    "Figure S5d patient index",
+    "12_Spatial_patients",
+    "Indices 1–14",
+    "Sorted source patient identifiers"
+  ]
+}

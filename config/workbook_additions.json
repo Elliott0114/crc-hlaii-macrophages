@@ -1,0 +1,199 @@
+{
+  "18_RNA_backgrounds": [
+    {
+      "title": "Background-adjusted summaries",
+      "title_row": 2,
+      "path": "refined/rna/conditional_summary.tsv"
+    },
+    {
+      "title": "Patient estimates and estimability",
+      "title_row": 26,
+      "path": "refined/rna/conditional_patients.tsv"
+    },
+    {
+      "title": "Study-specific conditional estimates",
+      "title_row": 1050,
+      "path": "refined/rna/conditional_studies.tsv"
+    }
+  ],
+  "19_RNA_components": [
+    {
+      "title": "Four-component family",
+      "title_row": 2,
+      "path": "refined/rna/component_summary.tsv"
+    },
+    {
+      "title": "Patient component estimates and non-estimable reasons",
+      "title_row": 10,
+      "path": "refined/rna/component_patients.tsv"
+    },
+    {
+      "title": "Complete original nine inflammatory-component comparisons",
+      "title_row": 218,
+      "path": "expanded/rna/component_summary.tsv"
+    }
+  ],
+  "20_Study_holdout": [
+    {
+      "title": "Descriptive equal-study performance; no CI or P",
+      "title_row": 2,
+      "path": "refined/rna/held_out_summary.tsv"
+    },
+    {
+      "title": "Held-out studies and paired increments",
+      "title_row": 8,
+      "path": "refined/rna/held_out_studies.tsv"
+    },
+    {
+      "title": "Held-out patient performance",
+      "title_row": 30,
+      "path": "refined/rna/held_out_patients.tsv"
+    },
+    {
+      "title": "Training/test separation",
+      "title_row": 136,
+      "path": "refined/rna/held_out_folds.tsv"
+    },
+    {
+      "title": "Fitted model coefficients",
+      "title_row": 149,
+      "path": "refined/rna/held_out_coefficients.tsv"
+    }
+  ],
+  "21_Protein_identity": [
+    {
+      "title": "Selected counts per patient",
+      "title_row": 2,
+      "path": "refined/protein/definition_coverage.tsv"
+    },
+    {
+      "title": "Patient definition intersections / unions",
+      "title_row": 62,
+      "path": "refined/protein/definition_overlap.tsv"
+    },
+    {
+      "title": "Source phenotype assignments: classifiers versus gates",
+      "title_row": 150,
+      "path": "refined/protein/definition_phenotype_assignment.tsv"
+    },
+    {
+      "title": "Selected / excluded lineage-marker profiles; regional all-cell ranks",
+      "title_row": 403,
+      "path": "refined/protein/selected_excluded_marker_profiles.tsv"
+    }
+  ],
+  "22_Training_coverage": [
+    {
+      "title": "Fixed diagnostic: remove versus retain phenotype anchors",
+      "title_row": 2,
+      "path": "refined/protein/anchor_diagnostic_cv.tsv"
+    },
+    {
+      "title": "Source phenotype recognition per patient",
+      "title_row": 40,
+      "path": "refined/protein/anchor_diagnostic_phenotypes.tsv"
+    },
+    {
+      "title": "Descriptive FOLR2-HLA-DR diagnostic summaries",
+      "title_row": 212,
+      "path": "refined/protein/anchor_diagnostic_summary.tsv"
+    },
+    {
+      "title": "Patient diagnostic correlations",
+      "title_row": 218,
+      "path": "refined/protein/anchor_diagnostic_patient_effects.tsv"
+    },
+    {
+      "title": "Original main classifier: patient-held-out anchor performance",
+      "title_row": 250,
+      "path": "context/protein_patient_holdout_cv.tsv"
+    }
+  ],
+  "23_Local_T_magnitude": [
+    {
+      "title": "Descriptive high-low difference in percentage points",
+      "title_row": 2,
+      "path": "refined/protein/quartile_summary.tsv"
+    },
+    {
+      "title": "Patient high-low differences",
+      "title_row": 7,
+      "path": "refined/protein/quartile_patients.tsv"
+    },
+    {
+      "title": "Region quartile definitions and coverage",
+      "title_row": 25,
+      "path": "refined/protein/quartile_regions.tsv"
+    },
+    {
+      "title": "Exact neighbour recomputation checks",
+      "title_row": 50,
+      "path": "refined/protein/neighbor_recomputation.tsv"
+    }
+  ],
+  "24_Clinical_baseline": [
+    {
+      "title": "Patient baseline and changes in two compartments",
+      "title_row": 2,
+      "path": "refined/clinical/longitudinal_patients.tsv"
+    },
+    {
+      "title": "Descriptive baseline-adjusted associations",
+      "title_row": 46,
+      "path": "refined/clinical/baseline_sensitivity.tsv"
+    },
+    {
+      "title": "Stage-specific pseudobulk and gene measurements",
+      "title_row": 62,
+      "path": "refined/clinical/patient_stage_values.tsv"
+    }
+  ],
+  "25_Costimulation": [
+    {
+      "title": "Individual post-treatment values and raw counts",
+      "title_row": 2,
+      "path": "refined/clinical/costimulation_patients.tsv"
+    },
+    {
+      "title": "Gene presence and pseudobulk detection; not per-cell positivity",
+      "title_row": 19,
+      "path": "refined/clinical/costimulation_gene_coverage.tsv"
+    },
+    {
+      "title": "Reproduced four-module exact maxT results",
+      "title_row": 29,
+      "path": "refined/clinical/post_treatment_recomputation.tsv"
+    }
+  ],
+  "26_Gene_depth_definitions": [
+    {
+      "title": "Explicit gene sets; original and expanded depth remain distinct",
+      "title_row": 2,
+      "path": "refined/gene_depth_definitions.tsv"
+    },
+    {
+      "title": "Aligned endpoint memberships",
+      "title_row": 487,
+      "path": "context/rna_endpoint_definitions.tsv"
+    }
+  ],
+  "27_Raw_count_sensitivity": [
+    {
+      "title": "Eight pre-existing comparisons; overlapping discovery resources",
+      "title_row": 2,
+      "path": "expanded/replication/primary_eight_comparisons.tsv"
+    },
+    {
+      "title": "Patient associations and specifications",
+      "title_row": 14,
+      "path": "expanded/replication/patient_associations.tsv"
+    }
+  ],
+  "28_Matched_cell_pairs": [
+    {
+      "title": "Original matched-cell pair identifiers; no replacement",
+      "title_row": 2,
+      "path": "matching_spatial/rna_matched_pairs.tsv.gz"
+    }
+  ]
+}

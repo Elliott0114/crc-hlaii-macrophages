@@ -1,0 +1,20 @@
+{
+  "reports/focused_revision_v6_20260910/source_data/original": "results/figure_inputs",
+  "results/integrated_manuscript_20260909": "results/atlas",
+  "results/review_upgrade_20260910": "results/context",
+  "results/focused_revision_v6_20260910": "results/matching_spatial",
+  "results/scientific_strengthening_20260912": "results/expanded",
+  "results/human_genomics_revision_20260920": "results/refined",
+  "results/tri_virtual_stage1_20260908": "results/longitudinal",
+  "results/route_a_upgrade_20260831": "results/depth",
+  "results/manuscript_tables": "results/source_tables",
+  "reports/human_genomics_submission_final_20260921": "publication",
+  "reports/human_genomics_6plus6_polished_20260921": "publication",
+  "reports/scientific_strengthening_v17_20260912": "logs/expanded",
+  "reports/integrated_manuscript_20260909": "logs/atlas",
+  "reports/review_upgrade_20260910": "logs/context",
+  "reports/focused_revision_v6_20260910": "logs/matching_spatial",
+  "reports/human_genomics_revision_20260920": "logs/refined",
+  "reports/tri_virtual_stage1_20260908": "logs/longitudinal",
+  "scripts/human_genomics_6plus6_polished_20260921/draw_figures.py": "src/reporting/figures.py"
+}

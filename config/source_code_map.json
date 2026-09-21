@@ -1,0 +1,334 @@
+[
+  {
+    "source": "scripts/integrated_manuscript_20260909/inventory.py",
+    "source_sha256": "8df3e014c4fd9805c3d866309db26834c2cec1807ca907494caf3a89495439e2",
+    "public_module": "src/data/atlas_metadata.py"
+  },
+  {
+    "source": "scripts/integrated_manuscript_20260909/extract_atlas.py",
+    "source_sha256": "956ef0a64205db2b3c1ce2b38e0feee98c2209bda818090c85acd4cbd3a8f126",
+    "public_module": "src/data/atlas_counts.py"
+  },
+  {
+    "source": "scripts/integrated_manuscript_20260909/state_analysis.py",
+    "source_sha256": "84309160d46c7763c5a0610be69e7ebd5f5ac21acc8f485e7c93fe5c08bed615",
+    "public_module": "src/rna/states.py"
+  },
+  {
+    "source": "scripts/integrated_manuscript_20260909/count_relationships.py",
+    "source_sha256": "44e2a7298684273d12a91698cbfd9f032d9d01daf56a8cd9c85dbb79438e34d8",
+    "public_module": "src/rna/normalization.py"
+  },
+  {
+    "source": "scripts/integrated_manuscript_20260909/analyze_ibd.py",
+    "source_sha256": "dc4580cb173499b6f4438f75b398978c27ab9fd8e16f5948b298a15616f4463f",
+    "public_module": "src/clinical/inflammation.py"
+  },
+  {
+    "source": "scripts/219_build_crc_atlas_external_paired_validation.py",
+    "source_sha256": "d72c9c37d63d15736b62d4d4f7de679de225c03a7ea69cf0ac8fb5617e491fbd",
+    "public_module": "src/rna/paired_atlas.py"
+  },
+  {
+    "source": "scripts/239_build_crc_atlas_composition_rate_decomposition.py",
+    "source_sha256": "c343a9428231e46122de63008be4b7a83ddf71e93644dd5971e3eb83ce98b03c",
+    "public_module": "src/rna/lineage_decomposition.py"
+  },
+  {
+    "source": "scripts/349_build_route_a_depth_standardized_spp1.py",
+    "source_sha256": "692c83a360b09c903c0345754e8e7ec98a9f72e2b435345c05fa7939e3738d24",
+    "public_module": "src/rna/depth_standardization.py"
+  },
+  {
+    "source": "scripts/review_upgrade_20260910/common.py",
+    "source_sha256": "d1b1cab0f89254a276d03c18702676b64468ff0bfe76ad320d8422713f4e026f",
+    "public_module": "src/common/context.py"
+  },
+  {
+    "source": "scripts/review_upgrade_20260910/rna_context.py",
+    "source_sha256": "86a6621ea769f5e74ff21487910c528454bff965486abf9b2b337d075774e9ac",
+    "public_module": "src/rna/context.py"
+  },
+  {
+    "source": "scripts/review_upgrade_20260910/context_sensitivity.py",
+    "source_sha256": "6a556509e0fd8aeeacfcd33420d33ddfe1ae915696364155b2365cadf6b6f59c",
+    "public_module": "src/rna/sensitivity.py"
+  },
+  {
+    "source": "scripts/review_upgrade_20260910/additional_sources.py",
+    "source_sha256": "5130cb20e9f79ef765c0bb2149de0db62875edced343a16a0835ef166e8d27dd",
+    "public_module": "src/rna/additional_sources.py"
+  },
+  {
+    "source": "scripts/review_upgrade_20260910/protein_context.py",
+    "source_sha256": "c834fcb1f4bf092dbefc8cb640ff5a311b92238f61f62695a2ff2202c5f8fa1b",
+    "public_module": "src/protein/classification.py"
+  },
+  {
+    "source": "scripts/review_upgrade_20260910/clinical_alignment.py",
+    "source_sha256": "c9e202880ee73f3d7533b99712389a8470e26192d4208ac28850b5909f05c8e2",
+    "public_module": "src/clinical/lineage_alignment.py"
+  },
+  {
+    "source": "scripts/focused_revision_v6_20260910/common.py",
+    "source_sha256": "f80b583abe76c36af2a88c1be3854a2ba9547c02f564249895ce03328ac9305b",
+    "public_module": "src/common/matching.py"
+  },
+  {
+    "source": "scripts/focused_revision_v6_20260910/rna_comparable.py",
+    "source_sha256": "965d7f782f953be182d20323d23e235997ffdb06a6473398767d929bb83f76c3",
+    "public_module": "src/rna/matching.py"
+  },
+  {
+    "source": "scripts/focused_revision_v6_20260910/spatial_focus.py",
+    "source_sha256": "bac8a975902c754e60d19a8fe4ce1a38f49380c0817c6e1eb5f54b0fc557f077",
+    "public_module": "src/protein/neighborhoods.py"
+  },
+  {
+    "source": "scripts/focused_revision_v6_20260910/protein_panel_sensitivity.py",
+    "source_sha256": "322ae9145eda0faaace631c708c0751e7482a730224e96d8a01185368c590c88",
+    "public_module": "src/protein/panel_sensitivity.py"
+  },
+  {
+    "source": "scripts/scientific_strengthening_20260912/freeze_rna_definitions.py",
+    "source_sha256": "64843265dcd5c76d67e5f0afd2330da99c0bf4eb79a12cc401a7ff1a9c4d1a9b",
+    "public_module": "src/rna/gene_definitions.py"
+  },
+  {
+    "source": "scripts/scientific_strengthening_20260912/raw_rna_replication.py",
+    "source_sha256": "996da6db7657609db7e4717a060ee7e6ded5223c4bdb9b5a7dbe20df7222a884",
+    "public_module": "src/rna/raw_counts.py"
+  },
+  {
+    "source": "scripts/scientific_strengthening_20260912/rna_state_comparison.py",
+    "source_sha256": "4be325dafd5326ce6b883318c331a6bdc617a27729673fcbca7596c45d041e4a",
+    "public_module": "src/rna/background_scores.py"
+  },
+  {
+    "source": "scripts/scientific_strengthening_20260912/rna_components.py",
+    "source_sha256": "6fc18ead94605996599de7d73ca9f01ed548261eaed49457823e0effa5af00d8",
+    "public_module": "src/rna/components.py"
+  },
+  {
+    "source": "scripts/human_genomics_revision_20260920/common.py",
+    "source_sha256": "e271b13b74cfb65c265edb4a3c4b81d46f20419184d4f78fdcc96765e0cf99e3",
+    "public_module": "src/common/refined.py"
+  },
+  {
+    "source": "scripts/human_genomics_revision_20260920/analyze_rna.py",
+    "source_sha256": "558eee5e9a4fb0a45c61e696c239916c8edaea83e0ec649db3dfbbc19bf89d16",
+    "public_module": "src/rna/conditional_and_holdout.py"
+  },
+  {
+    "source": "scripts/human_genomics_revision_20260920/analyze_protein.py",
+    "source_sha256": "58f1397be4245e4150067d3bcdfd726f5c2da76222ecf0ebba0b2edd3135f420",
+    "public_module": "src/protein/identity_and_magnitude.py"
+  },
+  {
+    "source": "scripts/human_genomics_revision_20260920/analyze_clinical.py",
+    "source_sha256": "4cbba3190391cdb08c8991f69de69f73e3bcb889eaf7bfe88873f729cd432601",
+    "public_module": "src/clinical/baseline_and_costimulation.py"
+  },
+  {
+    "source": "scripts/tri_virtual_stage1_20260908/clinical_refinement.py",
+    "source_sha256": "48caa14267ac1b8f102aeccf5c957166bb8ff893ad27a33aeed1eb1c0c6058da",
+    "public_module": "src/clinical/longitudinal.py"
+  },
+  {
+    "source": "scripts/259_build_matusiak2024_crc_codex_spp1_hladr.py",
+    "source_sha256": "6257d385ecafee86331b4373c950e3328d1d7f478c4c0a5bea11ef77d5eb8f96",
+    "public_module": "src/protein/definitions.py"
+  },
+  {
+    "source": "scripts/human_genomics_submission_final_20260921/draw_figures.py",
+    "source_sha256": "18ca50a3797c892ebfa00e9755696715404fc311374297841ce906235b9c52d0",
+    "public_module": "src/reporting/figures.py"
+  },
+  {
+    "source": "scripts/human_genomics_6plus6_polished_20260921/draw_graphical_abstract.py",
+    "source_sha256": "a88530c0dc3b8c39cdf55d7e4c7813ef6fb1b2210947067053f650a0d88765db",
+    "public_module": "src/reporting/graphical_abstract.py"
+  },
+  {
+    "source": "scripts/human_genomics_submission_final_20260921/labels.py",
+    "source_sha256": "047ddccfa9d17e46f935a8958ab700074db01423225ddc8696ec6142e9b2a570",
+    "public_module": "src/reporting/labels.py"
+  },
+  {
+    "source": "scripts/04_gse132465_marker_preflight.py",
+    "source_sha256": "f96235fc76a7adb6fcdcebf572ad7e78c57cb87e10f6f1abe890f00f48fab06e",
+    "public_module": "src/data/discovery_132465.py",
+    "retained_functions": [
+      "extract_marker_matrix"
+    ]
+  },
+  {
+    "source": "scripts/07_gse146771_marker_preflight.py",
+    "source_sha256": "a24b86e27c78bdf08e16ab00585c167903d6f41abb7a2520aae22d05622c04e0",
+    "public_module": "src/data/discovery_146771.py",
+    "retained_functions": [
+      "extract_marker_matrix"
+    ]
+  },
+  {
+    "source": "scripts/124_build_gse200997_external_singlecell_validation.py",
+    "source_sha256": "a4626c74098ee66b705f8f7c90c7e0666033ffa46b3f9f18d38a178263a1cf18",
+    "public_module": "src/data/discovery_200997.py",
+    "retained_functions": [
+      "read_annotation",
+      "extract_wanted_counts",
+      "normalize_counts",
+      "mean_score"
+    ]
+  },
+  {
+    "source": "scripts/203_build_gse236581_response_aware_myeloid_validation.py",
+    "source_sha256": "6bba3750938d7b445c8cdabc77d651918cee888d55acaeec541d168820393b42",
+    "public_module": "src/clinical/source_longitudinal.py",
+    "retained_functions": [
+      "read_clinical",
+      "read_metadata",
+      "build_composition",
+      "aggregate_expression_and_coupling",
+      "make_feature_table"
+    ]
+  },
+  {
+    "source": "scripts/231_build_gse236581_composition_intrinsic_decomposition.py",
+    "source_sha256": "22c51752cfbfbb0a953d8c94eac1e6eebf94379a40cd2ffaa7e715b520477973",
+    "public_module": "src/clinical/source_compartments.py",
+    "retained_functions": [
+      "aggregate_compartment_expression",
+      "build_decomposition_composition"
+    ]
+  },
+  {
+    "source": "scripts/247_extract_gse236581_antigen_presentation_machinery.py",
+    "source_sha256": "b5078c3dc10a16597daf020b3a1058efb0a46e9d151af78a5deb5c31a28f402c",
+    "public_module": "src/clinical/source_antigen.py",
+    "retained_functions": [
+      "aggregate"
+    ]
+  },
+  {
+    "source": "scripts/248_build_gse236581_antigen_presentation_machinery.py",
+    "source_sha256": "1ebc9aff159800d95ebb5d59eaeab3308dc902b59133e06ab7dadc515de56466",
+    "public_module": "src/clinical/source_metrics.py",
+    "retained_functions": [
+      "build_patient_deltas"
+    ]
+  },
+  {
+    "source": "scripts/141_build_gse205506_ici_context_validation.py",
+    "source_sha256": "d35a01328dbc8f846a70418bccfbd79f09815d1250eca235650f9495a82a3ffa",
+    "public_module": "src/clinical/source_post_matrices.py",
+    "retained_functions": [
+      "ensure_raw_files",
+      "sample_metadata"
+    ]
+  },
+  {
+    "source": "scripts/205_build_gse205506_response_aware_myeloid_validation.py",
+    "source_sha256": "f96493de057e70c654cbc5fcfa2b8ced27e28aa1377e64e26d4a88c362784abc",
+    "public_module": "src/clinical/source_post.py",
+    "retained_functions": [
+      "read_clinical",
+      "read_samples",
+      "build_sample_features",
+      "build_response_analyses"
+    ]
+  },
+  {
+    "source": "scripts/250_extract_gse205506_antigen_machinery.py",
+    "source_sha256": "072dbc80066f76406b264d478c49c570659697bb3127a9ec933597efcd7a6a29",
+    "public_module": "src/clinical/source_post_antigen.py",
+    "retained_functions": [
+      "extract_sample"
+    ]
+  },
+  {
+    "source": "scripts/251_build_gse205506_antigen_machinery_external_localization.py",
+    "source_sha256": "d0ddbd2870058bad6ab203e924e740be5ba438deecd8144833b631e12275b1cb",
+    "public_module": "src/clinical/source_post_statistics.py",
+    "retained_functions": [
+      "build_primary_data",
+      "core_analysis",
+      "response_effect",
+      "permutation_effects",
+      "exact_p_values",
+      "bootstrap_effect",
+      "loo_non_pcr"
+    ]
+  },
+  {
+    "source": "scripts/186_build_patient_level_singlecell_meta_analysis.R",
+    "source_sha256": "389d9c4ee7ea849419bb13a0a5d9a093b991a1a4eb652aff8c9e40e797fd8fc9",
+    "public_module": "src/rna/discovery.R"
+  },
+  {
+    "public_module": "run.py",
+    "source": null,
+    "purpose": "Publication workflow interface, source-data assembly, or result rendering and validation; calls retained numerical implementations."
+  },
+  {
+    "public_module": "src/clinical/compartment_contrasts.py",
+    "source": "scripts/review_upgrade_20260910/final_checks.py",
+    "source_sha256": "8dc07982ded9308e5ffdb3c111b79986ab6af4f8c4a8d981c6e63f0de2ef84bc",
+    "retained_computation": "Dependent compartment correlations and synchronized patient bootstrap only."
+  },
+  {
+    "public_module": "src/clinical/post_treatment.py",
+    "source": null,
+    "purpose": "Publication workflow interface, source-data assembly, or result rendering and validation; calls retained numerical implementations."
+  },
+  {
+    "public_module": "src/data/clinical.py",
+    "source": null,
+    "purpose": "Publication workflow interface, source-data assembly, or result rendering and validation; calls retained numerical implementations."
+  },
+  {
+    "public_module": "src/data/discovery.py",
+    "source": null,
+    "purpose": "Publication workflow interface, source-data assembly, or result rendering and validation; calls retained numerical implementations."
+  },
+  {
+    "public_module": "src/protein/original_sensitivity.py",
+    "source": "scripts/259_build_matusiak2024_crc_codex_spp1_hladr.py",
+    "source_sha256": "6257d385ecafee86331b4373c950e3328d1d7f478c4c0a5bea11ef77d5eb8f96"
+  },
+  {
+    "public_module": "src/protein/sensitivity.py",
+    "source": "scripts/review_upgrade_20260910/context_sensitivity.py",
+    "source_sha256": "6a556509e0fd8aeeacfcd33420d33ddfe1ae915696364155b2365cadf6b6f59c"
+  },
+  {
+    "public_module": "src/reporting/prepare.py",
+    "source": "scripts/integrated_manuscript_20260909/prepare_figure_data.py",
+    "source_sha256": "931fe97326795ded66c4819c4cfa205e2c9911f2656b95c08b321c39d726e7ac"
+  },
+  {
+    "public_module": "src/reporting/table_labels.py",
+    "source": "scripts/reader_labels_v15_20260910/prepare_reader_labels.py",
+    "source_sha256": "6cdffc538c28a9ea7de43c622f605324f33b13a0cf1fa5a9bb576147fe6c5bc7"
+  },
+  {
+    "public_module": "src/reporting/table_sources.py",
+    "source": null,
+    "purpose": "Publication workflow interface, source-data assembly, or result rendering and validation; calls retained numerical implementations."
+  },
+  {
+    "public_module": "src/reporting/tables.py",
+    "source": null,
+    "purpose": "Publication workflow interface, source-data assembly, or result rendering and validation; calls retained numerical implementations."
+  },
+  {
+    "public_module": "src/reporting/validate.py",
+    "source": null,
+    "purpose": "Publication workflow interface, source-data assembly, or result rendering and validation; calls retained numerical implementations."
+  },
+  {
+    "public_module": "workflow_paths.py",
+    "source": null,
+    "purpose": "Publication workflow interface, source-data assembly, or result rendering and validation; calls retained numerical implementations."
+  }
+]

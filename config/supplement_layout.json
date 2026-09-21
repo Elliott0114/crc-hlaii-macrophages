@@ -1,0 +1,445 @@
+{
+  "Table S1": {
+    "1": [
+      "Supplementary Table S1. Genes, expression measures and analytical roles",
+      null,
+      null,
+      null
+    ],
+    "3": [
+      "Expression measure",
+      "Genes / membership",
+      "Genes (n)",
+      "Analytical role"
+    ],
+    "4": [
+      "SPP1",
+      "SPP1",
+      1,
+      "Single-gene marker"
+    ],
+    "5": [
+      "CXCL9",
+      "CXCL9",
+      1,
+      "Single-gene marker"
+    ],
+    "6": [
+      "Six-gene HLA-II",
+      "HLA-DRA; HLA-DRB1; HLA-DPA1; HLA-DPB1; CD74; CIITA",
+      6,
+      "RNA endpoint"
+    ],
+    "7": [
+      "HLA-DR",
+      "HLA-DRA; HLA-DRB1",
+      2,
+      "RNA endpoint"
+    ],
+    "8": [
+      "HLA-DP",
+      "HLA-DPA1; HLA-DPB1",
+      2,
+      "RNA endpoint"
+    ],
+    "9": [
+      "HLA-DQ",
+      "HLA-DQA1; HLA-DQB1",
+      2,
+      "RNA endpoint"
+    ],
+    "10": [
+      "HLA-II heterodimer transcripts",
+      "HLA-DRA; HLA-DRB1; HLA-DPA1; HLA-DPB1; HLA-DQA1; HLA-DQB1",
+      6,
+      "Clinical RNA endpoint"
+    ],
+    "11": [
+      "HLA-II transcriptional regulators",
+      "CIITA; RFX5; RFXANK; RFXAP",
+      4,
+      "Clinical RNA endpoint"
+    ],
+    "12": [
+      "Antigen processing and loading",
+      "CTSS; IFI30; CD74; HLA-DMA; HLA-DMB",
+      5,
+      "Clinical RNA endpoint"
+    ],
+    "13": [
+      "Costimulation",
+      "CD40; CD80; CD86",
+      3,
+      "Clinical RNA endpoint"
+    ],
+    "14": [
+      "APOE/LGALS3/TREM2 gene set",
+      "APOE; LGALS3; TREM2",
+      3,
+      "Clinical comparator"
+    ],
+    "15": [
+      "FOLR2-related score",
+      "FOLR2; LYVE1; SELENOP",
+      3,
+      "Core expression score; conditional models and M2."
+    ],
+    "16": [
+      "Inflammatory score",
+      "IL1B; S100A8; S100A9",
+      3,
+      "Core expression score; conditional models and M2."
+    ],
+    "17": [
+      "Interferon score (five genes)",
+      "ISG15; IFIT1; IFIT3; MX1; ISG20",
+      5,
+      "Comparator score; Fig. 2a; distinct from the 191-gene IFN-gamma reference background."
+    ],
+    "18": [
+      "Lysosomal gene set",
+      "LAMP1; LAMP2; CTSD; PSAP; GPNMB",
+      5,
+      "Comparator score; Fig. 2a."
+    ],
+    "19": [
+      "Neutrophil gene-set score",
+      "S100A8; FCGR3B; CSF3R; MPO; ELANE; PRTN3",
+      6,
+      "Post-treatment comparator"
+    ],
+    "20": [
+      "C1Q reference score",
+      "C1QA; C1QB; C1QC",
+      3,
+      "Reference background; conditional models and M1/M2."
+    ],
+    "21": [
+      "Monocyte-associated reference score",
+      "FCN1; VCAN; S100A12",
+      3,
+      "Reference background; conditional models and M1/M2."
+    ],
+    "22": [
+      "IFN-gamma reference score",
+      "191 non-overlapping Hallmark members; full list in Additional file 3",
+      191,
+      "Reference background; conditional models and M1/M2. MSigDB Hallmark 2020; Liberzon et al. [27]."
+    ],
+    "24": [
+      "Gene symbols identify the measured transcripts. Single-gene analyses use the named gene; leave-one-gene-out analyses omit the named gene from the corresponding module. The six-gene HLA-II score and the six-transcript heterodimer score have different gene compositions. Expression normalization and score construction follow the cohort-specific methods. The neutrophil score is used in the independent post-treatment comparison.",
+      null,
+      null,
+      null
+    ],
+    "25": [
+      "The reference backgrounds describe expression overlap, not causal confounding. Six-gene HLA-II includes CD74/CIITA; heterodimer transcripts instead include HLA-DQA1/HLA-DQB1. Neither measures antigen-presentation function.",
+      null,
+      null,
+      null
+    ]
+  },
+  "Table S2": {
+    "1": [
+      "Supplementary Table S2. Characteristics of the longitudinal colorectal cancer cohort",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "3": [
+      "Characteristic",
+      "Category",
+      "All patients (n = 20)",
+      null,
+      null,
+      null,
+      null
+    ],
+    "16": [
+      "GSE236581 colorectal cancer cohort, n = 20. Values are n (%) unless stated otherwise. All included patients have paired pretreatment and post-treatment samples and a recorded continuous tumour-regression ratio. MMR classification follows the recorded dMMR variable; MSI annotations were not used to reclassify patients. dMMR, deficient mismatch repair; pMMR, proficient mismatch repair. Clinical details derive from the source study [7]; reference numbers match the main manuscript.",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "19": [
+      "Patient-stage coverage in the two retained compartments",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "20": [
+      "Patient ID",
+      "Compartment",
+      "Cells before treatment",
+      "Cells after treatment",
+      "≥20 cells at both stages",
+      "dMMR",
+      "Chemotherapy combined"
+    ],
+    "63": [
+      "Treatment sampling labels",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "64": [
+      "Sampling stage",
+      "Definition",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "65": [
+      "Pre",
+      "Source pre-treatment tumour samples; biopsies within patient/stage pooled",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "66": [
+      "Post",
+      "Source post-treatment tumour samples; on-treatment samples not substituted",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "68": [
+      "Patient coverage: Yes/No indicates whether both stages contain at least 20 cells in that compartment. For dMMR and combined chemotherapy, 1 = Yes and 0 = No. Original Boolean coverage values are retained in the frozen source and the clinical data workbook.",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "Table S3": {
+    "1": [
+      "Supplementary Table S3. Non-neoplastic inflammatory reference comparisons",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "3": [
+      "Comparison",
+      "Expression measure",
+      "HC mean",
+      "Disease mean",
+      "Difference (95% CI)",
+      "Exact P",
+      "Holm P"
+    ],
+    "11": [
+      "GSE214695 [23]: 5 healthy controls (HC), 6 ulcerative colitis (UC) donors and 4 Crohn’s disease (CD) donors. Scores are donor means of expected detection probability at 1,500 UMIs (0–1 scale); differences are disease minus HC. Confidence intervals are pointwise donor-bootstrap 95% intervals. Two-sided exact permutation tests enumerate 462 UC–HC and 126 CD–HC allocations; Holm correction covers all six comparisons. Pointwise intervals are not simultaneous intervals for the adjusted tests. Anatomical site, medication and disease activity could not be adjusted in this small reference cohort.",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "Table S4": {
+    "1": [
+      "Supplementary Table S4. Post-treatment myeloid expression by pathological response",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "3": [
+      "A. SPP1, HLA-II and neutrophil expression",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "4": [
+      "Expression measure",
+      "pCR median",
+      "Non-pCR median",
+      "Expected direction",
+      "Direction-adjusted δ (95% CI)",
+      "Exact P",
+      "maxT P",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "9": [
+      "B. Antigen-presentation modules",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "10": [
+      "Expression measure",
+      "pCR median",
+      "Non-pCR median",
+      "Cliff’s δ (95% CI)",
+      null,
+      "Exact P",
+      "Westfall–Young P",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "16": [
+      "GSE205506 [24]: 13 post-treatment colorectal tumours, including 9 pathological complete responses (pCR) and 4 non-pCR. Measurements use patient-level myeloid pseudobulks. Panel A: positive direction-adjusted Cliff’s δ denotes higher HLA-II or lower SPP1/neutrophil scores in pCR. Panel B: positive δ denotes higher values in pCR. Intervals are pointwise bootstrap 95% intervals. Two-sided exact response-label tests enumerate 715 allocations. maxT correction covers the three endpoints in A; Westfall–Young correction covers the four modules in B as a separate family. These post-treatment group comparisons were not pooled with longitudinal correlations of treatment-associated changes.",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "19": [
+      "Patient values supporting Figure S6f and Table S4; also in Additional file 3, sheet 31",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "20": [
+      "Patient ID",
+      "Source sample ID",
+      "pCR (1=yes)",
+      "Treatment regimen",
+      "Myeloid cells",
+      "Library count",
+      "Costimulation score",
+      "CD40 log(1+CPM)",
+      "CD80 log(1+CPM)",
+      "CD86 log(1+CPM)",
+      "CD40 count",
+      "CD80 count",
+      "CD86 count"
+    ],
+    "36": [
+      "Interpretation of coverage and complete separation",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "37": [
+      "Topic",
+      "Interpretation",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "39": [
+      "Cliff delta interval",
+      "Within-group empirical bootstrap preserves the observed complete separation, yielding [-1,-1]. This is not evidence of zero population uncertainty.",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "40": [
+      "Multiplicity",
+      "The four antigen-related modules retain the exact maxT family over 715 joint label allocations; initial three endpoints retain a separate original family.",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

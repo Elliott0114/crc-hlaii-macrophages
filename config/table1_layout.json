@@ -1,0 +1,94 @@
+{
+  "columns": [
+    "Resource",
+    "Patients included",
+    "Comparison or measurement",
+    "Role"
+  ],
+  "rows": [
+    [
+      "GSE132465",
+      "computed from analysis outputs",
+      "Tumour versus normal myeloid RNA",
+      "Discovery"
+    ],
+    [
+      "GSE146771",
+      "computed from analysis outputs",
+      "Tumour versus normal, processed TPM",
+      "Detection-based discovery"
+    ],
+    [
+      "GSE200997",
+      "computed from analysis outputs",
+      "Tumour versus normal myeloid RNA",
+      "Discovery"
+    ],
+    [
+      "CRC Atlas external subset",
+      "computed from analysis outputs",
+      "Untreated tumour versus normal myeloid RNA",
+      "External population comparison"
+    ],
+    [
+      "Depth-eligible myeloid subset",
+      "computed from analysis outputs",
+      "Observed versus expected detection at 1,500 UMI",
+      "Sequencing-depth analysis"
+    ],
+    [
+      "Depth-eligible macrophage subset",
+      "computed from analysis outputs",
+      "Population expression and intracellular RNA associations",
+      "Macrophage analysis"
+    ],
+    [
+      "Additional Atlas studies",
+      "computed from analysis outputs",
+      "Adjusted RNA associations",
+      "Additional studies within the Atlas"
+    ],
+    [
+      "Higher-SPP1 subset",
+      "computed from analysis outputs",
+      "Conditional programme associations",
+      "Restricted expression range"
+    ],
+    [
+      "Matched programme comparisons",
+      "computed from analysis outputs",
+      "FOLR2-associated / inflammatory high–low contrasts",
+      "Matched SPP1, CXCL9 and depth"
+    ],
+    [
+      "Macrophage states present in both tissues",
+      "computed from analysis outputs",
+      "Composition and within-state expression",
+      "Expression and composition in states present in both tissues"
+    ],
+    [
+      "Matusiak et al. CODEX",
+      "computed from analysis outputs",
+      "SPP1, FOLR2, HLA-DR and local T cells",
+      "Independent spatial protein analysis"
+    ],
+    [
+      "GSE236581",
+      "computed from analysis outputs",
+      "Myeloid transcription and tumour regression",
+      "Treatment-associated changes"
+    ],
+    [
+      "GSE214695",
+      "computed from analysis outputs",
+      "Colonic macrophage RNA",
+      "Non-neoplastic inflammation"
+    ],
+    [
+      "GSE205506",
+      "computed from analysis outputs",
+      "Myeloid expression by pathological response",
+      "Independent post-treatment context"
+    ]
+  ]
+}

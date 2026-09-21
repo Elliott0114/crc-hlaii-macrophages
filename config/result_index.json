@@ -1,0 +1,3942 @@
+[
+  {
+    "result": "Figure_1A",
+    "description": "Study framework",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/reporting/tables.py",
+      "src/rna/discovery.R",
+      "src/rna/paired_atlas.py"
+    ],
+    "result_inputs": [
+      "results/atlas/manuscript_core_numbers.json",
+      "config/table1_layout.json"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE146771",
+      "GSE200997"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 1"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE146771_CRC.Leukocyte.10x.TPM.txt.gz",
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "metadata_cache/GSE146771_CRC.Leukocyte.10x.Metadata.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_1B",
+    "description": "Paired-tissue SPP1 enrichment",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/rna/discovery.R",
+      "src/rna/paired_atlas.py"
+    ],
+    "result_inputs": [
+      "results/atlas/manuscript_core_numbers.json",
+      "results/figure_inputs/figure1_external_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE146771",
+      "GSE200997"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 1"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE146771_CRC.Leukocyte.10x.TPM.txt.gz",
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "metadata_cache/GSE146771_CRC.Leukocyte.10x.Metadata.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_1C",
+    "description": "Common depth · 73 pairs",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/rna/depth_standardization.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figure1_depth_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 1"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_1D",
+    "description": "SPP1 and CXCL9 across HLA-II measurements",
+    "analysis_code": [
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_within_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 1"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_2A",
+    "description": "Four expression scores",
+    "analysis_code": [
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_context_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 2"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_2B",
+    "description": "Background-adjusted HLA-II",
+    "analysis_code": [
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/conditional_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 2"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_2C",
+    "description": "Nine source studies",
+    "analysis_code": [
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/conditional_studies.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 2"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_2D",
+    "description": "Individual genes: base model",
+    "analysis_code": [
+      "src/rna/sensitivity.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_context_sensitivity_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 2"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_2E",
+    "description": "Inflammatory genes: full model",
+    "analysis_code": [
+      "src/rna/components.py"
+    ],
+    "result_inputs": [
+      "results/expanded/rna/component_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE200997",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 2"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_3A",
+    "description": "Matched cells: patient differences",
+    "analysis_code": [
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_patient_effects.tsv",
+      "results/matching_spatial/rna_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 3"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_3B",
+    "description": "Higher-SPP1 range · 41 patients",
+    "analysis_code": [
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 3"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_3C",
+    "description": "Additional Atlas · 14 patients",
+    "analysis_code": [
+      "src/rna/additional_sources.py"
+    ],
+    "result_inputs": [
+      "results/context/additional_source_relationship_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 3"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_3D",
+    "description": "Reprocessed resources: fully adjusted associations",
+    "analysis_code": [
+      "src/rna/raw_counts.py"
+    ],
+    "result_inputs": [
+      "results/expanded/replication/primary_eight_comparisons.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE200997",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 3"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_3E",
+    "description": "HLA-II information across held-out studies",
+    "analysis_code": [
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/held_out_studies.tsv",
+      "results/refined/rna/held_out_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 3"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_4A",
+    "description": "HLA-DR",
+    "analysis_code": [
+      "src/protein/neighborhoods.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_spatial_cells.tsv.gz"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 4"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_4B",
+    "description": "FOLR2",
+    "analysis_code": [
+      "src/protein/neighborhoods.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_spatial_cells.tsv.gz"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 4"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_4C",
+    "description": "FOLR2–HLA-DR across definitions",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/protein/neighborhoods.py",
+      "src/protein/panel_sensitivity.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_panel_summary.tsv",
+      "results/matching_spatial/protein_summary.tsv",
+      "results/refined/protein/anchor_diagnostic_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 4"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_4D",
+    "description": "Direct SPP1–HLA-DR",
+    "analysis_code": [
+      "src/protein/classification.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_correlation_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 4"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_4E",
+    "description": "Local T cells: lineage gate",
+    "analysis_code": [
+      "src/protein/neighborhoods.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 4"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_5A",
+    "description": "Local T cells in low / high groups",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/quartile_patients.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_5B",
+    "description": "High − low: patient differences",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/quartile_patients.tsv",
+      "results/refined/protein/quartile_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_5C",
+    "description": "HLA-DR and total T cells",
+    "analysis_code": [
+      "src/protein/classification.py",
+      "src/protein/neighborhoods.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_neighborhood_summary.tsv",
+      "results/matching_spatial/protein_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_5D",
+    "description": "T-cell subtype composition",
+    "analysis_code": [
+      "src/protein/neighborhoods.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_5E",
+    "description": "T-cell identification and continuous CD3",
+    "analysis_code": [
+      "src/protein/sensitivity.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_neighborhood_sensitivity_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_6A",
+    "description": "Seven treatment-change measurements",
+    "analysis_code": [
+      "src/clinical/longitudinal.py",
+      "src/reporting/prepare.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figure4_clinical_associations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_6B",
+    "description": "SPP1 change",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_alignment_associations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_6C",
+    "description": "HLA-II heterodimer change",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_alignment_associations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_6D",
+    "description": "Heterodimer change and regression in the same 20 patients",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_lineage_patient_deltas.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_6E",
+    "description": "Direct compartment differences",
+    "analysis_code": [
+      "src/clinical/compartment_contrasts.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_dependent_lineage_contrasts.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_6F",
+    "description": "Adjustment for baseline expression",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/lineage_alignment.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/baseline_sensitivity.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure 6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_S1A",
+    "description": "SPP1 enrichment by source study",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/rna/discovery.R",
+      "src/rna/paired_atlas.py"
+    ],
+    "result_inputs": [
+      "results/atlas/manuscript_core_numbers.json",
+      "results/figure_inputs/figure1_external_summary.tsv",
+      "results/figure_inputs/figure1_study_effects.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE146771",
+      "GSE200997"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S1"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE146771_CRC.Leukocyte.10x.TPM.txt.gz",
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "metadata_cache/GSE146771_CRC.Leukocyte.10x.Metadata.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S1B",
+    "description": "Depth standardization by study",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/rna/depth_standardization.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figureS1_depth_studies.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S1"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S1C",
+    "description": "Expression and composition terms",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/rna/lineage_decomposition.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figure1_lineage_components.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S1"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S1D",
+    "description": "Shared-state coverage · 16 / 51 pairs",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/rna/states.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figureS2_state_support.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S1"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S1E",
+    "description": "Within-state SPP1 differences",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/rna/states.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figure2_state_decomposition.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S1"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S2A",
+    "description": "SPP1 and CXCL9 across RNA specifications",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/rna/normalization.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figureS3_normalization.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S2"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S2B",
+    "description": "Individual HLA-II transcripts",
+    "analysis_code": [
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_within_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S2"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S2C",
+    "description": "Gene omissions from fixed scores",
+    "analysis_code": [
+      "src/rna/sensitivity.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_context_sensitivity_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S2"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S2D",
+    "description": "RNA expression representations",
+    "analysis_code": [
+      "src/rna/sensitivity.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_context_sensitivity_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S2"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S2E",
+    "description": "Raw-count inflammatory components",
+    "analysis_code": [
+      "src/rna/components.py"
+    ],
+    "result_inputs": [
+      "results/expanded/rna/component_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE200997",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S2"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S2F",
+    "description": "Within- and between-patient SPP1 relationships",
+    "analysis_code": [
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_between_summary.tsv",
+      "results/context/rna_within_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S2"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S3A",
+    "description": "Matching covariate balance",
+    "analysis_code": [
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_matching_balance.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S3"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S3B",
+    "description": "Matched pairs per patient",
+    "analysis_code": [
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_coverage.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S3"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S3C",
+    "description": "DR information across held-out studies",
+    "analysis_code": [
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/held_out_studies.tsv",
+      "results/refined/rna/held_out_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S3"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S3D",
+    "description": "Added scores: M2 − M1 in every held-out study",
+    "analysis_code": [
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/held_out_studies.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S3"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S4A",
+    "description": "FOLR2 after spatial adjustment",
+    "analysis_code": [
+      "src/protein/neighborhoods.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S4"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S4B",
+    "description": "T-cell links after panel adjustment",
+    "analysis_code": [
+      "src/protein/neighborhoods.py",
+      "src/protein/panel_sensitivity.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_panel_summary.tsv",
+      "results/matching_spatial/protein_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S4"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S4C",
+    "description": "Assignment of source macrophage phenotypes",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/anchor_diagnostic_phenotypes.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S4"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S5A",
+    "description": "Local spatial adjustment within each retained cell set",
+    "analysis_code": [
+      "src/protein/neighborhoods.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S5B",
+    "description": "Tumour centre and invasive front",
+    "analysis_code": [
+      "src/protein/neighborhoods.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S5C",
+    "description": "Neighbourhood size",
+    "analysis_code": [
+      "src/protein/classification.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_neighborhood_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S5D",
+    "description": "Leave-one-patient summaries",
+    "analysis_code": [
+      "src/protein/sensitivity.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_spatial_leave_patient_out.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S5E",
+    "description": "T-cell and epithelial neighbourhoods",
+    "analysis_code": [
+      "src/protein/classification.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_neighborhood_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S5"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "Figure_S6A",
+    "description": "Seven baseline measurements",
+    "analysis_code": [
+      "src/clinical/longitudinal.py",
+      "src/reporting/prepare.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figure4_clinical_associations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_S6B",
+    "description": "HLA-II transcript subtypes",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_alignment_associations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_S6C",
+    "description": "Myeloid composition changes",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_composition_associations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_S6D",
+    "description": "Direct ΔSPP1–ΔHLA relationships",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_direct_delta_correlations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_S6E",
+    "description": "Direct molecular contrasts",
+    "analysis_code": [
+      "src/clinical/longitudinal.py",
+      "src/reporting/prepare.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figureS5_direct_contrasts.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Figure_S6F",
+    "description": "Post-treatment costimulation",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/post_treatment.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/costimulation_patients.tsv"
+    ],
+    "public_sources": [
+      "GSE205506"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --out-dir OUT --figure S6"
+    ],
+    "public_input_paths": [
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "D01",
+    "description": "Dataset D01. Data resources, study roles and access information",
+    "analysis_code": [
+      "src/clinical/inflammation.py",
+      "src/clinical/longitudinal.py",
+      "src/data/atlas_metadata.py",
+      "src/data/clinical.py",
+      "src/data/discovery.py",
+      "src/protein/classification.py",
+      "src/reporting/prepare.py",
+      "src/reporting/tables.py",
+      "src/rna/depth_standardization.py",
+      "src/rna/discovery.R",
+      "src/rna/paired_atlas.py",
+      "src/rna/states.py"
+    ],
+    "result_inputs": [
+      "results/source_tables/patient_level_singlecell_paired_deltas.csv",
+      "results/source_tables/crc_atlas_external_paired_meta_summary.csv",
+      "results/figure_inputs/figure1_study_effects.tsv",
+      "results/figure_inputs/figureS1_depth_studies.tsv",
+      "results/figure_inputs/figure2_macrophage_patient_differences.tsv",
+      "results/atlas/state_common_support.tsv",
+      "results/atlas/atlas_study_resources.tsv",
+      "config/resource_roles.json",
+      "results/context/protein_marker_gate_definition.tsv",
+      "results/atlas/ibd_patient_endpoints.tsv",
+      "results/longitudinal/clinical_patient_frame.tsv",
+      "data/external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE146771",
+      "GSE200997",
+      "GSE214695",
+      "GSE236581",
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE146771_CRC.Leukocyte.10x.TPM.txt.gz",
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "metadata_cache/GSE146771_CRC.Leukocyte.10x.Metadata.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz",
+      "external_validation/gse214695/GSE214695_RAW.tar",
+      "external_validation/gse214695/GSE214695_cell_annotation.csv.gz",
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D02",
+    "description": "Dataset D02. Source studies and nested patient counts",
+    "analysis_code": [
+      "src/data/atlas_metadata.py",
+      "src/reporting/prepare.py",
+      "src/reporting/tables.py",
+      "src/rna/depth_standardization.py",
+      "src/rna/discovery.R",
+      "src/rna/paired_atlas.py",
+      "src/rna/states.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figure1_study_effects.tsv",
+      "results/figure_inputs/figureS1_depth_studies.tsv",
+      "results/figure_inputs/figure2_macrophage_patient_differences.tsv",
+      "results/atlas/state_common_support.tsv",
+      "results/atlas/atlas_study_resources.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE146771",
+      "GSE200997"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE146771_CRC.Leukocyte.10x.TPM.txt.gz",
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "metadata_cache/GSE146771_CRC.Leukocyte.10x.Metadata.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D03",
+    "description": "Dataset D03. Study datasets with a common source",
+    "analysis_code": [
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "config/resource_roles.json"
+    ],
+    "public_sources": [],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": []
+  },
+  {
+    "result": "D04",
+    "description": "Dataset D04. Additional Atlas studies included in RNA analysis",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/additional_sources.py"
+    ],
+    "result_inputs": [
+      "results/context/additional_source_final_frame.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D05",
+    "description": "Dataset D05. Availability of samples in additional Atlas studies",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/additional_sources.py"
+    ],
+    "result_inputs": [
+      "results/context/additional_source_metadata_frame.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D06",
+    "description": "Dataset D06. Paired macrophage detection and abundance summaries",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/reporting/tables.py",
+      "src/rna/states.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figure2_macrophage_summary.tsv",
+      "results/figure_inputs/table_macrophage_abundance_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D07",
+    "description": "Dataset D07. SPP1 detection differences by study and cohort",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/reporting/tables.py",
+      "src/rna/discovery.R",
+      "src/rna/paired_atlas.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figure1_study_effects.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE146771",
+      "GSE200997"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE146771_CRC.Leukocyte.10x.TPM.txt.gz",
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "metadata_cache/GSE146771_CRC.Leukocyte.10x.Metadata.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D08",
+    "description": "Dataset D08. Coarse-lineage decomposition of paired tissue differences",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/reporting/tables.py",
+      "src/rna/lineage_decomposition.py"
+    ],
+    "result_inputs": [
+      "results/figure_inputs/figure1_lineage_components.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D09",
+    "description": "Dataset D09. Shared-state component estimates across analysis settings",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/states.py"
+    ],
+    "result_inputs": [
+      "results/atlas/state_decomposition_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D10",
+    "description": "Dataset D10. Patient coverage under shared-state inclusion rules",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/states.py"
+    ],
+    "result_inputs": [
+      "results/atlas/state_common_support.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D11",
+    "description": "Dataset D11. Cell-state estimates after omitting each study",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/state_leave_study_out.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D12",
+    "description": "Dataset D12. Combined within-patient RNA correlations",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_within_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D13",
+    "description": "Dataset D13. Combined gene-set associations",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_context_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D14",
+    "description": "Dataset D14. Gene-set associations by patient",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_context_patients.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D15",
+    "description": "Dataset D15. Joint SPP1 and CXCL9 RNA association summaries",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/states.py"
+    ],
+    "result_inputs": [
+      "results/atlas/cxcl9_spp1_hlaii_relationship_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D16",
+    "description": "Dataset D16. RNA normalization, state adjustment and positive-cell sensitivities",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/normalization.py"
+    ],
+    "result_inputs": [
+      "results/atlas/normalization_relationship_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D17",
+    "description": "Dataset D17. Combined gene-set sensitivity analyses",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/sensitivity.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_context_sensitivity_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D18",
+    "description": "Dataset D18. Combined between-patient RNA associations",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_between_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D19",
+    "description": "Dataset D19. SPP1 detection thresholds in non-tumour tissue",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/sensitivity.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_sparse_normal_sensitivity.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D20",
+    "description": "Dataset D20. Combined paired tumour–normal RNA associations",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_tissue_matched_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D21",
+    "description": "Dataset D21. Combined RNA associations in additional studies",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/additional_sources.py"
+    ],
+    "result_inputs": [
+      "results/context/additional_source_relationship_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D22",
+    "description": "Dataset D22. RNA associations by additional study",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/additional_sources.py"
+    ],
+    "result_inputs": [
+      "results/context/additional_source_study_effects.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D23",
+    "description": "Dataset D23. RNA covariates with no within-patient variation",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_constant_covariates.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D24",
+    "description": "Dataset D24. Patients and cells included in RNA matching analyses",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_coverage.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D25",
+    "description": "Dataset D25. Covariate balance before and after cell matching",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_matching_balance.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D26",
+    "description": "Dataset D26. Higher-SPP1 and matched RNA associations by patient",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_patient_effects.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D27",
+    "description": "Dataset D27. Combined higher-SPP1 and matched RNA associations",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "D28",
+    "description": "Dataset D28. Lineage-marker rules for macrophage identification",
+    "analysis_code": [
+      "src/protein/classification.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_marker_gate_definition.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D29",
+    "description": "Dataset D29. Performance of the classifier excluding SPP1 and HLA-DR",
+    "analysis_code": [
+      "src/protein/classification.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_patient_holdout_cv.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D30",
+    "description": "Dataset D30. Classification of SPP1 macrophages excluded from training",
+    "analysis_code": [
+      "src/protein/classification.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_withheld_spp1_recall.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D31",
+    "description": "Dataset D31. Performance of the classifier excluding FOLR2, SPP1 and HLA-DR",
+    "analysis_code": [
+      "src/protein/neighborhoods.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_classifier_cv.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D32",
+    "description": "Dataset D32. FOLR2 protein variation by tissue region",
+    "analysis_code": [
+      "src/protein/neighborhoods.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_folr2_measurement_quality.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D33",
+    "description": "Dataset D33. Classification of macrophage types excluded from training",
+    "analysis_code": [
+      "src/protein/neighborhoods.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_withheld_phenotype_assignment.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D34",
+    "description": "Dataset D34. Direct protein association sensitivities",
+    "analysis_code": [
+      "src/protein/original_sensitivity.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/source_tables/matusiak2024_codex_topology_summary.csv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D35",
+    "description": "Dataset D35. Combined protein correlations",
+    "analysis_code": [
+      "src/protein/classification.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_correlation_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D36",
+    "description": "Dataset D36. Combined protein-adjusted associations",
+    "analysis_code": [
+      "src/protein/panel_sensitivity.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_panel_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D37",
+    "description": "Dataset D37. Combined spatial protein associations",
+    "analysis_code": [
+      "src/protein/neighborhoods.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D38",
+    "description": "Dataset D38. Combined results for alternative T-cell measurements",
+    "analysis_code": [
+      "src/protein/sensitivity.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_neighborhood_sensitivity_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D39",
+    "description": "Dataset D39. Combined protein and neighbourhood associations",
+    "analysis_code": [
+      "src/protein/classification.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_neighborhood_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D40",
+    "description": "Dataset D40. Spatial associations after omitting each patient",
+    "analysis_code": [
+      "src/protein/sensitivity.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_spatial_leave_patient_out.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D41",
+    "description": "Dataset D41. Cells retained after spatial-block adjustment",
+    "analysis_code": [
+      "src/protein/neighborhoods.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_spatial_coverage.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D42",
+    "description": "Dataset D42. Protein markers of T-cell labels",
+    "analysis_code": [
+      "src/protein/neighborhoods.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_tcell_label_markers.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D43",
+    "description": "Dataset D43. Spatial protein associations by patient",
+    "analysis_code": [
+      "src/protein/neighborhoods.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/protein_patient_effects.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "D44",
+    "description": "Dataset D44. Treatment associations for seven expression measures",
+    "analysis_code": [
+      "src/clinical/longitudinal.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/longitudinal/clinical_associations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D45",
+    "description": "Dataset D45. Treatment associations by gene and cell population",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_alignment_associations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D46",
+    "description": "Dataset D46. Myeloid composition and tumour regression",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_composition_associations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D47",
+    "description": "Dataset D47. Treatment correlations in all myeloid cells versus the macrophage lineage",
+    "analysis_code": [
+      "src/clinical/compartment_contrasts.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_dependent_lineage_contrasts.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D48",
+    "description": "Dataset D48. Correlations between treatment-associated RNA changes",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_direct_delta_correlations.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D49",
+    "description": "Dataset D49. Direct contrasts between treatment correlations",
+    "analysis_code": [
+      "src/clinical/longitudinal.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/longitudinal/clinical_direct_contrasts.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D50",
+    "description": "Dataset D50. CRC patient characteristics and expression measurements",
+    "analysis_code": [
+      "src/clinical/longitudinal.py",
+      "src/data/clinical.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/longitudinal/clinical_patient_frame.tsv",
+      "data/external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D51",
+    "description": "Dataset D51. Patients and cells available for treatment analyses",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_analysis_coverage.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D52",
+    "description": "Dataset D52. Treatment-associated RNA changes by patient",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_lineage_patient_deltas.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D53",
+    "description": "Dataset D53. Myeloid cell proportions before and after treatment",
+    "analysis_code": [
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/clinical_myeloid_composition.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "D54",
+    "description": "Dataset D54. Inflammatory reference measurements by donor",
+    "analysis_code": [
+      "src/clinical/inflammation.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/atlas/ibd_patient_endpoints.tsv"
+    ],
+    "public_sources": [
+      "GSE214695"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse214695/GSE214695_RAW.tar",
+      "external_validation/gse214695/GSE214695_cell_annotation.csv.gz"
+    ]
+  },
+  {
+    "result": "D55",
+    "description": "Dataset D55. Inflammatory reference sample flow and cell counts",
+    "analysis_code": [
+      "src/clinical/inflammation.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/atlas/ibd_sample_flow.tsv"
+    ],
+    "public_sources": [
+      "GSE214695"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse214695/GSE214695_RAW.tar",
+      "external_validation/gse214695/GSE214695_cell_annotation.csv.gz"
+    ]
+  },
+  {
+    "result": "D56",
+    "description": "Dataset D56. SPP1 expression and HLA-II and neutrophil gene-set scores by pathological response",
+    "analysis_code": [
+      "src/clinical/post_treatment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/source_tables/gse205506_response_primary_associations.csv"
+    ],
+    "public_sources": [
+      "GSE205506"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "D57",
+    "description": "Dataset D57. Antigen-presentation and related expression measures by pathological response",
+    "analysis_code": [
+      "src/clinical/post_treatment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/source_tables/gse205506_antigen_machinery_core_associations.csv"
+    ],
+    "public_sources": [
+      "GSE205506"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "18_RNA_backgrounds: Background-adjusted summaries",
+    "description": "Background-adjusted summaries",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/conditional_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "18_RNA_backgrounds: Patient estimates and estimability",
+    "description": "Patient estimates and estimability",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/conditional_patients.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "18_RNA_backgrounds: Study-specific conditional estimates",
+    "description": "Study-specific conditional estimates",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/conditional_studies.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "19_RNA_components: Four-component family",
+    "description": "Four-component family",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/component_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "19_RNA_components: Patient component estimates and non-estimable reasons",
+    "description": "Patient component estimates and non-estimable reasons",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/component_patients.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "19_RNA_components: Complete original nine inflammatory-component comparisons",
+    "description": "Complete original nine inflammatory-component comparisons",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/components.py"
+    ],
+    "result_inputs": [
+      "results/expanded/rna/component_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE200997",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "20_Study_holdout: Descriptive equal-study performance; no CI or P",
+    "description": "Descriptive equal-study performance; no CI or P",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/held_out_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "20_Study_holdout: Held-out studies and paired increments",
+    "description": "Held-out studies and paired increments",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/held_out_studies.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "20_Study_holdout: Held-out patient performance",
+    "description": "Held-out patient performance",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/held_out_patients.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "20_Study_holdout: Training/test separation",
+    "description": "Training/test separation",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/held_out_folds.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "20_Study_holdout: Fitted model coefficients",
+    "description": "Fitted model coefficients",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/conditional_and_holdout.py"
+    ],
+    "result_inputs": [
+      "results/refined/rna/held_out_coefficients.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "21_Protein_identity: Selected counts per patient",
+    "description": "Selected counts per patient",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/definition_coverage.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "21_Protein_identity: Patient definition intersections / unions",
+    "description": "Patient definition intersections / unions",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/definition_overlap.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "21_Protein_identity: Source phenotype assignments: classifiers versus gates",
+    "description": "Source phenotype assignments: classifiers versus gates",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/definition_phenotype_assignment.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "21_Protein_identity: Selected / excluded lineage-marker profiles; regional all-cell ranks",
+    "description": "Selected / excluded lineage-marker profiles; regional all-cell ranks",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/selected_excluded_marker_profiles.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "22_Training_coverage: Fixed diagnostic: remove versus retain phenotype anchors",
+    "description": "Fixed diagnostic: remove versus retain phenotype anchors",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/anchor_diagnostic_cv.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "22_Training_coverage: Source phenotype recognition per patient",
+    "description": "Source phenotype recognition per patient",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/anchor_diagnostic_phenotypes.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "22_Training_coverage: Descriptive FOLR2-HLA-DR diagnostic summaries",
+    "description": "Descriptive FOLR2-HLA-DR diagnostic summaries",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/anchor_diagnostic_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "22_Training_coverage: Patient diagnostic correlations",
+    "description": "Patient diagnostic correlations",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/anchor_diagnostic_patient_effects.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "22_Training_coverage: Original main classifier: patient-held-out anchor performance",
+    "description": "Original main classifier: patient-held-out anchor performance",
+    "analysis_code": [
+      "src/protein/classification.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_patient_holdout_cv.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "23_Local_T_magnitude: Descriptive high-low difference in percentage points",
+    "description": "Descriptive high-low difference in percentage points",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/quartile_summary.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "23_Local_T_magnitude: Patient high-low differences",
+    "description": "Patient high-low differences",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/quartile_patients.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "23_Local_T_magnitude: Region quartile definitions and coverage",
+    "description": "Region quartile definitions and coverage",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/quartile_regions.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "23_Local_T_magnitude: Exact neighbour recomputation checks",
+    "description": "Exact neighbour recomputation checks",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/protein/neighbor_recomputation.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  },
+  {
+    "result": "24_Clinical_baseline: Patient baseline and changes in two compartments",
+    "description": "Patient baseline and changes in two compartments",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/longitudinal_patients.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "24_Clinical_baseline: Descriptive baseline-adjusted associations",
+    "description": "Descriptive baseline-adjusted associations",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/baseline_sensitivity.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "24_Clinical_baseline: Stage-specific pseudobulk and gene measurements",
+    "description": "Stage-specific pseudobulk and gene measurements",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/patient_stage_values.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "25_Costimulation: Individual post-treatment values and raw counts",
+    "description": "Individual post-treatment values and raw counts",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/post_treatment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/costimulation_patients.tsv"
+    ],
+    "public_sources": [
+      "GSE205506"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "25_Costimulation: Gene presence and pseudobulk detection; not per-cell positivity",
+    "description": "Gene presence and pseudobulk detection; not per-cell positivity",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/post_treatment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/costimulation_gene_coverage.tsv"
+    ],
+    "public_sources": [
+      "GSE205506"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "25_Costimulation: Reproduced four-module exact maxT results",
+    "description": "Reproduced four-module exact maxT results",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/post_treatment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/post_treatment_recomputation.tsv"
+    ],
+    "public_sources": [
+      "GSE205506"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "26_Gene_depth_definitions: Explicit gene sets; original and expanded depth remain distinct",
+    "description": "Explicit gene sets; original and expanded depth remain distinct",
+    "analysis_code": [
+      "src/reporting/prepare.py",
+      "src/reporting/tables.py",
+      "src/rna/gene_definitions.py"
+    ],
+    "result_inputs": [
+      "results/refined/gene_depth_definitions.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "26_Gene_depth_definitions: Aligned endpoint memberships",
+    "description": "Aligned endpoint memberships",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_endpoint_definitions.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "27_Raw_count_sensitivity: Eight pre-existing comparisons; overlapping discovery resources",
+    "description": "Eight pre-existing comparisons; overlapping discovery resources",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/raw_counts.py"
+    ],
+    "result_inputs": [
+      "results/expanded/replication/primary_eight_comparisons.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE200997",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "27_Raw_count_sensitivity: Patient associations and specifications",
+    "description": "Patient associations and specifications",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/raw_counts.py"
+    ],
+    "result_inputs": [
+      "results/expanded/replication/patient_associations.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE200997",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "28_Matched_cell_pairs: Original matched-cell pair identifiers; no replacement",
+    "description": "Original matched-cell pair identifiers; no replacement",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/matching.py"
+    ],
+    "result_inputs": [
+      "results/matching_spatial/rna_matched_pairs.tsv.gz"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Table 1",
+    "description": "Table 1",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/inflammation.py",
+      "src/clinical/longitudinal.py",
+      "src/clinical/post_treatment.py",
+      "src/data/atlas_metadata.py",
+      "src/data/clinical.py",
+      "src/data/discovery.py",
+      "src/protein/classification.py",
+      "src/protein/identity_and_magnitude.py",
+      "src/reporting/prepare.py",
+      "src/reporting/tables.py",
+      "src/rna/additional_sources.py",
+      "src/rna/depth_standardization.py",
+      "src/rna/discovery.R",
+      "src/rna/matching.py",
+      "src/rna/paired_atlas.py",
+      "src/rna/states.py"
+    ],
+    "result_inputs": [
+      "results/source_tables/patient_level_singlecell_paired_deltas.csv",
+      "results/source_tables/crc_atlas_external_paired_meta_summary.csv",
+      "results/figure_inputs/figure1_study_effects.tsv",
+      "results/figure_inputs/figureS1_depth_studies.tsv",
+      "results/figure_inputs/figure2_macrophage_patient_differences.tsv",
+      "results/atlas/state_common_support.tsv",
+      "results/atlas/atlas_study_resources.tsv",
+      "config/table1_layout.json",
+      "results/context/additional_source_relationship_summary.tsv",
+      "results/matching_spatial/rna_summary.tsv",
+      "results/refined/protein/definition_coverage.tsv",
+      "results/context/protein_marker_gate_definition.tsv",
+      "results/atlas/ibd_patient_endpoints.tsv",
+      "results/longitudinal/clinical_patient_frame.tsv",
+      "data/external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "results/refined/clinical/costimulation_patients.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE146771",
+      "GSE200997",
+      "GSE205506",
+      "GSE214695",
+      "GSE236581",
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE146771_CRC.Leukocyte.10x.TPM.txt.gz",
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "metadata_cache/GSE146771_CRC.Leukocyte.10x.Metadata.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz",
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse214695/GSE214695_RAW.tar",
+      "external_validation/gse214695/GSE214695_cell_annotation.csv.gz",
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad",
+      "atlas/crc_atlas_core_czi.h5ad",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "Table S1",
+    "description": "Table S1",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/background_scores.py",
+      "src/rna/gene_definitions.py"
+    ],
+    "result_inputs": [
+      "config/supplement_layout.json",
+      "results/expanded/rna/gene_definitions.json"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "MSigDB Hallmark"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Table S2",
+    "description": "Table S2",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/lineage_alignment.py",
+      "src/clinical/longitudinal.py",
+      "src/data/clinical.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "config/supplement_layout.json",
+      "results/longitudinal/clinical_patient_frame.tsv",
+      "data/external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "results/refined/clinical/longitudinal_patients.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Table S3",
+    "description": "Table S3",
+    "analysis_code": [
+      "src/clinical/inflammation.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "config/supplement_layout.json",
+      "results/atlas/ibd_comparison_summary.tsv"
+    ],
+    "public_sources": [
+      "GSE214695"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse214695/GSE214695_RAW.tar",
+      "external_validation/gse214695/GSE214695_cell_annotation.csv.gz"
+    ]
+  },
+  {
+    "result": "Table S4",
+    "description": "Table S4",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/post_treatment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "config/supplement_layout.json",
+      "results/source_tables/gse205506_response_primary_associations.csv",
+      "results/source_tables/gse205506_antigen_machinery_core_associations.csv",
+      "results/refined/clinical/costimulation_patients.tsv"
+    ],
+    "public_sources": [
+      "GSE205506"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "Graphical abstract",
+    "description": "Graphical abstract",
+    "analysis_code": [
+      "src/protein/identity_and_magnitude.py",
+      "src/protein/neighborhoods.py",
+      "src/reporting/graphical_abstract.py",
+      "src/reporting/tables.py",
+      "src/rna/context.py"
+    ],
+    "result_inputs": [
+      "results/context/rna_context_summary.tsv",
+      "results/matching_spatial/protein_summary.tsv",
+      "results/refined/protein/quartile_summary.tsv"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py figures --steps graphical-abstract --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad",
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "17_Analysis_index",
+    "description": "17_Analysis_index",
+    "analysis_code": [
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "docs/analysis_index.tsv"
+    ],
+    "public_sources": [],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": []
+  },
+  {
+    "result": "29_Figure_locations",
+    "description": "29_Figure_locations",
+    "analysis_code": [
+      "src/reporting/figures.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "publication/panel_manifest.json",
+      "publication/plotted_source_records.json"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE146771",
+      "GSE200997",
+      "GSE205506",
+      "GSE214695",
+      "GSE236581",
+      "MSigDB Hallmark",
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE146771_CRC.Leukocyte.10x.TPM.txt.gz",
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "metadata_cache/GSE146771_CRC.Leukocyte.10x.Metadata.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz",
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse214695/GSE214695_RAW.tar",
+      "external_validation/gse214695/GSE214695_cell_annotation.csv.gz",
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad",
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "30_Figure_values",
+    "description": "30_Figure_values",
+    "analysis_code": [
+      "src/reporting/figures.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "publication/plotted_source_records.json"
+    ],
+    "public_sources": [
+      "CRC Atlas",
+      "GSE132465",
+      "GSE146771",
+      "GSE200997",
+      "GSE205506",
+      "GSE214695",
+      "GSE236581",
+      "MSigDB Hallmark",
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "expression_cache/GSE146771_CRC.Leukocyte.10x.TPM.txt.gz",
+      "expression_cache/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz",
+      "metadata_cache/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz",
+      "metadata_cache/GSE146771_CRC.Leukocyte.10x.Metadata.txt.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_cell_annotation.csv.gz",
+      "external_validation/gse200997/GSE200997_GEO_processed_CRC_10X_raw_UMI_count_matrix.csv.gz",
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz",
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse214695/GSE214695_RAW.tar",
+      "external_validation/gse214695/GSE214695_cell_annotation.csv.gz",
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad",
+      "pathway_priors/MSigDB_Hallmark_2020.tsv",
+      "atlas/crc_atlas_core_czi.h5ad",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "31_Post_treatment_patients",
+    "description": "31_Post_treatment_patients",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/post_treatment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/costimulation_patients.tsv"
+    ],
+    "public_sources": [
+      "GSE205506"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse205506/GSE205506-GPL29480_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506-GPL24676_series_matrix.txt.gz",
+      "external_validation/gse205506/GSE205506_RAW.tar",
+      "external_validation/gse205506/CRC_ICB_source/S153561082300137X-mmc2.xlsx"
+    ]
+  },
+  {
+    "result": "32_Baseline_associations",
+    "description": "32_Baseline_associations",
+    "analysis_code": [
+      "src/clinical/baseline_and_costimulation.py",
+      "src/clinical/lineage_alignment.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/refined/clinical/baseline_sensitivity.tsv"
+    ],
+    "public_sources": [
+      "GSE236581"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external_validation/gse236581/GSE236581_counts.mtx.gz",
+      "external_validation/gse236581/S1535610824002344_mmc2_table_s1.xlsx",
+      "external_validation/gse236581/GSE236581_CRC-ICB_metadata.txt.gz",
+      "external_validation/gse236581/GSE236581_features.tsv.gz"
+    ]
+  },
+  {
+    "result": "Additional file 3: original eight-target BH family",
+    "description": "All eight original target tests in sheet 02_Paired_tissue",
+    "analysis_code": [
+      "src/reporting/tables.py",
+      "src/rna/paired_atlas.py"
+    ],
+    "result_inputs": [
+      "results/source_tables/crc_atlas_external_paired_meta_summary.csv"
+    ],
+    "public_sources": [
+      "CRC Atlas"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "atlas/crc_atlas_core_czi.h5ad"
+    ]
+  },
+  {
+    "result": "Additional file 3: Figure S5d patient display index",
+    "description": "CODEX leave-one-patient-out display labels in sheet 12_Spatial_patients",
+    "analysis_code": [
+      "src/protein/sensitivity.py",
+      "src/reporting/tables.py"
+    ],
+    "result_inputs": [
+      "results/context/protein_spatial_leave_patient_out.tsv"
+    ],
+    "public_sources": [
+      "Matusiak 2024 CODEX"
+    ],
+    "commands": [
+      "python run.py all --data-root DATA --out-dir OUT",
+      "python run.py tables --out-dir OUT"
+    ],
+    "public_input_paths": [
+      "external/matusiak2024_spatial_mac_map/sample_clinical_data_Spatial_Mac_Map.xlsx",
+      "external/matusiak2024_spatial_mac_map/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "external/matusiak2024_spatial_mac_map/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    ]
+  }
+]

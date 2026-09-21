@@ -1,0 +1,2852 @@
+{
+  "D01": [
+    {
+      "column": "resource"
+    },
+    {
+      "column": "included_n"
+    },
+    {
+      "column": "unit"
+    },
+    {
+      "column": "role"
+    },
+    {
+      "column": "comparison"
+    },
+    {
+      "column": "measurement"
+    },
+    {
+      "column": "source_family"
+    },
+    {
+      "column": "source_url"
+    }
+  ],
+  "D02": [
+    {
+      "column": "study",
+      "labels": {
+        "Huang_2024_Nat_Cancer": "Huang 2024 Nat Cancer",
+        "Joanito_2022_Nat_Genet": "Joanito 2022 Nat Genet",
+        "Liu_2024_Cancer_Res": "Liu 2024 Cancer Res",
+        "MUI_Innsbruck": "MUI Innsbruck",
+        "Pelka_2021_Cell": "Pelka 2021 Cell",
+        "Qi_2022_Nat_Commun": "Qi 2022 Nat Commun",
+        "Qian_2020_Cell_Res": "Qian 2020 Cell Res",
+        "Uhlitz_2021_EMBO_Mol_Med": "Uhlitz 2021 EMBO Mol Med",
+        "Wu_2022_Cancer_Discov": "Wu 2022 Cancer Discov",
+        "Zheng_2022_Signal_Transduct_Target_Ther": "Zheng 2022 Signal Transduct Target Ther"
+      }
+    },
+    {
+      "column": "cohort"
+    },
+    {
+      "column": "primary_pairs"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "depth_myeloid_pairs"
+    },
+    {
+      "column": "depth_macrophage_pairs"
+    },
+    {
+      "column": "common_state_pairs"
+    },
+    {
+      "column": "doi"
+    },
+    {
+      "column": "pmid"
+    }
+  ],
+  "D03": [
+    {
+      "column": "Source study or dataset"
+    },
+    {
+      "column": "Related datasets and analyses"
+    }
+  ],
+  "D04": [
+    {
+      "column": "study_id"
+    },
+    {
+      "column": "patients"
+    },
+    {
+      "column": "cells"
+    },
+    {
+      "column": "doi"
+    }
+  ],
+  "D05": [
+    {
+      "column": "study_id"
+    },
+    {
+      "column": "patients"
+    },
+    {
+      "column": "cells"
+    },
+    {
+      "column": "doi"
+    }
+  ],
+  "D06": [
+    {
+      "column": "endpoint",
+      "labels": {
+        "HLAII": "Six-gene HLA-II",
+        "SPP1_lognorm": "SPP1 lognorm",
+        "HLAII_lognorm": "HLA-II lognorm",
+        "CXCL9_lognorm": "CXCL9 lognorm"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "holm_p_3"
+    },
+    {
+      "column": "scale"
+    }
+  ],
+  "D07": [
+    {
+      "column": "study",
+      "labels": {
+        "Huang_2024_Nat_Cancer": "Huang 2024 Nat Cancer",
+        "Joanito_2022_Nat_Genet": "Joanito 2022 Nat Genet",
+        "Liu_2024_Cancer_Res": "Liu 2024 Cancer Res",
+        "MUI_Innsbruck": "MUI Innsbruck",
+        "Pelka_2021_Cell": "Pelka 2021 Cell",
+        "Qi_2022_Nat_Commun": "Qi 2022 Nat Commun",
+        "Qian_2020_Cell_Res": "Qian 2020 Cell Res",
+        "Uhlitz_2021_EMBO_Mol_Med": "Uhlitz 2021 EMBO Mol Med",
+        "Wu_2022_Cancer_Discov": "Wu 2022 Cancer Discov",
+        "Zheng_2022_Signal_Transduct_Target_Ther": "Zheng 2022 Signal Transduct Target Ther"
+      }
+    },
+    {
+      "column": "cohort"
+    },
+    {
+      "column": "n_pairs"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    }
+  ],
+  "D08": [
+    {
+      "column": "specification",
+      "labels": {
+        "primary_all_three_lineages_min1": "Monocytes, macrophages and dendritic cells; at least one cell"
+      }
+    },
+    {
+      "column": "grouping",
+      "labels": {
+        "monocyte_macrophage_dendritic": "Monocytes, macrophages and dendritic cells"
+      }
+    },
+    {
+      "column": "feature",
+      "labels": {
+        "apc_mhcii": "Six-gene HLA-II"
+      }
+    },
+    {
+      "column": "members"
+    },
+    {
+      "column": "component",
+      "labels": {
+        "composition_component": "Cell-proportion contribution",
+        "total_difference": "Total tumour–normal difference",
+        "within_lineage_component": "Within-cell-type expression contribution"
+      }
+    },
+    {
+      "column": "n_pairs"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "equal_study_estimate"
+    },
+    {
+      "column": "hierarchical_bootstrap_ci_low"
+    },
+    {
+      "column": "hierarchical_bootstrap_ci_high"
+    },
+    {
+      "column": "exact_study_signflip_p"
+    },
+    {
+      "column": "n_positive_studies"
+    },
+    {
+      "column": "n_negative_studies"
+    },
+    {
+      "column": "n_zero_studies"
+    },
+    {
+      "column": "study_direction_concordance"
+    },
+    {
+      "column": "reml_n_studies"
+    },
+    {
+      "column": "reml_estimate"
+    },
+    {
+      "column": "reml_ci_low"
+    },
+    {
+      "column": "reml_ci_high"
+    },
+    {
+      "column": "reml_p"
+    },
+    {
+      "column": "prediction_low"
+    },
+    {
+      "column": "prediction_high"
+    },
+    {
+      "column": "tau2"
+    },
+    {
+      "column": "i2_percent"
+    },
+    {
+      "column": "six_test_fdr"
+    },
+    {
+      "column": "interval_excludes_zero"
+    },
+    {
+      "column": "study_level_supported"
+    }
+  ],
+  "D09": [
+    {
+      "column": "k"
+    },
+    {
+      "column": "mincell"
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "CXCL9": "CXCL9: expected detection at 1,500 UMIs",
+        "CXCL9_detected": "CXCL9: observed detection",
+        "CXCL9_lognorm": "CXCL9: log-normalized expression",
+        "HLAII": "Six-gene HLA-II: expected detection at 1,500 UMIs",
+        "HLAII_detected": "Six-gene HLA-II: observed detection",
+        "HLAII_lognorm": "Six-gene HLA-II: log-normalized expression",
+        "SPP1": "SPP1: expected detection at 1,500 UMIs",
+        "SPP1_detected": "SPP1: observed detection",
+        "SPP1_lognorm": "SPP1: log-normalized expression"
+      }
+    },
+    {
+      "column": "component",
+      "labels": {
+        "within": "Within-state expression",
+        "composition": "Cell-state composition",
+        "total": "Shared-state total",
+        "full_difference": "Full-population difference"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "primary_holm_p"
+    }
+  ],
+  "D10": [
+    {
+      "column": "study_id"
+    },
+    {
+      "column": "donor_id"
+    },
+    {
+      "column": "k"
+    },
+    {
+      "column": "mincell"
+    },
+    {
+      "column": "common_states"
+    },
+    {
+      "column": "normal_coverage"
+    },
+    {
+      "column": "tumor_coverage"
+    },
+    {
+      "column": "eligible"
+    }
+  ],
+  "D11": [
+    {
+      "column": "endpoint",
+      "labels": {
+        "HLAII": "Six-gene HLA-II"
+      }
+    },
+    {
+      "column": "omitted_study"
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    }
+  ],
+  "D12": [
+    {
+      "column": "sample_type",
+      "labels": {
+        "normal": "Non-tumour",
+        "tumor": "Tumour"
+      }
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "heterodimer": "HLA-II heterodimer transcripts",
+        "heterodimer_without_HLA-DPA1": "HLA-II heterodimer transcripts (excluding HLA-DPA1)",
+        "heterodimer_without_HLA-DPB1": "HLA-II heterodimer transcripts (excluding HLA-DPB1)",
+        "heterodimer_without_HLA-DQA1": "HLA-II heterodimer transcripts (excluding HLA-DQA1)",
+        "heterodimer_without_HLA-DQB1": "HLA-II heterodimer transcripts (excluding HLA-DQB1)",
+        "heterodimer_without_HLA-DRA": "HLA-II heterodimer transcripts (excluding HLA-DRA)",
+        "heterodimer_without_HLA-DRB1": "HLA-II heterodimer transcripts (excluding HLA-DRB1)",
+        "legacy_HLAII": "Six-gene HLA-II",
+        "legacy_HLAII_without_CD74": "Six-gene HLA-II (excluding CD74)",
+        "legacy_HLAII_without_CIITA": "Six-gene HLA-II (excluding CIITA)",
+        "legacy_HLAII_without_HLA-DPA1": "Six-gene HLA-II (excluding HLA-DPA1)",
+        "legacy_HLAII_without_HLA-DPB1": "Six-gene HLA-II (excluding HLA-DPB1)",
+        "legacy_HLAII_without_HLA-DRA": "Six-gene HLA-II (excluding HLA-DRA)",
+        "legacy_HLAII_without_HLA-DRB1": "Six-gene HLA-II (excluding HLA-DRB1)",
+        "loading": "Antigen processing and loading",
+        "regulation": "HLA-II transcriptional regulators"
+      }
+    },
+    {
+      "column": "target"
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "rho_ci_low"
+    },
+    {
+      "column": "rho_ci_high"
+    },
+    {
+      "column": "holm_p_7_modules"
+    }
+  ],
+  "D13": [
+    {
+      "column": "program",
+      "labels": {
+        "inflammatory": "IL1B/S100A8/S100A9 gene set",
+        "interferon_response": "Interferon-response gene set",
+        "lysosomal": "Lysosomal gene set",
+        "resident_associated": "FOLR2/LYVE1/SELENOP gene set"
+      }
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "legacy_HLAII": "Six-gene HLA-II"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "rho_ci_low"
+    },
+    {
+      "column": "rho_ci_high"
+    },
+    {
+      "column": "holm_p_8_context_tests"
+    }
+  ],
+  "D14": [
+    {
+      "column": "study_id"
+    },
+    {
+      "column": "donor_id"
+    },
+    {
+      "column": "sample_type",
+      "labels": {
+        "tumor": "Tumour"
+      }
+    },
+    {
+      "column": "n_cells"
+    },
+    {
+      "column": "program",
+      "labels": {
+        "interferon_response": "Interferon-response gene set",
+        "resident_associated": "FOLR2/LYVE1/SELENOP gene set",
+        "inflammatory": "IL1B/S100A8/S100A9 gene set",
+        "lysosomal": "Lysosomal gene set"
+      }
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "legacy_HLAII": "Six-gene HLA-II"
+      }
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "fisher_z"
+    }
+  ],
+  "D15": [
+    {
+      "column": "adjust_states"
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "spp1_z": "SPP1–HLA-II association",
+        "cxcl9_z": "CXCL9–HLA-II association",
+        "z_difference": "CXCL9 minus SPP1 association (Fisher z)"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "rho_ci_low"
+    },
+    {
+      "column": "rho_ci_high"
+    }
+  ],
+  "D16": [
+    {
+      "column": "scale",
+      "labels": {
+        "raw_counts": "Raw counts",
+        "target_excluded_umi": "Normalization excluding target-gene counts",
+        "total_umi": "Normalization by total UMI count"
+      }
+    },
+    {
+      "column": "adjust_states"
+    },
+    {
+      "column": "min5"
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "spp1_z": "SPP1–HLA-II association",
+        "cxcl9_z": "CXCL9–HLA-II association",
+        "z_difference": "CXCL9 minus SPP1 association (Fisher z)"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "rho_ci_low"
+    },
+    {
+      "column": "rho_ci_high"
+    }
+  ],
+  "D17": [
+    {
+      "column": "representation",
+      "labels": {
+        "excluded_denominator": "Normalization excluding target and gene-set counts",
+        "expected1500": "Expected detection at 1,500 UMIs",
+        "logcount": "Log-transformed counts",
+        "lognorm": "Log-normalized expression"
+      }
+    },
+    {
+      "column": "program",
+      "labels": {
+        "inflammatory": "IL1B/S100A8/S100A9 gene set",
+        "interferon_response": "Interferon-response gene set",
+        "lysosomal": "Lysosomal gene set",
+        "resident_associated": "FOLR2/LYVE1/SELENOP gene set",
+        "inflammatory_without_IL1B": "IL1B/S100A8/S100A9 gene set (excluding IL1B)",
+        "inflammatory_without_S100A8": "IL1B/S100A8/S100A9 gene set (excluding S100A8)",
+        "inflammatory_without_S100A9": "IL1B/S100A8/S100A9 gene set (excluding S100A9)",
+        "resident_associated_without_FOLR2": "FOLR2/LYVE1/SELENOP gene set (excluding FOLR2)",
+        "resident_associated_without_LYVE1": "FOLR2/LYVE1/SELENOP gene set (excluding LYVE1)",
+        "resident_associated_without_SELENOP": "FOLR2/LYVE1/SELENOP gene set (excluding SELENOP)"
+      }
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "legacy_HLAII": "Six-gene HLA-II"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "rho_ci_low"
+    },
+    {
+      "column": "rho_ci_high"
+    }
+  ],
+  "D18": [
+    {
+      "column": "sample_type",
+      "labels": {
+        "normal": "Non-tumour",
+        "tumor": "Tumour"
+      }
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "heterodimer": "HLA-II heterodimer transcripts",
+        "legacy_HLAII": "Six-gene HLA-II",
+        "loading": "Antigen processing and loading",
+        "regulation": "HLA-II transcriptional regulators"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "estimator"
+    }
+  ],
+  "D19": [
+    {
+      "column": "endpoint",
+      "labels": {
+        "heterodimer": "HLA-II heterodimer transcripts",
+        "legacy_HLAII": "Six-gene HLA-II",
+        "loading": "Antigen processing and loading",
+        "regulation": "HLA-II transcriptional regulators"
+      }
+    },
+    {
+      "column": "min_positive"
+    },
+    {
+      "column": "normal_rho"
+    },
+    {
+      "column": "tumor_rho"
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "holm_p_7_modules"
+    }
+  ],
+  "D20": [
+    {
+      "column": "endpoint",
+      "labels": {
+        "heterodimer": "HLA-II heterodimer transcripts",
+        "heterodimer_without_HLA-DPA1": "HLA-II heterodimer transcripts (excluding HLA-DPA1)",
+        "heterodimer_without_HLA-DPB1": "HLA-II heterodimer transcripts (excluding HLA-DPB1)",
+        "heterodimer_without_HLA-DQA1": "HLA-II heterodimer transcripts (excluding HLA-DQA1)",
+        "heterodimer_without_HLA-DQB1": "HLA-II heterodimer transcripts (excluding HLA-DQB1)",
+        "heterodimer_without_HLA-DRA": "HLA-II heterodimer transcripts (excluding HLA-DRA)",
+        "heterodimer_without_HLA-DRB1": "HLA-II heterodimer transcripts (excluding HLA-DRB1)",
+        "legacy_HLAII": "Six-gene HLA-II",
+        "legacy_HLAII_without_CD74": "Six-gene HLA-II (excluding CD74)",
+        "legacy_HLAII_without_CIITA": "Six-gene HLA-II (excluding CIITA)",
+        "legacy_HLAII_without_HLA-DPA1": "Six-gene HLA-II (excluding HLA-DPA1)",
+        "legacy_HLAII_without_HLA-DPB1": "Six-gene HLA-II (excluding HLA-DPB1)",
+        "legacy_HLAII_without_HLA-DRA": "Six-gene HLA-II (excluding HLA-DRA)",
+        "legacy_HLAII_without_HLA-DRB1": "Six-gene HLA-II (excluding HLA-DRB1)",
+        "loading": "Antigen processing and loading",
+        "regulation": "HLA-II transcriptional regulators"
+      }
+    },
+    {
+      "column": "target"
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "normal_matched_rho"
+    },
+    {
+      "column": "tumor_matched_rho"
+    }
+  ],
+  "D21": [
+    {
+      "column": "target",
+      "labels": {
+        "inflammatory": "IL1B/S100A8/S100A9 gene set",
+        "resident_associated": "FOLR2/LYVE1/SELENOP gene set"
+      }
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "legacy_HLAII": "Six-gene HLA-II"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_studies"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "study_signflip_p"
+    },
+    {
+      "column": "positive_studies"
+    },
+    {
+      "column": "negative_studies"
+    },
+    {
+      "column": "study_min"
+    },
+    {
+      "column": "study_max"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "rho_ci_low"
+    },
+    {
+      "column": "rho_ci_high"
+    },
+    {
+      "column": "holm_p_six_tests"
+    }
+  ],
+  "D22": [
+    {
+      "column": "study_id"
+    },
+    {
+      "column": "target",
+      "labels": {
+        "inflammatory": "IL1B/S100A8/S100A9 gene set",
+        "resident_associated": "FOLR2/LYVE1/SELENOP gene set"
+      }
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "legacy_HLAII": "Six-gene HLA-II"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "mean_z"
+    }
+  ],
+  "D23": [
+    {
+      "column": "study_id"
+    },
+    {
+      "column": "donor_id"
+    },
+    {
+      "column": "n_cells"
+    },
+    {
+      "column": "constant_spp1"
+    },
+    {
+      "column": "constant_cxcl9"
+    },
+    {
+      "column": "constant_depth"
+    }
+  ],
+  "D24": [
+    {
+      "column": "study_id"
+    },
+    {
+      "column": "donor_id"
+    },
+    {
+      "column": "program",
+      "labels": {
+        "resident_associated": "FOLR2/LYVE1/SELENOP gene set",
+        "inflammatory": "IL1B/S100A8/S100A9 gene set"
+      }
+    },
+    {
+      "column": "n_cells"
+    },
+    {
+      "column": "spp1_positive"
+    },
+    {
+      "column": "analysis",
+      "labels": {
+        "high_spp1": "SPP1 at or above the within-patient positive-expression median",
+        "matched": "Matched cells"
+      }
+    },
+    {
+      "column": "cutoff_low"
+    },
+    {
+      "column": "cutoff_high"
+    },
+    {
+      "column": "retained_cells"
+    },
+    {
+      "column": "n_pairs"
+    },
+    {
+      "column": "eligible"
+    },
+    {
+      "column": "lower_candidates"
+    },
+    {
+      "column": "upper_candidates"
+    },
+    {
+      "column": "overlapping_ties_excluded"
+    }
+  ],
+  "D25": [
+    {
+      "column": "study_id"
+    },
+    {
+      "column": "donor_id"
+    },
+    {
+      "column": "program",
+      "labels": {
+        "resident_associated": "FOLR2/LYVE1/SELENOP gene set",
+        "inflammatory": "IL1B/S100A8/S100A9 gene set"
+      }
+    },
+    {
+      "column": "covariate"
+    },
+    {
+      "column": "eligible"
+    },
+    {
+      "column": "n_pairs"
+    },
+    {
+      "column": "before_standardized_rank_difference"
+    },
+    {
+      "column": "after_standardized_rank_difference"
+    },
+    {
+      "column": "largest_pair_difference"
+    }
+  ],
+  "D26": [
+    {
+      "column": "study_id"
+    },
+    {
+      "column": "donor_id"
+    },
+    {
+      "column": "program",
+      "labels": {
+        "resident_associated": "FOLR2/LYVE1/SELENOP gene set",
+        "inflammatory": "IL1B/S100A8/S100A9 gene set"
+      }
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "legacy_HLAII": "Six-gene HLA-II"
+      }
+    },
+    {
+      "column": "analysis",
+      "labels": {
+        "high_spp1": "SPP1 at or above the within-patient positive-expression median",
+        "matched": "Matched cells"
+      }
+    },
+    {
+      "column": "n_cells"
+    },
+    {
+      "column": "n_pairs"
+    },
+    {
+      "column": "effect"
+    },
+    {
+      "column": "reported_effect"
+    }
+  ],
+  "D27": [
+    {
+      "column": "analysis",
+      "labels": {
+        "high_spp1": "SPP1 at or above the within-patient positive-expression median",
+        "matched": "Matched cells"
+      }
+    },
+    {
+      "column": "program",
+      "labels": {
+        "resident_associated": "FOLR2/LYVE1/SELENOP gene set",
+        "inflammatory": "IL1B/S100A8/S100A9 gene set"
+      }
+    },
+    {
+      "column": "endpoint",
+      "labels": {
+        "legacy_HLAII": "Six-gene HLA-II"
+      }
+    },
+    {
+      "column": "n_units"
+    },
+    {
+      "column": "n_clusters"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "p"
+    },
+    {
+      "column": "positive_clusters"
+    },
+    {
+      "column": "negative_clusters"
+    },
+    {
+      "column": "holm_p"
+    }
+  ],
+  "D28": [
+    {
+      "column": "region"
+    },
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "n_cells"
+    },
+    {
+      "column": "gate_cells"
+    },
+    {
+      "column": "rule"
+    }
+  ],
+  "D29": [
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "anchor_cells"
+    },
+    {
+      "column": "balanced_accuracy_macro"
+    },
+    {
+      "column": "assignment_fraction"
+    }
+  ],
+  "D30": [
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "Epithelial"
+    },
+    {
+      "column": "Fibroblast"
+    },
+    {
+      "column": "Macrophage"
+    },
+    {
+      "column": "Other"
+    },
+    {
+      "column": "Unassigned"
+    },
+    {
+      "column": "total"
+    },
+    {
+      "column": "fraction_Macrophage"
+    },
+    {
+      "column": "fraction_Unassigned"
+    },
+    {
+      "column": "fraction_Epithelial"
+    },
+    {
+      "column": "fraction_Fibroblast"
+    },
+    {
+      "column": "fraction_Other"
+    }
+  ],
+  "D31": [
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "n_training"
+    },
+    {
+      "column": "n_anchor_test"
+    },
+    {
+      "column": "balanced_accuracy"
+    },
+    {
+      "column": "heldout_phenotypes_in_training"
+    },
+    {
+      "column": "heldout_patient_in_training"
+    }
+  ],
+  "D32": [
+    {
+      "column": "region"
+    },
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "site",
+      "labels": {
+        "CT": "Tumour centre",
+        "IF": "Invasive front"
+      }
+    },
+    {
+      "column": "n_cells"
+    },
+    {
+      "column": "finite"
+    },
+    {
+      "column": "unique"
+    },
+    {
+      "column": "minimum"
+    },
+    {
+      "column": "q25"
+    },
+    {
+      "column": "median"
+    },
+    {
+      "column": "q75"
+    },
+    {
+      "column": "maximum"
+    }
+  ],
+  "D33": [
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "author_cell_type",
+      "labels": {
+        "SPP1_MACs": "SPP1 macrophages",
+        "FOLR2_MACs": "FOLR2 macrophages"
+      }
+    },
+    {
+      "column": "new_assigned"
+    },
+    {
+      "column": "n_cells"
+    }
+  ],
+  "D34": [
+    {
+      "column": "scenario",
+      "labels": {
+        "primary_p070_quadratic": "Assignment probability ≥0.70; quadratic protein adjustment",
+        "probability_p060_quadratic": "Assignment probability ≥0.60; quadratic protein adjustment",
+        "probability_p080_quadratic": "Assignment probability ≥0.80; quadratic protein adjustment",
+        "feature_reduced_p070_quadratic": "Reduced-feature classifier; probability ≥0.70; quadratic adjustment",
+        "primary_p070_unadjusted": "Assignment probability ≥0.70; no protein adjustment",
+        "primary_p070_linear": "Assignment probability ≥0.70; linear protein adjustment",
+        "author_broad_macrophage_target_aware": "Published broad macrophage labels; quadratic adjustment",
+        "primary_top_minus_bottom_quartile": "HLA-DR rank difference: highest versus lowest SPP1 quartile"
+      }
+    },
+    {
+      "column": "effect_scale",
+      "labels": {
+        "fisher_z": "Fisher z",
+        "rank_difference": "HLA-DR rank difference"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci95_lower"
+    },
+    {
+      "column": "ci95_upper"
+    },
+    {
+      "column": "ci90_lower"
+    },
+    {
+      "column": "ci90_upper"
+    },
+    {
+      "column": "backtransformed_estimate"
+    },
+    {
+      "column": "backtransformed_ci95_lower"
+    },
+    {
+      "column": "backtransformed_ci95_upper"
+    },
+    {
+      "column": "backtransformed_ci90_lower"
+    },
+    {
+      "column": "backtransformed_ci90_upper"
+    },
+    {
+      "column": "signflip_p"
+    }
+  ],
+  "D35": [
+    {
+      "column": "definition",
+      "labels": {
+        "author_macrophage": "Published macrophage labels",
+        "marker_gate": "Lineage-marker gating",
+        "patient_crossfit": "Cell classifier with patient-held-out validation"
+      }
+    },
+    {
+      "column": "adjustment"
+    },
+    {
+      "column": "scenario",
+      "labels": {
+        "author_macrophage_linear": "Published macrophage labels; linear",
+        "author_macrophage_none": "Published macrophage labels; none",
+        "author_macrophage_quadratic": "Published macrophage labels; quadratic",
+        "marker_gate_linear": "Lineage-marker gating; linear",
+        "marker_gate_none": "Lineage-marker gating; none",
+        "marker_gate_quadratic": "Lineage-marker gating; quadratic",
+        "patient_crossfit_linear": "Cell classifier with patient-held-out validation; linear",
+        "patient_crossfit_none": "Cell classifier with patient-held-out validation; none",
+        "patient_crossfit_quadratic": "Cell classifier with patient-held-out validation; quadratic"
+      }
+    },
+    {
+      "column": "effect_scale",
+      "labels": {
+        "fisher_z": "Fisher z"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci95_lower"
+    },
+    {
+      "column": "ci95_upper"
+    },
+    {
+      "column": "ci90_lower"
+    },
+    {
+      "column": "ci90_upper"
+    },
+    {
+      "column": "backtransformed_estimate"
+    },
+    {
+      "column": "backtransformed_ci95_lower"
+    },
+    {
+      "column": "backtransformed_ci95_upper"
+    },
+    {
+      "column": "backtransformed_ci90_lower"
+    },
+    {
+      "column": "backtransformed_ci90_upper"
+    },
+    {
+      "column": "signflip_p"
+    }
+  ],
+  "D36": [
+    {
+      "column": "definition",
+      "labels": {
+        "author_macrophage": "Published macrophage labels",
+        "folr2_excluded_crossfit": "Cell classifier excluding FOLR2, with patient-held-out validation",
+        "marker_gate": "Lineage-marker gating"
+      }
+    },
+    {
+      "column": "relation",
+      "labels": {
+        "FOLR2_HLADR": "FOLR2 and HLA-DR",
+        "FOLR2_totalT": "FOLR2 and local T-cell proportion",
+        "HLADR_totalT_FOLR2": "HLA-DR and local T-cell proportion, adjusted for FOLR2"
+      }
+    },
+    {
+      "column": "n_units"
+    },
+    {
+      "column": "n_clusters"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "p"
+    },
+    {
+      "column": "positive_clusters"
+    },
+    {
+      "column": "negative_clusters"
+    }
+  ],
+  "D37": [
+    {
+      "column": "definition",
+      "labels": {
+        "author_macrophage": "Published macrophage labels",
+        "folr2_excluded_crossfit": "Cell classifier excluding FOLR2, with patient-held-out validation",
+        "marker_gate": "Lineage-marker gating",
+        "patient_crossfit": "Cell classifier with patient-held-out validation"
+      }
+    },
+    {
+      "column": "relation",
+      "labels": {
+        "FOLR2_HLADR": "FOLR2 and HLA-DR",
+        "FOLR2_totalT": "FOLR2 and local T-cell proportion",
+        "HLADR_CD4T": "HLA-DR and local CD4 T-cell proportion",
+        "HLADR_CD8T": "HLA-DR and local CD8 T-cell proportion",
+        "HLADR_Treg": "HLA-DR and local Treg proportion",
+        "HLADR_totalT": "HLA-DR and local T-cell proportion",
+        "HLADR_totalT_FOLR2": "HLA-DR and local T-cell proportion, adjusted for FOLR2"
+      }
+    },
+    {
+      "column": "adjustment",
+      "labels": {
+        "grid3": "3 × 3 spatial-block adjustment",
+        "grid3_same_frame": "Same cells as 3 × 3 analysis, without spatial adjustment",
+        "grid4": "4 × 4 spatial-block adjustment",
+        "grid4_same_frame": "Same cells as 4 × 4 analysis, without spatial adjustment",
+        "grid5": "5 × 5 spatial-block adjustment",
+        "grid5_same_frame": "Same cells as 5 × 5 analysis, without spatial adjustment",
+        "SPP1_totalT": "SPP1 and total local T-cell proportion"
+      }
+    },
+    {
+      "column": "site",
+      "labels": {
+        "all": "Pooled sites",
+        "CT": "Tumour centre",
+        "IF": "Invasive front"
+      }
+    },
+    {
+      "column": "n_units"
+    },
+    {
+      "column": "n_clusters"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "p"
+    },
+    {
+      "column": "positive_clusters"
+    },
+    {
+      "column": "negative_clusters"
+    },
+    {
+      "column": "holm_p"
+    },
+    {
+      "column": "new_six_test_family"
+    }
+  ],
+  "D38": [
+    {
+      "column": "subset",
+      "labels": {
+        "SPP1_upper_half": "Cells with higher SPP1 expression"
+      }
+    },
+    {
+      "column": "exposure",
+      "labels": {
+        "marker_T_fraction": "Local T-cell proportion from lineage markers",
+        "neighbor_CD3_rank": "Mean neighbouring CD3 rank"
+      }
+    },
+    {
+      "column": "adjustment",
+      "labels": {
+        "SPP1_own_CD3": "SPP1 and central-cell CD3 adjustment"
+      }
+    },
+    {
+      "column": "scenario",
+      "labels": {
+        "SPP1_upper_half_marker_T_fraction_SPP1": "SPP1 upper half marker T fraction SPP1",
+        "SPP1_upper_half_marker_T_fraction_SPP1_own_CD3": "SPP1 upper half marker T fraction SPP1 own CD3",
+        "SPP1_upper_half_neighbor_CD3_rank_SPP1": "SPP1 upper half neighbor CD3 rank SPP1",
+        "SPP1_upper_half_neighbor_CD3_rank_SPP1_own_CD3": "SPP1 upper half neighbor CD3 rank SPP1 own CD3",
+        "all_marker_T_fraction_SPP1": "All marker T fraction SPP1",
+        "all_marker_T_fraction_SPP1_own_CD3": "All marker T fraction SPP1 own CD3",
+        "all_neighbor_CD3_rank_SPP1": "All neighbor CD3 rank SPP1",
+        "all_neighbor_CD3_rank_SPP1_own_CD3": "All neighbor CD3 rank SPP1 own CD3"
+      }
+    },
+    {
+      "column": "effect_scale",
+      "labels": {
+        "fisher_z": "Fisher z"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci95_lower"
+    },
+    {
+      "column": "ci95_upper"
+    },
+    {
+      "column": "ci90_lower"
+    },
+    {
+      "column": "ci90_upper"
+    },
+    {
+      "column": "backtransformed_estimate"
+    },
+    {
+      "column": "backtransformed_ci95_lower"
+    },
+    {
+      "column": "backtransformed_ci95_upper"
+    },
+    {
+      "column": "backtransformed_ci90_lower"
+    },
+    {
+      "column": "backtransformed_ci90_upper"
+    },
+    {
+      "column": "signflip_p"
+    }
+  ],
+  "D39": [
+    {
+      "column": "definition",
+      "labels": {
+        "author_macrophage": "Published macrophage labels",
+        "marker_gate": "Lineage-marker gating",
+        "patient_crossfit": "Cell classifier with patient-held-out validation"
+      }
+    },
+    {
+      "column": "adjustment",
+      "labels": {
+        "SPP1_background": "SPP1 and background protein adjustment",
+        "SPP1_other_neighborhood": "SPP1 and other neighbourhood-cell proportion adjustment"
+      }
+    },
+    {
+      "column": "k"
+    },
+    {
+      "column": "neighborhood",
+      "labels": {
+        "T_cell": "T cells"
+      }
+    },
+    {
+      "column": "scenario",
+      "labels": {
+        "author_macrophage_SPP1_10_T_cell": "Published macrophage labels; SPP1; 10 nearest cells; T cells proportion",
+        "author_macrophage_SPP1_10_epithelial": "Published macrophage labels; SPP1; 10 nearest cells; epithelial proportion",
+        "author_macrophage_SPP1_20_T_cell": "Published macrophage labels; SPP1; 20 nearest cells; T cells proportion",
+        "author_macrophage_SPP1_20_epithelial": "Published macrophage labels; SPP1; 20 nearest cells; epithelial proportion",
+        "author_macrophage_SPP1_30_T_cell": "Published macrophage labels; SPP1; 30 nearest cells; T cells proportion",
+        "author_macrophage_SPP1_30_epithelial": "Published macrophage labels; SPP1; 30 nearest cells; epithelial proportion",
+        "author_macrophage_SPP1_background_10_T_cell": "Published macrophage labels; SPP1 and background protein adjustment; 10 nearest cells; T cells proportion",
+        "author_macrophage_SPP1_background_10_epithelial": "Published macrophage labels; SPP1 and background protein adjustment; 10 nearest cells; epithelial proportion",
+        "author_macrophage_SPP1_background_20_T_cell": "Published macrophage labels; SPP1 and background protein adjustment; 20 nearest cells; T cells proportion",
+        "author_macrophage_SPP1_background_20_epithelial": "Published macrophage labels; SPP1 and background protein adjustment; 20 nearest cells; epithelial proportion",
+        "author_macrophage_SPP1_background_30_T_cell": "Published macrophage labels; SPP1 and background protein adjustment; 30 nearest cells; T cells proportion",
+        "author_macrophage_SPP1_background_30_epithelial": "Published macrophage labels; SPP1 and background protein adjustment; 30 nearest cells; epithelial proportion",
+        "author_macrophage_SPP1_other_neighborhood_10_T_cell": "Published macrophage labels; SPP1 and other neighbourhood-cell proportion adjustment; 10 nearest cells; T cells proportion",
+        "author_macrophage_SPP1_other_neighborhood_10_epithelial": "Published macrophage labels; SPP1 and other neighbourhood-cell proportion adjustment; 10 nearest cells; epithelial proportion",
+        "author_macrophage_SPP1_other_neighborhood_20_T_cell": "Published macrophage labels; SPP1 and other neighbourhood-cell proportion adjustment; 20 nearest cells; T cells proportion",
+        "author_macrophage_SPP1_other_neighborhood_20_epithelial": "Published macrophage labels; SPP1 and other neighbourhood-cell proportion adjustment; 20 nearest cells; epithelial proportion",
+        "author_macrophage_SPP1_other_neighborhood_30_T_cell": "Published macrophage labels; SPP1 and other neighbourhood-cell proportion adjustment; 30 nearest cells; T cells proportion",
+        "author_macrophage_SPP1_other_neighborhood_30_epithelial": "Published macrophage labels; SPP1 and other neighbourhood-cell proportion adjustment; 30 nearest cells; epithelial proportion",
+        "marker_gate_SPP1_10_T_cell": "Lineage-marker gating; SPP1; 10 nearest cells; T cells proportion",
+        "marker_gate_SPP1_10_epithelial": "Lineage-marker gating; SPP1; 10 nearest cells; epithelial proportion",
+        "marker_gate_SPP1_20_T_cell": "Lineage-marker gating; SPP1; 20 nearest cells; T cells proportion",
+        "marker_gate_SPP1_20_epithelial": "Lineage-marker gating; SPP1; 20 nearest cells; epithelial proportion",
+        "marker_gate_SPP1_30_T_cell": "Lineage-marker gating; SPP1; 30 nearest cells; T cells proportion",
+        "marker_gate_SPP1_30_epithelial": "Lineage-marker gating; SPP1; 30 nearest cells; epithelial proportion",
+        "marker_gate_SPP1_background_10_T_cell": "Lineage-marker gating; SPP1 and background protein adjustment; 10 nearest cells; T cells proportion",
+        "marker_gate_SPP1_background_10_epithelial": "Lineage-marker gating; SPP1 and background protein adjustment; 10 nearest cells; epithelial proportion",
+        "marker_gate_SPP1_background_20_T_cell": "Lineage-marker gating; SPP1 and background protein adjustment; 20 nearest cells; T cells proportion",
+        "marker_gate_SPP1_background_20_epithelial": "Lineage-marker gating; SPP1 and background protein adjustment; 20 nearest cells; epithelial proportion",
+        "marker_gate_SPP1_background_30_T_cell": "Lineage-marker gating; SPP1 and background protein adjustment; 30 nearest cells; T cells proportion",
+        "marker_gate_SPP1_background_30_epithelial": "Lineage-marker gating; SPP1 and background protein adjustment; 30 nearest cells; epithelial proportion",
+        "marker_gate_SPP1_other_neighborhood_10_T_cell": "Lineage-marker gating; SPP1 and other neighbourhood-cell proportion adjustment; 10 nearest cells; T cells proportion",
+        "marker_gate_SPP1_other_neighborhood_10_epithelial": "Lineage-marker gating; SPP1 and other neighbourhood-cell proportion adjustment; 10 nearest cells; epithelial proportion",
+        "marker_gate_SPP1_other_neighborhood_20_T_cell": "Lineage-marker gating; SPP1 and other neighbourhood-cell proportion adjustment; 20 nearest cells; T cells proportion",
+        "marker_gate_SPP1_other_neighborhood_20_epithelial": "Lineage-marker gating; SPP1 and other neighbourhood-cell proportion adjustment; 20 nearest cells; epithelial proportion",
+        "marker_gate_SPP1_other_neighborhood_30_T_cell": "Lineage-marker gating; SPP1 and other neighbourhood-cell proportion adjustment; 30 nearest cells; T cells proportion",
+        "marker_gate_SPP1_other_neighborhood_30_epithelial": "Lineage-marker gating; SPP1 and other neighbourhood-cell proportion adjustment; 30 nearest cells; epithelial proportion",
+        "patient_crossfit_SPP1_10_T_cell": "Cell classifier with patient-held-out validation; SPP1; 10 nearest cells; T cells proportion",
+        "patient_crossfit_SPP1_10_epithelial": "Cell classifier with patient-held-out validation; SPP1; 10 nearest cells; epithelial proportion",
+        "patient_crossfit_SPP1_20_T_cell": "Cell classifier with patient-held-out validation; SPP1; 20 nearest cells; T cells proportion",
+        "patient_crossfit_SPP1_20_epithelial": "Cell classifier with patient-held-out validation; SPP1; 20 nearest cells; epithelial proportion",
+        "patient_crossfit_SPP1_30_T_cell": "Cell classifier with patient-held-out validation; SPP1; 30 nearest cells; T cells proportion",
+        "patient_crossfit_SPP1_30_epithelial": "Cell classifier with patient-held-out validation; SPP1; 30 nearest cells; epithelial proportion",
+        "patient_crossfit_SPP1_background_10_T_cell": "Cell classifier with patient-held-out validation; SPP1 and background protein adjustment; 10 nearest cells; T cells proportion",
+        "patient_crossfit_SPP1_background_10_epithelial": "Cell classifier with patient-held-out validation; SPP1 and background protein adjustment; 10 nearest cells; epithelial proportion",
+        "patient_crossfit_SPP1_background_20_T_cell": "Cell classifier with patient-held-out validation; SPP1 and background protein adjustment; 20 nearest cells; T cells proportion",
+        "patient_crossfit_SPP1_background_20_epithelial": "Cell classifier with patient-held-out validation; SPP1 and background protein adjustment; 20 nearest cells; epithelial proportion",
+        "patient_crossfit_SPP1_background_30_T_cell": "Cell classifier with patient-held-out validation; SPP1 and background protein adjustment; 30 nearest cells; T cells proportion",
+        "patient_crossfit_SPP1_background_30_epithelial": "Cell classifier with patient-held-out validation; SPP1 and background protein adjustment; 30 nearest cells; epithelial proportion",
+        "patient_crossfit_SPP1_other_neighborhood_10_T_cell": "Cell classifier with patient-held-out validation; SPP1 and other neighbourhood-cell proportion adjustment; 10 nearest cells; T cells proportion",
+        "patient_crossfit_SPP1_other_neighborhood_10_epithelial": "Cell classifier with patient-held-out validation; SPP1 and other neighbourhood-cell proportion adjustment; 10 nearest cells; epithelial proportion",
+        "patient_crossfit_SPP1_other_neighborhood_20_T_cell": "Cell classifier with patient-held-out validation; SPP1 and other neighbourhood-cell proportion adjustment; 20 nearest cells; T cells proportion",
+        "patient_crossfit_SPP1_other_neighborhood_20_epithelial": "Cell classifier with patient-held-out validation; SPP1 and other neighbourhood-cell proportion adjustment; 20 nearest cells; epithelial proportion",
+        "patient_crossfit_SPP1_other_neighborhood_30_T_cell": "Cell classifier with patient-held-out validation; SPP1 and other neighbourhood-cell proportion adjustment; 30 nearest cells; T cells proportion",
+        "patient_crossfit_SPP1_other_neighborhood_30_epithelial": "Cell classifier with patient-held-out validation; SPP1 and other neighbourhood-cell proportion adjustment; 30 nearest cells; epithelial proportion"
+      }
+    },
+    {
+      "column": "effect_scale",
+      "labels": {
+        "fisher_z": "Fisher z"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci95_lower"
+    },
+    {
+      "column": "ci95_upper"
+    },
+    {
+      "column": "ci90_lower"
+    },
+    {
+      "column": "ci90_upper"
+    },
+    {
+      "column": "backtransformed_estimate"
+    },
+    {
+      "column": "backtransformed_ci95_lower"
+    },
+    {
+      "column": "backtransformed_ci95_upper"
+    },
+    {
+      "column": "backtransformed_ci90_lower"
+    },
+    {
+      "column": "backtransformed_ci90_upper"
+    },
+    {
+      "column": "signflip_p"
+    },
+    {
+      "column": "holm_p_two_neighborhoods"
+    }
+  ],
+  "D40": [
+    {
+      "column": "neighborhood",
+      "labels": {
+        "T_cell": "T cells"
+      }
+    },
+    {
+      "column": "omitted_patient"
+    },
+    {
+      "column": "scenario",
+      "transform": "readable"
+    },
+    {
+      "column": "effect_scale",
+      "labels": {
+        "fisher_z": "Fisher z"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "estimate"
+    },
+    {
+      "column": "ci95_lower"
+    },
+    {
+      "column": "ci95_upper"
+    },
+    {
+      "column": "ci90_lower"
+    },
+    {
+      "column": "ci90_upper"
+    },
+    {
+      "column": "backtransformed_estimate"
+    },
+    {
+      "column": "backtransformed_ci95_lower"
+    },
+    {
+      "column": "backtransformed_ci95_upper"
+    },
+    {
+      "column": "backtransformed_ci90_lower"
+    },
+    {
+      "column": "backtransformed_ci90_upper"
+    },
+    {
+      "column": "signflip_p"
+    }
+  ],
+  "D41": [
+    {
+      "column": "region"
+    },
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "site",
+      "labels": {
+        "CT": "Tumour centre",
+        "IF": "Invasive front"
+      }
+    },
+    {
+      "column": "definition",
+      "labels": {
+        "patient_crossfit": "Cell classifier with patient-held-out validation",
+        "marker_gate": "Lineage-marker gating",
+        "folr2_excluded_crossfit": "Cell classifier excluding FOLR2, with patient-held-out validation",
+        "author_macrophage": "Published macrophage labels"
+      }
+    },
+    {
+      "column": "grid"
+    },
+    {
+      "column": "n_before"
+    },
+    {
+      "column": "n_after"
+    },
+    {
+      "column": "n_blocks"
+    }
+  ],
+  "D42": [
+    {
+      "column": "region"
+    },
+    {
+      "column": "label"
+    },
+    {
+      "column": "marker"
+    },
+    {
+      "column": "n_cells"
+    },
+    {
+      "column": "mean_marker_rank"
+    }
+  ],
+  "D43": [
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "effect"
+    },
+    {
+      "column": "n_regions"
+    },
+    {
+      "column": "n_cells"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "definition",
+      "labels": {
+        "author_macrophage": "Published macrophage labels",
+        "folr2_excluded_crossfit": "Cell classifier excluding FOLR2, with patient-held-out validation",
+        "marker_gate": "Lineage-marker gating",
+        "patient_crossfit": "Cell classifier with patient-held-out validation"
+      }
+    },
+    {
+      "column": "relation",
+      "labels": {
+        "FOLR2_HLADR": "FOLR2 and HLA-DR",
+        "FOLR2_totalT": "FOLR2 and local T-cell proportion",
+        "HLADR_CD4T": "HLA-DR and local CD4 T-cell proportion",
+        "HLADR_CD8T": "HLA-DR and local CD8 T-cell proportion",
+        "HLADR_Treg": "HLA-DR and local Treg proportion",
+        "HLADR_totalT": "HLA-DR and local T-cell proportion",
+        "HLADR_totalT_FOLR2": "HLA-DR and local T-cell proportion, adjusted for FOLR2"
+      }
+    },
+    {
+      "column": "adjustment",
+      "labels": {
+        "SPP1_totalT": "SPP1 and total local T-cell proportion"
+      }
+    },
+    {
+      "column": "site",
+      "labels": {
+        "all": "Pooled sites"
+      }
+    }
+  ],
+  "D44": [
+    {
+      "column": "analysis",
+      "labels": {
+        "crc20_delta": "Treatment changes in 20 CRC patients",
+        "crc20_delta_adjusted": "Treatment changes, adjusted for MMR and chemotherapy",
+        "crc20_baseline_control": "Pretreatment measurements in 20 CRC patients",
+        "crc16_min20_delta": "Treatment changes in 16 CRC patients with at least 20 myeloid cells per stage",
+        "crc16_min20_delta_adjusted": "Treatment changes in 16 CRC patients, adjusted for MMR and chemotherapy"
+      }
+    },
+    {
+      "column": "timing",
+      "labels": {
+        "delta": "Post-treatment − pretreatment",
+        "baseline": "Pretreatment"
+      }
+    },
+    {
+      "column": "feature",
+      "labels": {
+        "spp1_gene": "SPP1",
+        "legacy_apc": "Six-gene HLA-II",
+        "spp1_excluded_program": "APOE/LGALS3/TREM2 gene set",
+        "mhcii_transcription": "HLA-II transcriptional regulators",
+        "endosomal_processing_loading": "Antigen processing and loading",
+        "surface_mhcii_heterodimers": "HLA-II heterodimer transcripts",
+        "costimulation": "Costimulation"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "adjusted"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "permutation_p"
+    },
+    {
+      "column": "holm_p_7_endpoints"
+    },
+    {
+      "column": "max_abs_reference_p"
+    },
+    {
+      "column": "monte_carlo_se"
+    },
+    {
+      "column": "loo_min_rho"
+    },
+    {
+      "column": "loo_max_rho"
+    },
+    {
+      "column": "loo_sign_fraction"
+    },
+    {
+      "column": "bootstrap_valid_fraction"
+    },
+    {
+      "column": "permutations"
+    },
+    {
+      "column": "bootstraps"
+    },
+    {
+      "column": "bootstrap_scope",
+      "labels": {
+        "patient_pairs_reranked": "Paired-patient resampling, with ranks recomputed",
+        "conditional_on_stratum_counts": "Conditional on stratum sample sizes"
+      }
+    }
+  ],
+  "D45": [
+    {
+      "column": "endpoint",
+      "labels": {
+        "delta_SPP1": "Change: SPP1",
+        "delta_legacy_HLAII": "Change: Six-gene HLA-II",
+        "delta_heterodimer": "Change: HLA-II heterodimer transcripts",
+        "delta_DR": "Change: DR",
+        "delta_DP": "Change: DP",
+        "delta_DQ": "Change: DQ",
+        "delta_regulation": "Change: HLA-II transcriptional regulators",
+        "delta_loading": "Change: Antigen processing and loading",
+        "delta_CD74": "Change: CD74",
+        "delta_CIITA": "Change: CIITA",
+        "delta_CTSS": "Change: CTSS",
+        "delta_HLA-DMA": "Change: HLA-DMA",
+        "delta_HLA-DMB": "Change: HLA-DMB",
+        "delta_HLA-DPA1": "Change: HLA-DPA1",
+        "delta_HLA-DPB1": "Change: HLA-DPB1",
+        "delta_HLA-DQA1": "Change: HLA-DQA1",
+        "delta_HLA-DQB1": "Change: HLA-DQB1",
+        "delta_HLA-DRA": "Change: HLA-DRA",
+        "delta_HLA-DRB1": "Change: HLA-DRB1",
+        "delta_IFI30": "Change: IFI30",
+        "delta_RFX5": "Change: RFX5",
+        "delta_RFXANK": "Change: RFXANK",
+        "delta_RFXAP": "Change: RFXAP",
+        "delta_legacy_HLAII_without_HLA-DRA": "Change: Six-gene HLA-II (excluding HLA-DRA)",
+        "delta_legacy_HLAII_without_HLA-DRB1": "Change: Six-gene HLA-II (excluding HLA-DRB1)",
+        "delta_legacy_HLAII_without_HLA-DPA1": "Change: Six-gene HLA-II (excluding HLA-DPA1)",
+        "delta_legacy_HLAII_without_HLA-DPB1": "Change: Six-gene HLA-II (excluding HLA-DPB1)",
+        "delta_legacy_HLAII_without_CD74": "Change: Six-gene HLA-II (excluding CD74)",
+        "delta_legacy_HLAII_without_CIITA": "Change: Six-gene HLA-II (excluding CIITA)",
+        "delta_heterodimer_without_HLA-DRA": "Change: HLA-II heterodimer transcripts (excluding HLA-DRA)",
+        "delta_heterodimer_without_HLA-DRB1": "Change: HLA-II heterodimer transcripts (excluding HLA-DRB1)",
+        "delta_heterodimer_without_HLA-DPA1": "Change: HLA-II heterodimer transcripts (excluding HLA-DPA1)",
+        "delta_heterodimer_without_HLA-DPB1": "Change: HLA-II heterodimer transcripts (excluding HLA-DPB1)",
+        "delta_heterodimer_without_HLA-DQA1": "Change: HLA-II heterodimer transcripts (excluding HLA-DQA1)",
+        "delta_heterodimer_without_HLA-DQB1": "Change: HLA-II heterodimer transcripts (excluding HLA-DQB1)"
+      }
+    },
+    {
+      "column": "outcome",
+      "labels": {
+        "tumor_regression_ratio": "Tumour regression ratio"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "adjusted"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "permutation_p"
+    },
+    {
+      "column": "holm_p"
+    },
+    {
+      "column": "family_size"
+    },
+    {
+      "column": "bootstrap_valid_fraction"
+    },
+    {
+      "column": "compartment",
+      "labels": {
+        "eligible_myeloid": "All myeloid cells",
+        "macrophage_lineage": "Monocytes/macrophages including SPP1 macrophages",
+        "monocyte_macrophage": "Monocytes/macrophages excluding SPP1 macrophages"
+      }
+    },
+    {
+      "column": "analysis",
+      "labels": {
+        "CRC_all_available": "All available CRC patients",
+        "CRC_MMR_regimen_adjusted": "Adjusted for MMR status and chemotherapy",
+        "CRC_min20": "At least 20 cells at each treatment stage",
+        "dMMR_monotherapy": "dMMR, anti-PD-1 monotherapy",
+        "dMMR_monotherapy_min20": "dMMR, anti-PD-1 monotherapy; at least 20 cells per stage"
+      }
+    },
+    {
+      "column": "family",
+      "labels": {
+        "individual_genes": "Individual genes",
+        "gene_omission": "Leave-one-gene-out analysis"
+      }
+    }
+  ],
+  "D46": [
+    {
+      "column": "endpoint",
+      "labels": {
+        "delta_fraction_monocyte_macrophage": "Change: Proportion: Monocytes and macrophages",
+        "delta_fraction_spp1_macrophage": "Change: Proportion: SPP1 macrophages",
+        "delta_fraction_apc_dendritic": "Change: Proportion: Dendritic cells",
+        "delta_fraction_neutrophil": "Change: Proportion: neutrophil"
+      }
+    },
+    {
+      "column": "outcome",
+      "labels": {
+        "tumor_regression_ratio": "Tumour regression ratio"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "adjusted"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "permutation_p"
+    },
+    {
+      "column": "holm_p"
+    },
+    {
+      "column": "family_size"
+    },
+    {
+      "column": "bootstrap_valid_fraction"
+    }
+  ],
+  "D47": [
+    {
+      "column": "endpoint",
+      "labels": {
+        "delta_SPP1": "Change: SPP1",
+        "delta_heterodimer": "Change: HLA-II heterodimer transcripts"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "whole_myeloid_rho"
+    },
+    {
+      "column": "monomac_rho"
+    },
+    {
+      "column": "rho_difference"
+    },
+    {
+      "column": "ci95_low"
+    },
+    {
+      "column": "ci95_high"
+    },
+    {
+      "column": "bonferroni_ci97_5_low"
+    },
+    {
+      "column": "bonferroni_ci97_5_high"
+    }
+  ],
+  "D48": [
+    {
+      "column": "endpoint",
+      "labels": {
+        "delta_legacy_HLAII": "Change: Six-gene HLA-II",
+        "delta_heterodimer": "Change: HLA-II heterodimer transcripts",
+        "delta_DR": "Change: DR",
+        "delta_DP": "Change: DP",
+        "delta_DQ": "Change: DQ"
+      }
+    },
+    {
+      "column": "outcome",
+      "labels": {
+        "delta_SPP1": "Change: SPP1"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "adjusted"
+    },
+    {
+      "column": "rho"
+    },
+    {
+      "column": "ci_low"
+    },
+    {
+      "column": "ci_high"
+    },
+    {
+      "column": "permutation_p"
+    },
+    {
+      "column": "holm_p"
+    },
+    {
+      "column": "family_size"
+    },
+    {
+      "column": "bootstrap_valid_fraction"
+    },
+    {
+      "column": "compartment",
+      "labels": {
+        "eligible_myeloid": "All myeloid cells",
+        "macrophage_lineage": "Monocytes/macrophages including SPP1 macrophages",
+        "monocyte_macrophage": "Monocytes/macrophages excluding SPP1 macrophages"
+      }
+    },
+    {
+      "column": "analysis",
+      "labels": {
+        "CRC_all_available": "All available CRC patients",
+        "CRC_MMR_regimen_adjusted": "Adjusted for MMR status and chemotherapy",
+        "CRC_min20": "At least 20 cells at each treatment stage",
+        "dMMR_monotherapy": "dMMR, anti-PD-1 monotherapy",
+        "dMMR_monotherapy_min20": "dMMR, anti-PD-1 monotherapy; at least 20 cells per stage"
+      }
+    }
+  ],
+  "D49": [
+    {
+      "column": "analysis",
+      "labels": {
+        "crc20_delta": "Treatment changes in 20 CRC patients",
+        "crc20_delta_adjusted": "Treatment changes, adjusted for MMR and chemotherapy",
+        "crc16_min20_delta": "Treatment changes in 16 CRC patients with at least 20 myeloid cells per stage",
+        "crc16_min20_delta_adjusted": "Treatment changes in 16 CRC patients, adjusted for MMR and chemotherapy"
+      }
+    },
+    {
+      "column": "contrast",
+      "labels": {
+        "heterodimer_minus_costimulation": "HLA-II heterodimer minus costimulation correlation",
+        "spp1_decline_minus_program_decline": "SPP1 decline minus APOE/LGALS3/TREM2 decline correlation"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "rho_difference"
+    },
+    {
+      "column": "ci95_low"
+    },
+    {
+      "column": "ci95_high"
+    },
+    {
+      "column": "bonferroni_ci97_5_low"
+    },
+    {
+      "column": "bonferroni_ci97_5_high"
+    }
+  ],
+  "D50": [
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "cancer_type"
+    },
+    {
+      "column": "crc_only"
+    },
+    {
+      "column": "dmmr"
+    },
+    {
+      "column": "combination_chemotherapy"
+    },
+    {
+      "column": "tumor_regression_ratio"
+    },
+    {
+      "column": "baseline_spp1_gene"
+    },
+    {
+      "column": "delta_spp1_gene"
+    },
+    {
+      "column": "baseline_legacy_apc"
+    },
+    {
+      "column": "delta_legacy_apc"
+    },
+    {
+      "column": "baseline_spp1_excluded_program"
+    },
+    {
+      "column": "delta_spp1_excluded_program"
+    },
+    {
+      "column": "baseline_mhcii_transcription"
+    },
+    {
+      "column": "delta_mhcii_transcription"
+    },
+    {
+      "column": "baseline_endosomal_processing_loading"
+    },
+    {
+      "column": "delta_endosomal_processing_loading"
+    },
+    {
+      "column": "baseline_surface_mhcii_heterodimers"
+    },
+    {
+      "column": "delta_surface_mhcii_heterodimers"
+    },
+    {
+      "column": "baseline_costimulation"
+    },
+    {
+      "column": "delta_costimulation"
+    },
+    {
+      "column": "pre_n_cells"
+    },
+    {
+      "column": "post_n_cells"
+    },
+    {
+      "column": "both_stages_ge20_cells"
+    },
+    {
+      "column": "Age"
+    },
+    {
+      "column": "Gender"
+    },
+    {
+      "column": "Tumor Location"
+    },
+    {
+      "column": "TNM"
+    },
+    {
+      "column": "Tumor stage"
+    },
+    {
+      "column": "dMMR/pMMR"
+    },
+    {
+      "column": "MSI/MSS"
+    },
+    {
+      "column": "Treatment Regimen"
+    }
+  ],
+  "D51": [
+    {
+      "column": "compartment",
+      "labels": {
+        "eligible_myeloid": "All myeloid cells",
+        "macrophage_lineage": "Monocytes/macrophages including SPP1 macrophages",
+        "monocyte_macrophage": "Monocytes/macrophages excluding SPP1 macrophages"
+      }
+    },
+    {
+      "column": "analysis",
+      "labels": {
+        "CRC_all_available": "All available CRC patients",
+        "CRC_MMR_regimen_adjusted": "Adjusted for MMR status and chemotherapy",
+        "CRC_min20": "At least 20 cells at each treatment stage",
+        "dMMR_monotherapy": "dMMR, anti-PD-1 monotherapy",
+        "dMMR_monotherapy_min20": "dMMR, anti-PD-1 monotherapy; at least 20 cells per stage"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "patients"
+    },
+    {
+      "column": "sufficient_for_inference"
+    }
+  ],
+  "D52": [
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "dmmr"
+    },
+    {
+      "column": "combination_chemotherapy"
+    },
+    {
+      "column": "tumor_regression_ratio"
+    },
+    {
+      "column": "pre_cells"
+    },
+    {
+      "column": "post_cells"
+    },
+    {
+      "column": "delta_SPP1"
+    },
+    {
+      "column": "delta_legacy_HLAII"
+    },
+    {
+      "column": "delta_heterodimer"
+    },
+    {
+      "column": "delta_DR"
+    },
+    {
+      "column": "delta_DP"
+    },
+    {
+      "column": "delta_DQ"
+    },
+    {
+      "column": "delta_regulation"
+    },
+    {
+      "column": "delta_loading"
+    },
+    {
+      "column": "delta_legacy_HLAII_without_HLA-DRA"
+    },
+    {
+      "column": "delta_legacy_HLAII_without_HLA-DRB1"
+    },
+    {
+      "column": "delta_legacy_HLAII_without_HLA-DPA1"
+    },
+    {
+      "column": "delta_legacy_HLAII_without_HLA-DPB1"
+    },
+    {
+      "column": "delta_legacy_HLAII_without_CD74"
+    },
+    {
+      "column": "delta_legacy_HLAII_without_CIITA"
+    },
+    {
+      "column": "delta_heterodimer_without_HLA-DRA"
+    },
+    {
+      "column": "delta_heterodimer_without_HLA-DRB1"
+    },
+    {
+      "column": "delta_heterodimer_without_HLA-DPA1"
+    },
+    {
+      "column": "delta_heterodimer_without_HLA-DPB1"
+    },
+    {
+      "column": "delta_heterodimer_without_HLA-DQA1"
+    },
+    {
+      "column": "delta_heterodimer_without_HLA-DQB1"
+    },
+    {
+      "column": "delta_CD74"
+    },
+    {
+      "column": "delta_CIITA"
+    },
+    {
+      "column": "delta_CTSS"
+    },
+    {
+      "column": "delta_HLA-DMA"
+    },
+    {
+      "column": "delta_HLA-DMB"
+    },
+    {
+      "column": "delta_HLA-DPA1"
+    },
+    {
+      "column": "delta_HLA-DPB1"
+    },
+    {
+      "column": "delta_HLA-DQA1"
+    },
+    {
+      "column": "delta_HLA-DQB1"
+    },
+    {
+      "column": "delta_HLA-DRA"
+    },
+    {
+      "column": "delta_HLA-DRB1"
+    },
+    {
+      "column": "delta_IFI30"
+    },
+    {
+      "column": "delta_RFX5"
+    },
+    {
+      "column": "delta_RFXANK"
+    },
+    {
+      "column": "delta_RFXAP"
+    },
+    {
+      "column": "both_ge20"
+    },
+    {
+      "column": "compartment",
+      "labels": {
+        "eligible_myeloid": "All myeloid cells",
+        "macrophage_lineage": "Monocytes/macrophages including SPP1 macrophages",
+        "monocyte_macrophage": "Monocytes/macrophages excluding SPP1 macrophages"
+      }
+    }
+  ],
+  "D53": [
+    {
+      "column": "patient_id"
+    },
+    {
+      "column": "treatment_stage",
+      "labels": {
+        "Post": "Post-treatment",
+        "Pre": "Pretreatment"
+      }
+    },
+    {
+      "column": "monocyte_macrophage"
+    },
+    {
+      "column": "apc_dendritic"
+    },
+    {
+      "column": "spp1_macrophage"
+    },
+    {
+      "column": "neutrophil"
+    },
+    {
+      "column": "n_immune_cells"
+    },
+    {
+      "column": "n_eligible_myeloid_cells"
+    },
+    {
+      "column": "composition_alr_monocyte_macrophage"
+    },
+    {
+      "column": "composition_alr_apc_dendritic"
+    },
+    {
+      "column": "composition_alr_spp1_macrophage"
+    },
+    {
+      "column": "composition_alr_neutrophil"
+    },
+    {
+      "column": "composition_myeloid_among_immune"
+    },
+    {
+      "column": "n_macrophage_lineage"
+    },
+    {
+      "column": "composition_alr_spp1_within_macrophage"
+    },
+    {
+      "column": "fraction_monocyte_macrophage"
+    },
+    {
+      "column": "fraction_spp1_macrophage"
+    },
+    {
+      "column": "fraction_apc_dendritic"
+    },
+    {
+      "column": "fraction_neutrophil"
+    }
+  ],
+  "D54": [
+    {
+      "column": "sample"
+    },
+    {
+      "column": "condition"
+    },
+    {
+      "column": "SPP1"
+    },
+    {
+      "column": "CXCL9"
+    },
+    {
+      "column": "HLAII"
+    },
+    {
+      "column": "n_cells"
+    }
+  ],
+  "D55": [
+    {
+      "column": "sample"
+    },
+    {
+      "column": "condition"
+    },
+    {
+      "column": "author_macrophages"
+    },
+    {
+      "column": "cells_min1500"
+    },
+    {
+      "column": "total_matrix_barcodes"
+    },
+    {
+      "column": "total_matrix_nonzero"
+    },
+    {
+      "column": "features"
+    }
+  ],
+  "D56": [
+    {
+      "column": "analysis_id",
+      "labels": {
+        "primary_robust_mito_min20": "Mitochondrial RNA filter; at least 20 cells"
+      }
+    },
+    {
+      "column": "feature",
+      "labels": {
+        "program_apc_mhcii": "Six-gene HLA-II score",
+        "target_SPP1": "SPP1 expression",
+        "program_neutrophil": "Neutrophil gene-set score"
+      }
+    },
+    {
+      "column": "feature_label",
+      "labels": {
+        "APC/MHC-II program": "HLA-DRA; HLA-DRB1; HLA-DPA1; HLA-DPB1; CD74; CIITA",
+        "target-free neutrophil program": "S100A8; FCGR3B; CSF3R; MPO; ELANE; PRTN3"
+      }
+    },
+    {
+      "column": "expected_direction"
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_pcr"
+    },
+    {
+      "column": "n_non_pcr"
+    },
+    {
+      "column": "pcr_median"
+    },
+    {
+      "column": "non_pcr_median"
+    },
+    {
+      "column": "median_pcr_minus_non_pcr"
+    },
+    {
+      "column": "oriented_median_difference"
+    },
+    {
+      "column": "oriented_median_ci_low"
+    },
+    {
+      "column": "oriented_median_ci_high"
+    },
+    {
+      "column": "oriented_cliff_delta"
+    },
+    {
+      "column": "oriented_cliff_ci_low"
+    },
+    {
+      "column": "oriented_cliff_ci_high"
+    },
+    {
+      "column": "exact_two_sided_p"
+    },
+    {
+      "column": "exact_maxT_fwer_p"
+    },
+    {
+      "column": "n_exact_label_permutations"
+    },
+    {
+      "column": "regimen_stratified_exact_p"
+    },
+    {
+      "column": "regimen_stratified_maxT_fwer_p"
+    },
+    {
+      "column": "n_regimen_stratified_permutations"
+    },
+    {
+      "column": "leave_one_non_pcr_positive_fraction"
+    },
+    {
+      "column": "analysis_unit",
+      "labels": {
+        "patient_post_treatment_tumor_myeloid_pseudobulk": "Patient post treatment tumor myeloid pseudobulk"
+      }
+    },
+    {
+      "column": "exact_holm_p"
+    },
+    {
+      "column": "sensitivity_positive_direction_fraction"
+    }
+  ],
+  "D57": [
+    {
+      "column": "feature_type",
+      "labels": {
+        "core_module": "Core module",
+        "derived_outcome_independent_score": "Derived rank-based score",
+        "secondary_checkpoint_module": "Secondary checkpoint module"
+      }
+    },
+    {
+      "column": "feature",
+      "labels": {
+        "mhcii_transcription": "HLA-II transcriptional regulators",
+        "endosomal_processing_loading": "Antigen processing and loading",
+        "surface_mhcii_heterodimers": "HLA-II heterodimer transcripts",
+        "costimulation": "Costimulation",
+        "common_chain_rank_score": "Combined antigen-presentation rank score",
+        "surface_vs_other_localization": "HLA-II heterodimer relative rank score",
+        "checkpoint_counterregulation": "Checkpoint gene-set score"
+      }
+    },
+    {
+      "column": "n_patients"
+    },
+    {
+      "column": "n_pcr"
+    },
+    {
+      "column": "n_non_pcr"
+    },
+    {
+      "column": "pcr_median"
+    },
+    {
+      "column": "non_pcr_median"
+    },
+    {
+      "column": "median_pcr_minus_non_pcr"
+    },
+    {
+      "column": "median_difference_ci_low"
+    },
+    {
+      "column": "median_difference_ci_high"
+    },
+    {
+      "column": "oriented_cliff_delta"
+    },
+    {
+      "column": "cliff_ci_low"
+    },
+    {
+      "column": "cliff_ci_high"
+    },
+    {
+      "column": "exact_p_one_sided"
+    },
+    {
+      "column": "exact_p_two_sided"
+    },
+    {
+      "column": "westfall_young_max_abs_fwer"
+    },
+    {
+      "column": "n_exact_label_allocations"
+    },
+    {
+      "column": "loo_non_pcr_positive_fraction"
+    },
+    {
+      "column": "loo_non_pcr_min_effect"
+    },
+    {
+      "column": "loo_non_pcr_max_effect"
+    }
+  ]
+}
