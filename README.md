@@ -1,6 +1,6 @@
 # CRC macrophage HLA-II analyses
 
-Code for *Cellular and spatial correlates of HLA-II expression in colorectal cancer macrophages*, by Yiming Lv, Xiya Jia, Runzi Chen, Yiyi Chen, Sijie Yin and Sheng Dai. This release follows the final manuscript prepared for submission on 21 September 2026: six main figures, six supplementary figures (59 panels), the graphical abstract, Table 1, Tables S1–S4, and every result block in Additional file 3.
+Code for *Cellular and spatial correlates of HLA-II expression in colorectal cancer macrophages*, by Yiming Lv, Xiya Jia, Runzi Cheng, Yiyi Chen, Sijie Yin and Sheng Dai. This release follows the final manuscript prepared for submission on 21 September 2026: six main figures, six supplementary figures (59 panels), the graphical abstract, Table 1, Tables S1–S4, and every result block in Additional file 3.
 
 The repository contains code, configuration and documentation. Source data and generated measurements, tables and images are obtained or created locally. The workflow starts with deposited expression matrices, cell annotations, coordinates and clinical metadata; it does not process FASTQ files. Python and R statistical implementations, seeds, ordering, inclusion rules and separate testing families are retained.
 
