@@ -1,0 +1,79 @@
+{
+  "definitions_sha256": "89a2043594c69b0f8347d4b81261cdf0e257c4a31361f0ee72cee82385d3cbee",
+  "external-rna": [
+    {
+      "file": "GSE294300_RAW.tar",
+      "bytes": 3354480640,
+      "sha256": "9e8458e91bbe8d158c46ebef7b0191f83cd23a07da4db005aea0ed9ba3a4d45a",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE294nnn/GSE294300/suppl/GSE294300_RAW.tar"
+    },
+    {
+      "file": "GSE294300_family.soft.gz",
+      "bytes": 6955,
+      "sha256": "0db6ee7d6f4822e465d9335deadac1d04164a129537cbc2c177f281098f86e3f",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE294nnn/GSE294300/soft/GSE294300_family.soft.gz"
+    },
+    {
+      "file": "GSE302903_RAW.tar",
+      "bytes": 598364160,
+      "sha256": "b0bfb8b2d52a8ca4899566fa4dd8daf899031607e1ecde86b3bf70307ff33bd3",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE302nnn/GSE302903/suppl/GSE302903_RAW.tar"
+    },
+    {
+      "file": "GSE294300_cell_batch.tsv.gz",
+      "bytes": 1202871,
+      "sha256": "c8985a301e1e48bbaa1c22c5360ede5063ffccaf21af755fb04250b6b994aa5a",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE294nnn/GSE294300/suppl/GSE294300_cell_batch.tsv.gz"
+    },
+    {
+      "file": "GSE302903_family.soft.gz",
+      "bytes": 3161,
+      "sha256": "03d2dd57a42af1f9f2b723c129e662e0a7df57cdb09dbe79fe15ab925b59d7e8",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE302nnn/GSE302903/soft/GSE302903_family.soft.gz",
+      "instructions": "Use the original GEO family metadata."
+    },
+    {
+      "file": "xu_supplementary_data.xlsx",
+      "bytes": 52538,
+      "sha256": "94e8c721780794a45b13b90768e5af6d685c6a779a41afdb9394f7a2d8438729",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12827479/supplementaryFiles",
+      "instructions": "Extract 41467_2025_67579_MOESM3_ESM.xlsx (Supplementary Data 1) from the linked archive and save under the name shown."
+    }
+  ],
+  "spatial": [
+    {
+      "file": "CODEX_AnnData_combined_expression_and_metadata.h5ad",
+      "bytes": 148248960,
+      "sha256": "e4e91adbddb87b7407281676bfd1a88d3f748d57c2c1f103ab8427529eb2e8c4",
+      "url": "https://storage.googleapis.com/spatial-mac-data/Analysis_code_and_tab_data/CODEX/neighbourhood_analysis_and_distance_computation_in_python/CODEX_AnnData_combined_expression_and_metadata.h5ad"
+    },
+    {
+      "file": "tissue_region_meta_data_CODEX_spatial_MAC_Map.csv",
+      "bytes": 1505,
+      "sha256": "739031f5646c1bf9cae59002521dcca3e1d5cba42cc59a9fcad3931d35ee969f",
+      "url": "https://storage.googleapis.com/spatial-mac-data/Analysis_code_and_tab_data/CODEX/tissue_region_meta_data_CODEX_spatial_MAC_Map.csv"
+    }
+  ],
+  "clinical-validation": [
+    {
+      "file": "picc_s1.xlsx",
+      "bytes": 18791,
+      "sha256": "67649f6fba1c27773ff50eed566382fde04d32d0cd5e7a17007009854c736d25",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S153561082300137X-mmc2.xlsx"
+    },
+    {
+      "file": "picc_phase2_supp2.pdf",
+      "bytes": 13840594,
+      "sha256": "1ef195b8c8ac71a89b669d9de3dbda8ab4c1357909192e52575eb4b91435de08",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2468125321003484-mmc2.pdf"
+    }
+  ],
+  "supplement_members": {
+    "analysis_units/atlas_rna.csv": "4ce00290853c10b85d7decd2398130b240a6efbf16b2eb593f319ec69790a9f6",
+    "analysis_units/heldout.csv": "5f1f3574b1af011159557c92e91abf494cff89ec137324d5e7cf65e67887a50f",
+    "analysis_units/spatial.csv": "0f7d1499300617974e3a53a76b090e1f81fd07945d957a6f34973d712c07043f",
+    "analysis_units/treatment.csv": "f8ae79bb059b0776a556b5224094f8a52ecb9c1ed27f88149e0f679baa6c46ca",
+    "results/independent_state_patients.csv": "02f3650461164656729f18343046c267eb0a0c43fb6242c4a27bdafdd49cb16e",
+    "sources/GSE302903_metadata_reconciliation.csv": "65df2bfd4b939767bd5ab711f0c0aecaf054d6899372af03f19e8458387febe8"
+  }
+}

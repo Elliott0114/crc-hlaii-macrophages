@@ -1,5 +1,7 @@
 # Figure and table code index
 
+This index applies to the original workflow. For the current manuscript use Index.csv in Revision_data.zip and the [analysis guide](revision.md).
+
 Each row links a retained result to its numerical code, inputs and source resources. `config/result_index.json` also records exact input-file paths, a complete workflow command and a redraw command for each result. `python run.py steps` lists the dependency order. `all` includes `prepare`, `figures` and `tables`; run these after the three analysis modules if those modules were run separately. Source bytes are pinned in `config/inputs.json`. Fixed layout/definition rows use configuration files; their resource column is empty when no measurements are read.
 
 | Result | Analysis code | Public inputs | Generated inputs or configuration |

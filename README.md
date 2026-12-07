@@ -1,8 +1,14 @@
 # CRC macrophage HLA-II analyses
 
-Code for *Cellular and spatial correlates of HLA-II expression in colorectal cancer macrophages*, by Yiming Lv, Xiya Jia, Runzi Cheng, Yiyi Chen, Sijie Yin and Sheng Dai. This release follows the final manuscript prepared for submission on 21 September 2026: six main figures, six supplementary figures (59 panels), the graphical abstract, Table 1, Tables S1–S4, and every result block in Additional file 3.
+Code for *Cellular and spatial correlates of HLA-II expression in colorectal cancer macrophages*, by Yiming Lv, Xiya Jia, Runzi Cheng, Yiyi Chen, Sijie Yin and Sheng Dai.
 
-The repository contains code, configuration and documentation. Source data and generated measurements, tables and images are obtained or created locally. The workflow starts with deposited expression matrices, cell annotations, coordinates and clinical metadata; it does not process FASTQ files. Python and R statistical implementations, seeds, ordering, inclusion rules and separate testing families are retained.
+The repository contains code, configuration and documentation. Source data and generated measurements, tables and images are obtained or created locally. The core analyses start with deposited expression matrices, cell annotations, coordinates and clinical metadata. A separate barcode check reads short FASTQ prefixes. The ambient RNA sensitivity uses archived background profiles. Python and R statistical implementations, seeds, ordering, inclusion rules and separate testing families are retained.
+
+The data archive `Revision_data.zip` contains the measurements, estimates and figure inputs. Use the matching commit identified in its README. With the environment below active, choose a new output directory outside this repository and run
+
+    python publication/check_release.py /path/to/Revision_data.zip /path/to/new-output --figures
+
+This offline check verifies the archive, recomputes seven summaries from six fixed inputs, checks the plotting data and local matches, and draws six supplementary figures. The [analysis guide](docs/revision.md) describes separate fits from source data. The remaining original workflow and its workbook numbers refer to the earlier analysis.
 
 ## Setup
 
@@ -29,7 +35,7 @@ There are 21 required files, approximately 38.4 GB. The pinned CRC Atlas account
 
 Existing inputs can be used with the same directory layout, or with a private JSON map passed as `--input-map`: each key is a `path` from `config/inputs.json`, and each value is the corresponding source filename on your computer. Do not commit this private map. The runner stages individual source files by symlink, verifies their hashes, and creates derived files in the selected output directory.
 
-## Run
+## Run the original workflow
 
 ```bash
 python run.py all --data-root "$CRC_DATA" --out-dir "$CRC_OUTPUT"
@@ -51,18 +57,17 @@ After running the three analysis modules separately, `prepare` assembles their p
 
 Outputs appear under `results/` (computed intermediates), `publication/` (figures, graphical abstract, Table 1 and both workbooks), and `logs/` (per-stage output, execution times, code hashes and validation). The original manuscript, historical project directories and private neighboring projects are never runtime inputs.
 
-## Reproducibility and interpretation
+## Original workflow reference
 
-[Figure and table index](docs/figure_table_index.md) connects every panel and supplementary block to analysis modules and inputs. [Detailed analysis definitions](docs/analysis_index.tsv) preserve endpoint, population, aggregation and testing-family distinctions. [Statistical invariants](docs/statistics.md) explain the separate BH, Holm and maxT families and RNA depth definitions.
+Use Index.csv in Revision_data.zip for the current figures and tables. The [original figure and table index](docs/figure_table_index.md) describes the earlier numbering. [Detailed analysis definitions](docs/analysis_index.tsv) preserve endpoint, population, aggregation and testing-family distinctions. [Statistical invariants](docs/statistics.md) explain the separate BH, Holm and maxT families and RNA depth definitions.
 
 The runner uses two numerical-library threads, with 32 threads for the original protein sensitivity stage. These settings reproduce the original classifiers at the retained probability cutoffs; numerical optimization close to a cutoff is sensitive to arithmetic execution. Do not alter these settings, seeds, cell order or gene order when comparing to the manuscript.
 
 `validate` checks populations, linkage, family sizes/corrections, figure layout and workbook structure. If the manuscript's private frozen package is available, add `--reference-dir /path/to/frozen-package` to compare all figure sources, plotted records, PNG pixels and Excel cell values. Comparisons ignore workbook-container timestamps and normalize documented source-path changes. They use relative tolerance 1e-10 and absolute tolerance 1e-12, with no relaxed tolerance for statistical discrepancies. The frozen reference package and the full local acceptance record are deliberately not distributed here.
 
-## Citation, license and public upload
+## Citation and licence
 
 See [CITATION.cff](CITATION.cff), [MIT license](LICENSE), and [third-party notices](THIRD_PARTY_NOTICES.md). Cite the source studies and gene-set resource when using their data. MIT applies to the original analysis code and does not relicense downloaded data or third-party software.
 
-The public repository is [Elliott0114/crc-hlaii-macrophages](https://github.com/Elliott0114/crc-hlaii-macrophages). See [repository instructions](docs/github_upload.md) for cloning and maintaining the code release.
 
 [中文快速指南](QUICKSTART_zh.md)

@@ -1,0 +1,60 @@
+{
+  "gates": {
+    "myeloid": [
+      "LYZ",
+      "LST1",
+      "TYROBP",
+      "FCER1G"
+    ],
+    "macrophage": [
+      "CD68",
+      "CD163",
+      "MERTK",
+      "MS4A7"
+    ],
+    "T": [
+      "CD3D",
+      "CD3E",
+      "TRAC"
+    ],
+    "B": [
+      "MS4A1",
+      "CD79A",
+      "CD79B"
+    ],
+    "epithelial": [
+      "EPCAM",
+      "KRT8",
+      "KRT18"
+    ],
+    "fibroblast": [
+      "COL1A1",
+      "COL1A2",
+      "DCN"
+    ],
+    "endothelial": [
+      "PECAM1",
+      "VWF",
+      "CLDN5"
+    ],
+    "mast": [
+      "TPSAB1",
+      "TPSB2",
+      "CPA3"
+    ],
+    "granulocyte": [
+      "FCGR3B",
+      "CSF3R",
+      "MPO"
+    ],
+    "dendritic": [
+      "CD1C",
+      "FCER1A",
+      "CLEC10A"
+    ]
+  },
+  "aliases": {
+    "SEPP1": "SELENOP"
+  },
+  "positive_count_threshold": 2
+}

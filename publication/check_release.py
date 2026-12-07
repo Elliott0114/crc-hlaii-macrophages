@@ -1,0 +1,68 @@
+"""Prepare an isolated analysis directory and verify the archived numerical inputs."""
+import argparse, csv, hashlib, json, os, shutil, subprocess, sys, zipfile
+from pathlib import Path
+def check(condition, name):
+    if not condition:
+        raise ValueError(str(name))
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('archive', type=Path)
+    parser.add_argument('out', type=Path, help='new directory, outside the checkout')
+    parser.add_argument('--figures',action='store_true',help='render the six revised supplementary figures')
+    args=parser.parse_args()
+    archive, out=args.archive.resolve(), args.out.resolve()
+    src=Path(__file__).resolve().parent
+    check(not out.is_relative_to(src.parent), 'Choose an output directory outside the repository')
+    check(not sys.flags.optimize, 'Run Python without -O')
+    out.mkdir(parents=True,exist_ok=False)
+    base=out/'analysis'
+    with zipfile.ZipFile(archive) as z:
+        info=z.namelist()
+        check(len(info)==len(set(info)), 'Duplicate members')
+        checks={line[66:]:line[:64] for line in z.read('SHA256SUMS.txt').decode('utf-8').splitlines()}
+        check(set(checks)|{'SHA256SUMS.txt'}==set(info),'Unexpected archive members')
+        for member, expected in checks.items():
+            check(not Path(member).is_absolute() and '..' not in Path(member).parts,member)
+            data=z.read(member)
+            check(hashlib.sha256(data).hexdigest()==expected,member)
+            if member.startswith('code/'):
+                continue
+            dst=base/member
+            dst.parent.mkdir(parents=True,exist_ok=True)
+            dst.write_bytes(data)
+    with (base/'Index.csv').open(encoding='utf-8-sig',newline='') as f:
+        entries=list(csv.DictReader(f))
+    for row in entries:
+        name=row['File']
+        check(name in checks or (not name and row['Type']=='Model'), (row['Label'],name))
+    check(any(row['Type']=='Display' for row in entries), 'No display references')
+    digest=hashlib.sha256((src.parent/'PUBLIC_FILES.sha256').read_bytes()).hexdigest()
+    check('Code manifest SHA-256 '+digest in (base/'README.md').read_text(encoding='utf-8'), 'Code and data releases differ')
+    protocol=base/'workflow/reports/cell_states/inputs/frozen_protocol.json'
+    check(hashlib.sha256(protocol.read_bytes()).hexdigest()==protocol.with_suffix('.sha256').read_text().strip(), 'State specification')
+    check(json.loads(protocol.read_text())['excluded_symbols_sha256']==hashlib.sha256((protocol.parent/'excluded_symbols.csv').read_bytes()).hexdigest(), 'State exclusions')
+    for p in src.rglob('*'):
+        if p.is_file() and '__pycache__' not in p.parts and not p.name.startswith('.'):
+            dest=base/p.relative_to(src)
+            check(not dest.exists(),dest)
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(p,dest)
+    for target,source in json.loads((src/'layout.json').read_text()).items():
+        dest=base/target
+        check(not dest.exists(),dest)
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(base/source,dest)
+    env=dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
+    def run(*cmd,cwd=base):
+        subprocess.run([sys.executable,'-B',*cmd],check=True,cwd=cwd,env=env)
+    run('run.py','revision','replay','--supplement',archive,'--out-dir',out/'replay',cwd=src.parent)
+    run('reproduce_main.py')
+    run('method/check_regulon_holm.py')
+    run('plots/check_display_data.py')
+    run('plots/reproduce_figure5f.py')
+    if args.figures:
+        run('plots/draw_figures.py','--out',out/'art','--select','S2','S3','S5','S6','S7','S8')
+    print('Verified the input manifest, replay, displayed estimates and local matches.')
+if __name__=='__main__':
+    main()

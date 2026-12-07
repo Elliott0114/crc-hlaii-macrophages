@@ -1,6 +1,10 @@
 # 中文快速指南
 
-本目录对应 2026-09-21 投稿定稿版，覆盖六张主图、六张补图的 59 个面板、图形摘要、Table 1、Tables S1–S4 和 Additional file 3 全部结果块。仅提供代码、配置和说明；数据及结果在运行时生成。
+本版以 配套数据包 Revision_data.zip 内 README.md 登记的提交为准。安装环境后，在仓库根目录执行下列命令，输出目录应为仓库外尚未创建的目录。命令校验索引及输入，重算七张汇总表，检查局部匹配与绘图数据，并绘制六张补图。完整的源数据拟合另见[复现指南](docs/revision.md)。
+
+    python publication/check_release.py /路径/Revision_data.zip /路径/新输出目录 --figures
+
+修回包含五个入口。`atlas` 使用原 RNA 流程产生的细胞矩阵。`external-rna` 从两个 GEO 队列的公开计数重新拟合。`spatial` 用公开 CODEX 表达和坐标重新拟合分类器。`clinical-validation` 对接 PICC 配对组织表达和试验原始病理表。`replay` 从 Revision_data.zip 中的分析单位测量复算状态、空间和治疗等效应。输出目录由运行者指定。
 
 1. 在新 Conda 环境执行 `conda env create -f environment.yml`，然后 `conda activate crc-hlaii-publication`。本机验收使用原项目环境，未改动其软件。
 2. 执行 `python run.py download --data-root /数据目录` 获取 21 份公共源文件，约 38.4 GB。下载直连，失败或校验不符会明确报错。受限来源的人工获取说明见 [数据说明](docs/data_acquisition.md)。
@@ -12,5 +16,3 @@
 `publication/` 存放生成图表，`results/` 存放中间计算，`logs/` 记录运行过程。`python run.py steps` 列出全部步骤，`--steps` 支持在已有上游结果基础上重跑指定步骤。
 
 不要改变原阈值、随机种子、抽样顺序或线程设置。RNA 深度定义、检验家族、临床负退缩值和区室覆盖均保留原口径。研究留出模型保持描述性结果。
-
-公开仓库：[Elliott0114/crc-hlaii-macrophages](https://github.com/Elliott0114/crc-hlaii-macrophages)。克隆和维护步骤见 [仓库说明](docs/github_upload.md)。本地开发、数据和验收目录不属于公开仓库。

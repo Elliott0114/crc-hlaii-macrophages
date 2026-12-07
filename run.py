@@ -139,8 +139,11 @@ def download(args):
         part.replace(target)
 
 def main():
+    if sys.argv[1:2] == ['revision']:
+        from src.revision.cli import main as run_revision
+        return run_revision(sys.argv[2:])
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('task', choices=['download', 'check', 'all', 'rna', 'protein', 'clinical', 'prepare', 'figures', 'tables', 'validate', 'steps'])
+    parser.add_argument('task', choices=['download', 'check', 'all', 'rna', 'protein', 'clinical', 'prepare', 'figures', 'tables', 'validate', 'steps', 'revision'])
     parser.add_argument('--data-root', type=Path)
     parser.add_argument('--input-map', type=Path, help='JSON mapping input relative paths to existing source files')
     parser.add_argument('--out-dir', type=Path, default=CODE / 'outputs')

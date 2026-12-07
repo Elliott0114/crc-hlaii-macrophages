@@ -379,7 +379,7 @@ def supplementary1():
         if group=='Discovery':
             r=core['discovery'];v=(r['estimate'],r['ci_low'],r['ci_high']);source_row=pd.DataFrame([r]);source_row.attrs['source']='results/atlas/manuscript_core_numbers.json';record(source_row,'Discovery equal-study summary')
         else:r=one(data(OR+'figure1_external_summary.tsv'),feature='SPP1');v=(r.equal_study_estimate,r.hierarchical_bootstrap_ci_low,r.hierarchical_bootstrap_ci_high)
-        labels.append(group+' mean');rows.append((*v,group,True))
+        labels.append(('Atlas' if group=='External' else group)+' mean');rows.append((*v,group,True))
     forest(ax,labels,(-40,105),'SPP1 detection difference (pp)')
     for i,(v,l,h,g,pool) in enumerate(rows):point(ax,i,pd.Series({'estimate':v,'ci_low':l,'ci_high':h}),SPP if g=='External' else INK,marker='D' if pool else 'o',scale=100)
     ax=panel(f,'B','Depth standardization by study',(1,69,82,52),left=28,top=10,bottom=9)

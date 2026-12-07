@@ -1,0 +1,11 @@
+{
+  "workflow/reports/primary/inputs/gene_definitions.json": "method/gene_definitions.json",
+  "workflow/reports/primary/inputs/identity_rules.json": "method/identity_rules.json",
+  "workflow/reports/primary/parameters.json": "method/parameters.json",
+  "workflow/reports/external_rna/results/atlas_source_ledger.csv": "sources/atlas_source_ledger.csv",
+  "sensitivity/upstream_project_scripts/reports/sensitivity/scripts/independent_rna.py": "workflow/reports/sensitivity/scripts/independent_rna.py",
+  "sensitivity/upstream_project_scripts/reports/sensitivity/scripts/paths.py": "workflow/reports/sensitivity/scripts/paths.py",
+  "sensitivity/upstream_project_scripts/reports/primary/scripts/common.py": "workflow/reports/primary/scripts/common.py",
+  "sensitivity/upstream_project_scripts/reports/primary/scripts/prepare_data.py": "workflow/reports/primary/scripts/prepare_data.py",
+  "sensitivity/upstream_project_scripts/reports/primary/scripts/rna_identity.py": "workflow/reports/primary/scripts/rna_identity.py"
+}
