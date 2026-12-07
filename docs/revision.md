@@ -49,7 +49,7 @@ The script reconstructs the signed targets from confidence levels A and B, check
 
 ### Interpreting the outputs
 
-The October submission included the two three-gene scores, RNA endpoints, background-adjusted models, testing families and primary macrophage definitions. During revision, the authors added independent tumour series, separate held-study programme increments and matched controls, target-excluded state comparisons and anatomical conditioning. The retrieved score-definition script precedes the association output in the same run. The available record documents within-run ordering. See `method/score_chronology.csv` for the scope of that evidence.
+The October submission included the two three-gene scores, RNA endpoints, background-adjusted models, testing families and primary macrophage definitions. During revision, the authors added independent tumour series, separate held-study programme increments and matched controls, target-excluded state comparisons and anatomical conditioning. The retrieved score-definition script precedes the association output in the same run. The available record documents within-run ordering. See `model_checks/score_chronology_checked.tsv` in the data archive for the dated records.
 
 - **Atlas RNA.** The input frame contains 26,110 tumour macrophages from 51 patients in nine studies. Cell keys, total counts, background depth, scores and individual genes are checked against the count matrix. Partial rank correlations are estimated within patients, combined on the Fisher scale with equal study weights, and returned on the correlation scale. The component table includes both scores and their six individual genes for the original population and the independent low-monocyte-marker gate. The original conditional table uses seed 20260920 and preserves the four-test Holm family for the fully adjusted programme/endpoint comparisons. The revision component and study-omission tables use seed 42. Source roles and overlap for the Atlas, additional patients and reprocessed studies are recorded in `sources/` in Revision_data.zip.
 - **Variation and prediction.** The five-programme commonality partition uses all subsets above the SPP1, CXCL9 and background-depth covariates. The held-study analysis reports paired increments for FOLR2-related, inflammatory and joint models with 1,000 refitted study/patient bootstrap draws. Control genes are matched on training-study expression and detection, with 100 sets per fold. The matched-control quantiles describe this control distribution. The variance partition and within-tumour effects use 20,000 biological-unit draws.
@@ -81,6 +81,14 @@ This verifies the manifest and six pinned inputs, replays the seven summaries, c
 Original microscopy remains with the authors of the source dataset. Reconstructed territories show a separate segmentation. CPTAC measurements are tissue-level. Public-source refits require separate downloads and the listed software versions.
 
 ### Additional analyses
+
+For the companion Atlas preparation, start in a fresh analysis directory created by the checker. Link the original RNA run's results as shown below. Use absolute paths for both inputs. The historical five-gene instructions in followup_results/README.md use a separate working directory.
+
+```bash
+ln -s "$ORIGINAL/results" workflow/results
+export CRC_ATLAS_H5AD=/path/to/crc_atlas_core_czi.h5ad
+python workflow/reports/primary/scripts/prepare_data.py
+```
 
 The checker combines the repository with the data archive under the chosen output directory. Use the paths in the table above relative to its analysis directory. The six pinned inputs support the summary checks. Re-estimation from source measurements requires the original cohorts and the software specified in the relevant guide.
 

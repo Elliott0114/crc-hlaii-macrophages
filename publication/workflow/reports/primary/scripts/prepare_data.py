@@ -2,6 +2,9 @@
 
 Python/package versions: ../provenance/environment.json. Source files are opened read-only.
 """
+import os
+from pathlib import Path
+
 from common import ROOT, RUN, CFG, DEFS, IDENTITY, save, write_json, sha, h5_field
 import time
 import numpy as np
@@ -10,7 +13,6 @@ import h5py
 from scipy import sparse
 
 OLD = ROOT / 'results/atlas'
-import os
 ATLAS = Path(os.environ.get('CRC_ATLAS_H5AD','crc_atlas_core_czi.h5ad')).expanduser().resolve()
 
 
@@ -43,9 +45,9 @@ def main():
     inputs = [OLD / name for name in ['atlas_macrophage_counts.npz', 'atlas_macrophage_cells.tsv.gz',
                                       'atlas_macrophage_features.tsv', 'atlas_myeloid_metadata.tsv.gz']]
     inputs += [ROOT / 'results/refined/rna/cell_values.tsv.gz',
-               ROOT / 'results/focused/rna_analysis_cells.tsv.gz',
+               ROOT / 'results/matching_spatial/rna_analysis_cells.tsv.gz',
                ROOT / 'results/context/rna_endpoint_definitions.tsv',
-               ROOT / 'results/manuscript_tables/crc_atlas_external_paired_patient_deltas.csv.gz']
+               ROOT / 'results/source_tables/crc_atlas_external_paired_patient_deltas.csv.gz']
     write_json('provenance/rna_source_manifest.json', [dict(path=str(p), bytes=p.stat().st_size, sha256=sha(p)) for p in inputs])
     features = pd.read_csv(OLD / 'atlas_macrophage_features.tsv', sep='\t')
     mapping = features.sort_values(['atlas_n_cells', 'gene_index'], ascending=[False, True]).drop_duplicates('gene_symbol').set_index('gene_symbol')
@@ -67,7 +69,9 @@ def main():
     for name in ['interferon_response', 'lysosomal']:
         frame[name] = old_base[name].to_numpy()
     canonical = mapping.sort_values('gene_index')
-    sparse.save_npz(RUN / 'results/rna/main_canonical_counts.npz', counts[:, canonical.gene_index.to_numpy()])
+    matrix_path = RUN / 'results/rna/main_canonical_counts.npz'
+    matrix_path.parent.mkdir(parents=True, exist_ok=True)
+    sparse.save_npz(matrix_path, counts[:, canonical.gene_index.to_numpy()])
     save(canonical.reset_index(), 'results/rna/canonical_features.csv')
     with h5py.File(ATLAS, 'r') as f:
         for field in ['SOLO_doublet_status', 'cell_type_original_study', 'cell_type_middle_original_study',

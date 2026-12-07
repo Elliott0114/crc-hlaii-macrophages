@@ -33,6 +33,7 @@ def save(frame, relative):
 
 def write_json(relative, value):
     path = RUN / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2,
                               default=lambda x: x.item() if hasattr(x, 'item') else str(x)) + '\n', encoding='utf-8')
 
