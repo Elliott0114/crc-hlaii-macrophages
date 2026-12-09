@@ -95,3 +95,37 @@ The checker combines the repository with the data archive under the chosen outpu
 - Follow-up RNA and clinical analyses are described in followup_results/README.md. These include the historical score, PICC imaging, barcode checks and the single-library ambient RNA sensitivity.
 - For the target-excluded state analysis, use workflow/reports/cell_states/inputs/frozen_protocol.json and excluded_symbols.csv. The state workflow generates the allowed feature list and excluded aliases from the source matrices. In the adjacent scripts directory run prepare_features.py, fit_states.py, estimate.py, multistate_coverage.py and validate.py. The source runs must supply the study-specific cell tables listed in shared.py and the two GEO archives in workflow/reports/external_rna/downloads/. Set CRC_ATLAS_H5AD to the absolute path of crc_atlas_core_czi.h5ad before running prepare_data.py or prepare_features.py. The check of the data archive alone does not train the state model.
 - For primary and supplementary artwork use plots/README.md. For the tissue proteomics and reconstructed field analyses use external_validation_followup/REPRODUCE.md. Obtain licensed material directly from the providers.
+
+### Score, study and endpoint sensitivities
+
+This repository documents the analysis workflows, column definitions, and verification checks supporting the macrophage score sensitivity, state marker, and external fixed-model transfer outputs in Figure 2c and Tables S5 and S6. Execution is organised into a from-source regeneration path on processed study inputs and a separate set of seven summary checks run on six fixed inputs.
+
+Effect tables evaluate original three-gene inflammatory and FOLR2 scores across original and strict low-monocyte gates, equal-patient Fisher z reweighting, and nine strict omissions. Exploratory contrasts substitute mean log-normalised S100A8 and S100A9 or, in Atlas cells, test the three-gene score against mean HLA-DRA, HLA-DRB1, HLA-DPA1, and HLA-DPB1 transcripts excluding CD74 and CIITA, keeping original cells, eligibility, depth, and the three-gene covariate for FOLR2. Paired rho differences in identical patients and cells use 20,000 hierarchical study-patient bootstraps for pointwise 95% intervals without new multiplicity claims or establishing antigen presentation function.
+
+Frozen study-specific summaries cover 27 original three-state tumour profiles, not paired four-state sets, numbered by study without new subtyping. Markers are shown as percentages with >0 measured UMI across all originally labelled macrophages before the strict gate for C1QA, FOLR2, SPP1, FCN1, S100A8, S100A9, IL1B, and HLA-DRA. Nine states under 20 cells show counts without identity.
+
+Fixed-model external transfer refits M1, M1+inflammatory, M1+FOLR2, and M2 on all 51 Atlas patients weighted equally by study, then patient, then cell, applying unchanged coefficients to centred within-patient ranks of strictly gated low-monocyte external cells. Patient means and 20,000 paired external patient bootstraps are conditional on the fixed training fit without estimating training uncertainty. Targets are expression ranks rather than clinical prediction or antigen presentation function, distinguishing fitted relationships from original signatures.
+
+Run this source-based route on Linux with the repository environment. Start from the original source downloads and the output of `python run.py all` (see the repository README), the Atlas H5AD and the external RNA downloads in `config/revision_inputs.json`. First use `publication/check_release.py` to unpack a matching archive into a fresh directory. In that directory set `ORIGINAL`, `INPUTS` and `CRC_ATLAS_H5AD` to the absolute locations described above, then run from its `analysis/` subdirectory:
+
+```bash
+export CRC_ATLAS_H5AD
+ln -s "$ORIGINAL/results" workflow/results
+PRIMARY=workflow/reports/primary
+EXTERNAL=workflow/reports/external_rna
+STATES=workflow/reports/cell_states
+mkdir -p "$STATES/cache" "$STATES/models" "$STATES/results" "$EXTERNAL/results" "$EXTERNAL/provenance"
+ln -s "$INPUTS/external-rna" "$EXTERNAL/downloads"
+python "$PRIMARY/scripts/prepare_data.py"
+python "$PRIMARY/scripts/rna_identity.py"
+python "$PRIMARY/scripts/reproduce.py"
+python "$PRIMARY/scripts/rna_crossvalidation.py"
+python "$EXTERNAL/scripts/external_rna.py"
+python "$EXTERNAL/scripts/external_second_cohort.py"
+python "$STATES/scripts/prepare_features.py"
+python "$STATES/scripts/fit_states.py"
+python method/score_sensitivity.py --atlas "$PRIMARY/results/rna" --external "$EXTERNAL/results" \
+  --states "$STATES/results" --out refitted_scores
+```
+
+The same final command can take previously generated cell-level inputs. Check them against `sources/numerical_input_checksums.csv` where available. The script independently checks every held-out patient's reference and augmented model scores against the original folds. The generated `sensitivity.csv`, `fixed_model.csv` and `markers.csv` correspond to the three archived `rna/` tables. Patient-level outputs are generated locally. No new biological state assignments are made by this last command.

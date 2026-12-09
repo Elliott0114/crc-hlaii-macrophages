@@ -67,6 +67,12 @@ for r,v in zip(srows,go):
  assert match([r['study'],int(r['patients']),float(r['inflammatory_added']),float(r['FOLR2_programme_added']),float(r['both_added'])],v)
 assert len(srows)==9
 assert match([mean(r[i]for r in go)for i in [2,3,4]],[P['hold18'][0],P['hold16'][0],P['hold20'][0]])
+for row in csvz('rna/sensitivity.csv'):
+ if row['population'] in ('original', 'strict'):
+  key='score_'+row['population']
+  P[key]=[float(row[k]) for k in ('three','three_lo','three_hi')]
+assert math.isclose(P['score_original'][0],P[27][0],abs_tol=1e-12) and all(math.isclose(x,y,abs_tol=1e-12) for x,y in zip(P['score_original'],P[27]))
+assert 'score_strict' in P
 raw={'values':{str(k):v for k,v in P.items()},'study_rho':mat,'studies':go}
 assert len(raw['values'])==len(P)
 (p/'figures/display_data.json').write_text(json.dumps(raw,allow_nan=False),encoding='utf-8')

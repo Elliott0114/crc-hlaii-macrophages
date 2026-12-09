@@ -1,6 +1,17 @@
 # Figure and table code index
 
-This index applies to the original workflow. For the current manuscript use Index.csv in Revision_data.zip and the [analysis guide](revision.md).
+The from-source path recomputes the score correlations, paired bootstrap contrasts, frozen tumour-state marker percentages, and Atlas-trained external rank transfers from processed expression inputs.
+
+| Manuscript display | Code from repository root | Numerical input or source |
+|---|---|---|
+| Figs. 1, 2, 4, 5, 6 and S2, S3, S5–S8 | `publication/plots/check_display_data.py`, then `publication/plots/draw_figures.py` (choose the figure with `--select`) | Panel-specific rows in `Index.csv`, including `rna/sensitivity.csv` for Fig. 2c. Fig. 5f pairs are checked by `publication/plots/reproduce_figure5f.py`. |
+| Fig. 3 and Figs. S1, S4 | `src/reporting/figures.py` (figure3, supplementary1, supplementary4) | Original display functions and tables indexed below |
+| Table 1 | `src/reporting/table_sources.py` and public study accessions | Resource inventory `tables/D01.csv` and the cited source studies |
+| Table 2 | `publication/workflow/reports/primary/scripts/rna_identity.py` and `publication/workflow/reports/external_rna/scripts/` | See the four population-specific Table 2 entries in `Index.csv` |
+| Tables S1–S4 and A1–A2 | See `Index.csv` by table and the [workflow guide](revision.md) | Gene definitions, clinical measures, tissue protein and paired imaging summaries |
+| Tables S5 and S6 | `publication/method/score_sensitivity.py` | `rna/sensitivity.csv`, `rna/fixed_model.csv`, `rna/markers.csv` |
+
+The original workflow index follows.
 
 Each row links a retained result to its numerical code, inputs and source resources. `config/result_index.json` also records exact input-file paths, a complete workflow command and a redraw command for each result. `python run.py steps` lists the dependency order. `all` includes `prepare`, `figures` and `tables`; run these after the three analysis modules if those modules were run separately. Source bytes are pinned in `config/inputs.json`. Fixed layout/definition rows use configuration files; their resource column is empty when no measurements are read.
 
