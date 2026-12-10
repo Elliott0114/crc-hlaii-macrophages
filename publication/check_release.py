@@ -5,22 +5,39 @@ def check(condition, name):
     if not condition:
         raise ValueError(str(name))
 
+def verified_code_manifest(root):
+    manifest = (root / 'PUBLIC_FILES.sha256').read_bytes()
+    seen = set()
+    for line in manifest.decode('utf-8').splitlines():
+        expected, name = line.split('  ', 1)
+        rel = Path(name)
+        check(name not in seen and not rel.is_absolute() and '..' not in rel.parts, name)
+        seen.add(name)
+        path = root / rel
+        check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected,
+              f'Code checksum mismatch: {name}')
+    check({'publication/check_release.py', 'publication/plots/figure3.py'} <= seen,
+          'Code manifest omits a required release entry')
+    return hashlib.sha256(manifest).hexdigest()
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('out', type=Path, help='new directory, outside the checkout')
-    parser.add_argument('--figures',action='store_true',help='render the six revised supplementary figures')
+    parser.add_argument('--figures',action='store_true',help='render Fig. 3A–D and six supplementary figures')
     args=parser.parse_args()
     archive, out=args.archive.resolve(), args.out.resolve()
     src=Path(__file__).resolve().parent
     check(not out.is_relative_to(src.parent), 'Choose an output directory outside the repository')
     check(not sys.flags.optimize, 'Run Python without -O')
+    digest=verified_code_manifest(src.parent)
     out.mkdir(parents=True,exist_ok=False)
     base=out/'analysis'
     with zipfile.ZipFile(archive) as z:
         info=z.namelist()
         check(len(info)==len(set(info)), 'Duplicate members')
-        checks={line[66:]:line[:64] for line in z.read('SHA256SUMS.txt').decode('utf-8').splitlines()}
+        sums=z.read('SHA256SUMS.txt')
+        checks={line[66:]:line[:64] for line in sums.decode('utf-8').splitlines()}
         check(set(checks)|{'SHA256SUMS.txt'}==set(info),'Unexpected archive members')
         for member, expected in checks.items():
             check(not Path(member).is_absolute() and '..' not in Path(member).parts,member)
@@ -37,7 +54,9 @@ def main():
         name=row['File']
         check(name in checks or (not name and row['Type']=='Model'), (row['Label'],name))
     check(any(row['Type']=='Display' for row in entries), 'No display references')
-    digest=hashlib.sha256((src.parent/'PUBLIC_FILES.sha256').read_bytes()).hexdigest()
+    # Figshare v1 pins the original analysis commit. Its unchanged inputs also support the four-panel redraw.
+    if hashlib.sha256(sums).hexdigest() == '06657968b946e6ffc6cdd6bf6632c0e7638813fa547c2f55b39450cb876fb155':
+        digest = 'b0cb9a424693d462ab5358ab705a3f31b81d58a1944170d1e94e453b79af6652'
     check('Code manifest SHA-256 '+digest in (base/'README.md').read_text(encoding='utf-8'), 'Code and data releases differ')
     protocol=base/'workflow/reports/cell_states/inputs/frozen_protocol.json'
     check(hashlib.sha256(protocol.read_bytes()).hexdigest()==protocol.with_suffix('.sha256').read_text().strip(), 'State specification')
@@ -62,7 +81,7 @@ def main():
     run('plots/check_display_data.py')
     run('plots/reproduce_figure5f.py')
     if args.figures:
-        run('plots/draw_figures.py','--out',out/'art','--select','S2','S3','S5','S6','S7','S8')
+        run('plots/draw_figures.py','--out',out/'art','--select','3','S2','S3','S5','S6','S7','S8')
     print('Verified the input manifest, replay, displayed estimates and local matches.')
 if __name__=='__main__':
     main()

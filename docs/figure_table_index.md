@@ -4,8 +4,9 @@ The from-source path recomputes the score correlations, paired bootstrap contras
 
 | Manuscript display | Code from repository root | Numerical input or source |
 |---|---|---|
-| Figs. 1, 2, 4, 5, 6 and S2, S3, S5–S8 | `publication/plots/check_display_data.py`, then `publication/plots/draw_figures.py` (choose the figure with `--select`) | Panel-specific rows in `Index.csv`, including `rna/sensitivity.csv` for Fig. 2c. Fig. 5f pairs are checked by `publication/plots/reproduce_figure5f.py`. |
-| Fig. 3 and Figs. S1, S4 | `src/reporting/figures.py` (figure3, supplementary1, supplementary4) | Original display functions and tables indexed below |
+| Figs. 1, 2, 4, 5, 6 and S2, S3, S5–S8 | `publication/plots/check_display_data.py`, then `publication/plots/draw_figures.py` (choose the figure with `--select`) | Panel-specific rows in `Index.csv`, including `rna/sensitivity.csv` for Fig. 2c. Fig. 5c pairs are checked by `publication/plots/reproduce_figure5f.py`. |
+| Fig. 3A–D | `python publication/check_release.py ARCHIVE OUTPUT --figures` or `python plots/draw_figures.py --select 3` in the prepared analysis directory | `figures/source_rows.csv` entries Figure_3A–D. Panel A includes patient differences and equal-study estimates. |
+| Figs. S1, S4 | `src/reporting/figures.py` (supplementary1, supplementary4) | Original display functions and tables indexed below |
 | Table 1 | `src/reporting/table_sources.py` and public study accessions | Resource inventory `tables/D01.csv` and the cited source studies |
 | Table 2 | `publication/workflow/reports/primary/scripts/rna_identity.py` and `publication/workflow/reports/external_rna/scripts/` | See the four population-specific Table 2 entries in `Index.csv` |
 | Tables S1–S4 and A1–A2 | See `Index.csv` by table and the [workflow guide](revision.md) | Gene definitions, clinical measures, tissue protein and paired imaging summaries |

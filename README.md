@@ -4,11 +4,11 @@ Code for *Cellular and spatial correlates of HLA-II expression in colorectal can
 
 The repository contains code, configuration and documentation. Source data and generated measurements, tables and images are obtained or created locally. The core analyses start with deposited expression matrices, cell annotations, coordinates and clinical metadata. A separate barcode check reads short FASTQ prefixes. The ambient RNA sensitivity uses archived background profiles. Python and R statistical implementations, seeds, ordering, inclusion rules and separate testing families are retained.
 
-The data archive `Revision_data.zip` contains the measurements, estimates and figure inputs. Use the matching commit identified in its README. With the environment below active, choose a new output directory outside this repository and run
+The Figshare archive `CRC_macrophage_HLA-II_supporting_data.zip` contains the measurements, estimates and figure inputs. Its README identifies the original analysis commit. The four-panel Fig. 3 can be redrawn from the same archive using this release. With the environment below active, choose a new output directory outside this repository and run
 
-    python publication/check_release.py /path/to/Revision_data.zip /path/to/new-output --figures
+    python publication/check_release.py /path/to/CRC_macrophage_HLA-II_supporting_data.zip /path/to/new-output --figures
 
-This offline check verifies the archive, recomputes seven summaries from six fixed inputs, checks the plotting data and local matches, and draws six supplementary figures. The [analysis guide](docs/revision.md) describes separate fits from source data. The remaining original workflow and its workbook numbers refer to the earlier analysis.
+This offline check verifies the archive, recomputes seven summaries from six fixed inputs, checks the plotting data and local matches, and draws Fig. 3A–D and six supplementary figures in `new-output/art`. The [analysis guide](docs/revision.md) describes separate fits from source data. The remaining original workflow and its workbook numbers refer to the earlier analysis.
 
 ## Setup
 
@@ -59,7 +59,7 @@ Outputs appear under `results/` (computed intermediates), `publication/` (figure
 
 ## Original workflow reference
 
-Use Index.csv in Revision_data.zip for the current figures and tables. The [original figure and table index](docs/figure_table_index.md) describes the earlier numbering. [Detailed analysis definitions](docs/analysis_index.tsv) preserve endpoint, population, aggregation and testing-family distinctions. [Statistical invariants](docs/statistics.md) explain the separate BH, Holm and maxT families and RNA depth definitions.
+Use Index.csv in CRC_macrophage_HLA-II_supporting_data.zip for the current figures and tables. The [original figure and table index](docs/figure_table_index.md) describes the earlier numbering. [Detailed analysis definitions](docs/analysis_index.tsv) preserve endpoint, population, aggregation and testing-family distinctions. [Statistical invariants](docs/statistics.md) explain the separate BH, Holm and maxT families and RNA depth definitions.
 
 The runner uses two numerical-library threads, with 32 threads for the original protein sensitivity stage. These settings reproduce the original classifiers at the retained probability cutoffs; numerical optimization close to a cutoff is sensitive to arithmetic execution. Do not alter these settings, seeds, cell order or gene order when comparing to the manuscript.
 

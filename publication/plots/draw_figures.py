@@ -15,11 +15,14 @@ from matplotlib.text import Text
 parser=argparse.ArgumentParser()
 parser.add_argument('--data',type=Path,default=Path(__file__).resolve().parent.parent/'figures')
 parser.add_argument('--out',type=Path,default=Path('display_output'))
-parser.add_argument('--select',nargs='+',default=['1','2','4','5','6','S2','S3','S5','S6','S7','S8'])
+figures = ['1','2','3','4','5','6','S2','S3','S5','S6','S7','S8']
+parser.add_argument('--select',nargs='+',choices=figures,default=figures)
 parser.add_argument('--dpi',type=int,default=600)
 parser.add_argument('--preview',action='store_true')
 args=parser.parse_args()
-data=json.loads((args.data/'display_data.json').read_text())
+data = {'studies': []}
+if set(args.select) != {'3'}:
+ data = json.loads((args.data/'display_data.json').read_text())
 def val(k):return data['values'][str(k)]
 def seq(i,n):return list(range(i,i+n))
 dest=args.out;dest.mkdir(parents=True,exist_ok=True)
@@ -391,6 +394,10 @@ def figS8():
  txt(60,82.5,'Cells with detectable RNA (%)',7.05,mut,False,'right')
  finish()
 
+
+def fig3():
+ from figure3 import draw_figure3
+ draw_figure3(args.data/'source_rows.csv', dest, args.dpi, args.preview)
 
 for code in args.select:
  globals()['fig'+code]()

@@ -8,7 +8,7 @@ Run these commands from the repository root in the environment described in the 
 | `external-rna` | Six external files plus the original gene definitions | Coverage, patient-level fits and full model summaries for GSE294300, GSE302903 and its nested clinical-table subset |
 | `spatial` | Released Matusiak CODEX expression/centroid file and region metadata | `primary_neighbourhood_contrasts.csv`, `spatial_scale_region.csv`, `spatial_scale_summary.csv` |
 | `clinical-validation` | Output of `python run.py clinical` and two published PICC supplements | `picc_continuous_regression.csv` |
-| `replay` | Revision_data.zip | `atlas_rna.csv`, `heldout_HLAII.csv`, `state_four_stages.csv`, `state_paired_differences.csv`, `frozen_neighbourhood.csv`, `clinical_correlations.csv`, `clinical_influence.csv` |
+| `replay` | CRC_macrophage_HLA-II_supporting_data.zip | `atlas_rna.csv`, `heldout_HLAII.csv`, `state_four_stages.csv`, `state_paired_differences.csv`, `frozen_neighbourhood.csv`, `clinical_correlations.csv`, `clinical_influence.csv` |
 
 ### Running the analyses
 
@@ -17,7 +17,7 @@ Set `ORIGINAL` to the output root used for the original workflows. The four priv
 ```bash
 ORIGINAL=/path/to/original-run
 INPUTS=/path/to/revision-inputs
-SUPPLEMENT=/path/to/Revision_data.zip
+SUPPLEMENT=/path/to/CRC_macrophage_HLA-II_supporting_data.zip
 OUT=/path/to/revision-output
 
 python run.py revision atlas --original-run "$ORIGINAL" --out-dir "$OUT/atlas"
@@ -51,7 +51,7 @@ The script reconstructs the signed targets from confidence levels A and B, check
 
 The October submission included the two three-gene scores, RNA endpoints, background-adjusted models, testing families and primary macrophage definitions. During revision, the authors added independent tumour series, separate held-study programme increments and matched controls, target-excluded state comparisons and anatomical conditioning. The retrieved score-definition script precedes the association output in the same run. The available record documents within-run ordering. See `model_checks/score_chronology_checked.tsv` in the data archive for the dated records.
 
-- **Atlas RNA.** The input frame contains 26,110 tumour macrophages from 51 patients in nine studies. Cell keys, total counts, background depth, scores and individual genes are checked against the count matrix. Partial rank correlations are estimated within patients, combined on the Fisher scale with equal study weights, and returned on the correlation scale. The component table includes both scores and their six individual genes for the original population and the independent low-monocyte-marker gate. The original conditional table uses seed 20260920 and preserves the four-test Holm family for the fully adjusted programme/endpoint comparisons. The revision component and study-omission tables use seed 42. Source roles and overlap for the Atlas, additional patients and reprocessed studies are recorded in `sources/` in Revision_data.zip.
+- **Atlas RNA.** The input frame contains 26,110 tumour macrophages from 51 patients in nine studies. Cell keys, total counts, background depth, scores and individual genes are checked against the count matrix. Partial rank correlations are estimated within patients, combined on the Fisher scale with equal study weights, and returned on the correlation scale. The component table includes both scores and their six individual genes for the original population and the independent low-monocyte-marker gate. The original conditional table uses seed 20260920 and preserves the four-test Holm family for the fully adjusted programme/endpoint comparisons. The revision component and study-omission tables use seed 42. Source roles and overlap for the Atlas, additional patients and reprocessed studies are recorded in `sources/` in CRC_macrophage_HLA-II_supporting_data.zip.
 - **Variation and prediction.** The five-programme commonality partition uses all subsets above the SPP1, CXCL9 and background-depth covariates. The held-study analysis reports paired increments for FOLR2-related, inflammatory and joint models with 1,000 refitted study/patient bootstrap draws. Control genes are matched on training-study expression and detection, with 100 sets per fold. The matched-control quantiles describe this control distribution. The variance partition and within-tumour effects use 20,000 biological-unit draws.
 - **External RNA.** GSE294300 uses the 18 in-house tumour libraries and deposited cell list. For GSE302903 the full GEO series and patients also listed in the publication's clinical table are reported separately. The latter is a subset of the same series. Coverage tables give the cell counts. Patient tables include reasons for non-estimable fits. Cohort intervals resample patients. The six-gene HLA-II RNA module and the DR secondary endpoint are specified in the original definitions.
 - **Spatial.** The classifier holds out each patient in turn. The primary comparison uses within-region HLA-DR quartiles and the 20 nearest non-self cells. Anatomical conditioning compares the same supported cells within grid and epithelial-distance strata. Regions are averaged within patient. The geometry tables also report 10/20/40 neighbours, rotated grids, CD3 components and 32 non-overlapping selections. Distance to labelled epithelium is a proxy. The fresh classifier fit has 9,296 supported quartile cells. The frozen fit used for the manuscript has 9,297. `spatial` reproduces the public-input refit and `replay` reproduces the manuscript estimates. In `frozen_neighbourhood.csv` the sign-flip test uses patients as units.
@@ -62,9 +62,9 @@ The October submission included the two three-gene scores, RNA endpoints, backgr
 
 Use Python 3.11 or later in the project environment. From the repository root run
 
-    python publication/check_release.py /path/to/Revision_data.zip /path/to/new-output --figures
+    python publication/check_release.py /path/to/CRC_macrophage_HLA-II_supporting_data.zip /path/to/new-output --figures
 
-This verifies the manifest and six pinned inputs, replays the seven summaries, checks numerical plotting inputs and both matched-pair calculations, and redraws S2, S3, S5, S6, S7 and S8. Omit --figures for numerical checks alone. It combines the data and source files in new-output/analysis, restoring shared paths from publication/layout.json. Use that directory for the instructions below. The command can run without network access. It does not refit the cohorts. The original workflow is retained for provenance. Its historical workbook and panel numbers apply only to that workflow.
+This verifies the manifest and six pinned inputs, replays the seven summaries, checks numerical plotting inputs and both matched-pair calculations, and redraws Fig. 3A–D and Figs. S2, S3, S5, S6, S7 and S8 in `new-output/art`. Omit --figures for numerical checks alone. It combines the data and source files in new-output/analysis, restoring shared paths from publication/layout.json. Use that directory for the instructions below. The command can run without network access. It does not refit the cohorts. The original workflow is retained for provenance. Its historical workbook and panel numbers apply only to that workflow.
 
 | Topic | In the analysis directory |
 |---|---|

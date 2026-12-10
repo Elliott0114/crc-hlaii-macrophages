@@ -1,10 +1,10 @@
 # 中文快速指南
 
-本版以 配套数据包 Revision_data.zip 内 README.md 登记的提交为准。安装环境后，在仓库根目录执行下列命令，输出目录应为仓库外尚未创建的目录。命令校验索引及输入，重算七张汇总表，检查局部匹配与绘图数据，并绘制六张补图。完整的源数据拟合另见[复现指南](docs/revision.md)。
+Figshare 数据包的 README.md 标明了原分析版本。这一版代码也能从相同的数据重绘 Fig. 3A–D。安装环境后，在仓库根目录执行下列命令，输出目录应为仓库外尚未创建的目录。命令校验索引及输入，重算七张汇总表，检查局部匹配与绘图数据，并将 Fig. 3 和六张补图绘制到输出目录的 `art/`。完整的源数据拟合另见[复现指南](docs/revision.md)。
 
-    python publication/check_release.py /路径/Revision_data.zip /路径/新输出目录 --figures
+    python publication/check_release.py /路径/CRC_macrophage_HLA-II_supporting_data.zip /路径/新输出目录 --figures
 
-修回包含五个入口。`atlas` 使用原 RNA 流程产生的细胞矩阵。`external-rna` 从两个 GEO 队列的公开计数重新拟合。`spatial` 用公开 CODEX 表达和坐标重新拟合分类器。`clinical-validation` 对接 PICC 配对组织表达和试验原始病理表。`replay` 从 Revision_data.zip 中的分析单位测量复算状态、空间和治疗等效应。输出目录由运行者指定。
+修回包含五个入口。`atlas` 使用原 RNA 流程产生的细胞矩阵。`external-rna` 从两个 GEO 队列的公开计数重新拟合。`spatial` 用公开 CODEX 表达和坐标重新拟合分类器。`clinical-validation` 对接 PICC 配对组织表达和试验原始病理表。`replay` 从 CRC_macrophage_HLA-II_supporting_data.zip 中的分析单位测量复算状态、空间和治疗等效应。输出目录由运行者指定。
 
 1. 在新 Conda 环境执行 `conda env create -f environment.yml`，然后 `conda activate crc-hlaii-publication`。本机验收使用原项目环境，未改动其软件。
 2. 执行 `python run.py download --data-root /数据目录` 获取 21 份公共源文件，约 38.4 GB。下载直连，失败或校验不符会明确报错。受限来源的人工获取说明见 [数据说明](docs/data_acquisition.md)。
