@@ -7,7 +7,7 @@ def out(x,n):pd.DataFrame(x).to_csv(O/(n+'.csv'),index=False)
 B=ROOT/'results/refined/clinical'
 x=pd.read_csv(B/'longitudinal_patients.tsv',sep='\t')
 s=pd.read_csv(B/'patient_stage_values.tsv',sep='\t')
-c=pd.read_csv(ROOT/'results/manuscript_tables/gse236581_decomposition_patient_stage_composition.csv')
+c=pd.read_csv(ROOT/'results/source_tables/gse236581_decomposition_patient_stage_composition.csv')
 g=['HLA-DRA','HLA-DRB1','HLA-DPA1','HLA-DPB1','HLA-DQA1','HLA-DQB1']
 col=['raw_count_'+k for k in g]
 print(x.compartment.unique(),s.compartment.unique())

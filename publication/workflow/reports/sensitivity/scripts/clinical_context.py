@@ -5,7 +5,7 @@ from itertools import combinations
 from statsmodels.stats.multitest import multipletests
 import random
 HLA=['HLA-DRA','HLA-DRB1','HLA-DPA1','HLA-DPB1','HLA-DQA1','HLA-DQB1']
-tab=ROOT/'results/manuscript_tables'
+tab=ROOT/'results/source_tables'
 def batched(a,b):
     x=stats.rankdata(a,axis=1);y=stats.rankdata(b,axis=1)
     x-=x.mean(1)[:,None];y-=y.mean(1)[:,None]

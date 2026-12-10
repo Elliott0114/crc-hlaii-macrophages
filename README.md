@@ -4,7 +4,7 @@ Code for *Cellular and spatial correlates of HLA-II expression in colorectal can
 
 The repository contains code, configuration and documentation. Source data and generated measurements, tables and images are obtained or created locally. The core analyses start with deposited expression matrices, cell annotations, coordinates and clinical metadata. A separate barcode check reads short FASTQ prefixes. The ambient RNA sensitivity uses archived background profiles. Python and R statistical implementations, seeds, ordering, inclusion rules and separate testing families are retained.
 
-The Figshare archive `CRC_macrophage_HLA-II_supporting_data.zip` contains the measurements, estimates and figure inputs. Its README identifies the original analysis commit. The four-panel Fig. 3 can be redrawn from the same archive using this release. With the environment below active, choose a new output directory outside this repository and run
+The [Figshare archive](https://doi.org/10.6084/m9.figshare.34276665) contains the measurements, estimates and figure inputs in `CRC_macrophage_HLA-II_supporting_data.zip`. Its README identifies the matching code commit. The checker also accepts the original v1 archive. With the environment below active, choose a new output directory outside this repository and run
 
     python publication/check_release.py /path/to/CRC_macrophage_HLA-II_supporting_data.zip /path/to/new-output --figures
 

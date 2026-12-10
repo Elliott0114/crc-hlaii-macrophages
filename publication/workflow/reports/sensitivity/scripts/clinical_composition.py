@@ -6,7 +6,7 @@ from importlib.util import spec_from_file_location, module_from_spec
 import gzip
 spec=spec_from_file_location('historical205',ROOT/'original/picc_markers.py')
 old=module_from_spec(spec);spec.loader.exec_module(old)
-tab=ROOT/'results/manuscript_tables'
+tab=ROOT/'results/source_tables'
 data=read(tab/'gse205506_antigen_machinery_sample_features.csv')
 data=data[data.sampling_stage.eq('post_treatment_tumor')&data.qc_scenario.eq('primary_robust_mito')&data.n_myeloid_cells.ge(20)].merge(read(tab/'gse205506_ici_sample_inventory.csv')[['sample_id','matrix_file','features_file']],on='sample_id',validate='one_to_one')
 assert len(data)==13 and data.patient_id.is_unique

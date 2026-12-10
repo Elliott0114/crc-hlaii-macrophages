@@ -20,6 +20,31 @@ def verified_code_manifest(root):
           'Code manifest omits a required release entry')
     return hashlib.sha256(manifest).hexdigest()
 
+def verify_reported_contrast(base, original_archive):
+    """Check the reported Fig. 6e contrast without equating two bootstrap runs."""
+    import math
+    source = 'figures/source_rows.csv'
+    with (base/source).open(encoding='utf-8-sig', newline='') as f:
+        hits = [(i, r) for i, r in enumerate(csv.DictReader(f), 2)
+                if r['Figure panel'] == 'Figure_6E' and r['endpoint'] == 'delta_heterodimer']
+    check(len(hits) == 1, 'Expected one six-chain contrast for Fig. 6e')
+    line, row = hits[0]
+    with (base/'results/reported_and_recalculated.csv').open(encoding='utf-8-sig', newline='') as f:
+        records = [r for r in csv.DictReader(f) if r['Quantity'] ==
+                   'Whole myeloid minus monocyte/macrophage, six HLA chain transcripts']
+    versions = {r['Version']: r for r in records}
+    check(len(records) == 2 and set(versions) == {'Reported figure or text', 'Independent computation'},
+          'Expected reported and independent estimates')
+    check(row['n_patients'] == '20' and all(r['Patients'] == '20' for r in records), 'Fig. 6e patient count')
+    if not original_archive:
+        locator = f'{source} (Figure panel = Figure_6E, endpoint = delta_heterodimer, row {line})'
+        check(all(r['Location of reported value'] == locator for r in records), 'Fig. 6e source locator')
+    reported = versions['Reported figure or text']
+    for column, field in [('Estimate', 'rho_difference'), ('Lower', 'bonferroni_ci97_5_low'),
+                          ('Upper', 'bonferroni_ci97_5_high')]:
+        check(math.isclose(float(reported[column]), float(row[field]), rel_tol=0, abs_tol=1e-12),
+              f'Fig. 6e reported {column}')
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
@@ -54,10 +79,12 @@ def main():
         name=row['File']
         check(name in checks or (not name and row['Type']=='Model'), (row['Label'],name))
     check(any(row['Type']=='Display' for row in entries), 'No display references')
-    # Figshare v1 pins the original analysis commit. Its unchanged inputs also support the four-panel redraw.
-    if hashlib.sha256(sums).hexdigest() == '06657968b946e6ffc6cdd6bf6632c0e7638813fa547c2f55b39450cb876fb155':
+    # Only the exact v1 manifest is eligible for the historical code and locator exception.
+    original_archive = hashlib.sha256(sums).hexdigest() == '06657968b946e6ffc6cdd6bf6632c0e7638813fa547c2f55b39450cb876fb155'
+    if original_archive:
         digest = 'b0cb9a424693d462ab5358ab705a3f31b81d58a1944170d1e94e453b79af6652'
     check('Code manifest SHA-256 '+digest in (base/'README.md').read_text(encoding='utf-8'), 'Code and data releases differ')
+    verify_reported_contrast(base, original_archive)
     protocol=base/'workflow/reports/cell_states/inputs/frozen_protocol.json'
     check(hashlib.sha256(protocol.read_bytes()).hexdigest()==protocol.with_suffix('.sha256').read_text().strip(), 'State specification')
     check(json.loads(protocol.read_text())['excluded_symbols_sha256']==hashlib.sha256((protocol.parent/'excluded_symbols.csv').read_bytes()).hexdigest(), 'State exclusions')

@@ -116,7 +116,7 @@ def main():
     save(pd.DataFrame(aggregate(tumor_results)), 'results/rna/tumor_only_summary.csv')
     save(pd.DataFrame(aggregate(tumor_results, weighting='equal_patient')), 'results/rna/tumor_only_equal_patient_summary.csv')
     coverage = pd.read_csv(RUN / 'results/rna/tumor_only_patient_coverage.csv')
-    original = pd.read_csv(ROOT / 'results/manuscript_tables/crc_atlas_external_paired_patient_deltas.csv.gz')
+    original = pd.read_csv(ROOT / 'results/source_tables/crc_atlas_external_paired_patient_deltas.csv.gz')
     patients = original.loc[original.specification.eq('external_naive_all_myeloid_min20'),
                             ['study', 'donor', 'n_cells_normal', 'n_cells_tumor']].drop_duplicates()
     patients = patients.rename(columns={'study': 'study_id', 'donor': 'donor_id',

@@ -129,3 +129,19 @@ python method/score_sensitivity.py --atlas "$PRIMARY/results/rna" --external "$E
 ```
 
 The same final command can take previously generated cell-level inputs. Check them against `sources/numerical_input_checksums.csv` where available. The script independently checks every held-out patient's reference and augmented model scores against the original folds. The generated `sensitivity.csv`, `fixed_model.csv` and `markers.csv` correspond to the three archived `rna/` tables. Patient-level outputs are generated locally. No new biological state assignments are made by this last command.
+
+The paired Atlas table is `$ORIGINAL/results/source_tables/crc_atlas_external_paired_patient_deltas.csv.gz`. Both preparation and eligibility checks use this file. The 77 paired patients include 51 in the primary analysis.
+
+For the clinical checks, start in a fresh combined `analysis/` directory on Linux. Use the same original output root, including the clinical matrices under `data/`. Run:
+
+```bash
+ln -s "$ORIGINAL/results" workflow/results
+ln -s "$ORIGINAL/data" workflow/data
+PYTHONPATH="$PWD/workflow/reports/primary/scripts" python workflow/reports/primary/models/clinical.py
+python workflow/reports/sensitivity/scripts/clinical_context.py
+python workflow/reports/sensitivity/scripts/clinical_composition.py
+```
+
+The separate PICC imaging instructions in `followup_results/README.md` copy two input tables into a private working directory. Keep that layout for those scripts.
+
+For Fig. 6e, select `Figure panel = Figure_6E` and `endpoint = delta_heterodimer` in `figures/source_rows.csv` (row 311 including the header). The reported difference uses the paired 97.5% bounds. The independent calculation in `results/reported_and_recalculated.csv` uses a separate bootstrap stream.
