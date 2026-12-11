@@ -2,13 +2,13 @@
 
 Code for *Cellular and spatial correlates of HLA-II expression in colorectal cancer macrophages*, by Yiming Lv, Xiya Jia, Runzi Cheng, Yiyi Chen, Sijie Yin and Sheng Dai.
 
-The repository contains code, configuration and documentation. Source data and generated measurements, tables and images are obtained or created locally. The core analyses start with deposited expression matrices, cell annotations, coordinates and clinical metadata. A separate barcode check reads short FASTQ prefixes. The ambient RNA sensitivity uses archived background profiles. Python and R statistical implementations, seeds, ordering, inclusion rules and separate testing families are retained.
+The repository contains code, configuration and documentation. The only image asset is the set of four schematic symbols for Fig. 1a. Data, tables and rendered figures stay outside the repository. The core analyses start with deposited expression matrices, cell annotations, coordinates and clinical metadata. A separate barcode check reads short FASTQ prefixes. The ambient RNA sensitivity uses archived background profiles. Python and R statistical implementations, seeds, ordering, inclusion rules and separate testing families are retained.
 
-The [Figshare archive](https://doi.org/10.6084/m9.figshare.34276665) contains the measurements, estimates and figure inputs in `CRC_macrophage_HLA-II_supporting_data.zip`. Its README identifies the matching code commit. The checker also accepts the original v1 archive. With the environment below active, choose a new output directory outside this repository and run
+The [Figshare archive](https://doi.org/10.6084/m9.figshare.34276665) contains the measurements, estimates and figure inputs in `CRC_macrophage_HLA-II_supporting_data.zip`. The archive README identifies the analysis commit at deposit. The plotting workflow here uses the same inputs and supports both v2 and v1. With the environment below active, choose a new output directory outside this repository and run
 
     python publication/check_release.py /path/to/CRC_macrophage_HLA-II_supporting_data.zip /path/to/new-output --figures
 
-This offline check verifies the archive, recomputes seven summaries from six fixed inputs, checks the plotting data and local matches, and draws Fig. 3A–D and six supplementary figures in `new-output/art`. The [analysis guide](docs/revision.md) describes separate fits from source data. The remaining original workflow and its workbook numbers refer to the earlier analysis.
+This offline check verifies the archive, recomputes seven summaries from six fixed inputs, checks the plotting data and local matches, and draws **Figs. 1–6 and S1–S8** in `new-output/art`. Main figures are exported as 600 dpi TIFFs and PDFs, and supplementary figures as individual PDFs. Use Arial Regular and Bold for the manuscript layout. See the [plotting guide](publication/plots/README.md) for font fallback and individual figures. The [analysis guide](docs/revision.md) describes separate fits from source data. The remaining original workflow and its workbook numbers refer to the earlier analysis.
 
 ## Setup
 

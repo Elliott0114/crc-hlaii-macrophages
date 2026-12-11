@@ -1,8 +1,10 @@
 # 中文快速指南
 
-Figshare 数据包的 README.md 标明了原分析版本。这一版代码也能从相同的数据重绘 Fig. 3A–D。安装环境后，在仓库根目录执行下列命令，输出目录应为仓库外尚未创建的目录。命令校验索引及输入，重算七张汇总表，检查局部匹配与绘图数据，并将 Fig. 3 和六张补图绘制到输出目录的 `art/`。完整的源数据拟合另见[复现指南](docs/revision.md)。
+从 [Figshare](https://doi.org/10.6084/m9.figshare.34276665) 下载数据包。装好环境后，在仓库根目录执行以下命令，选择仓库外尚未创建的输出目录。程序核验输入，重算七张汇总表，检查局部匹配和绘图数据，随后在 `art/` 中生成 **Fig. 1–6 和 Fig. S1–S8**。主图输出 600 dpi TIFF 和 PDF，补图逐张输出 PDF。使用 Arial 常规体和粗体可保持原稿排版。[绘图说明](publication/plots/README.md)列出了字体替代和单图运行方式。
 
     python publication/check_release.py /路径/CRC_macrophage_HLA-II_supporting_data.zip /路径/新输出目录 --figures
+
+本流程兼容 Figshare v2 和 v1。数据包内的说明记录的是发布数据时的分析版本。仅重绘图件无需下载原始队列，重新拟合各队列的步骤见[复现指南](docs/revision.md)。
 
 修回包含五个入口。`atlas` 使用原 RNA 流程产生的细胞矩阵。`external-rna` 从两个 GEO 队列的公开计数重新拟合。`spatial` 用公开 CODEX 表达和坐标重新拟合分类器。`clinical-validation` 对接 PICC 配对组织表达和试验原始病理表。`replay` 从 CRC_macrophage_HLA-II_supporting_data.zip 中的分析单位测量复算状态、空间和治疗等效应。输出目录由运行者指定。
 

@@ -4,9 +4,11 @@ The from-source path recomputes the score correlations, paired bootstrap contras
 
 | Manuscript display | Code from repository root | Numerical input or source |
 |---|---|---|
-| Figs. 1, 2, 4, 5, 6 and S2, S3, S5–S8 | `publication/plots/check_display_data.py`, then `publication/plots/draw_figures.py` (choose the figure with `--select`) | Panel-specific rows in `Index.csv`, including `rna/sensitivity.csv` for Fig. 2c. Fig. 5c pairs are checked by `publication/plots/reproduce_figure5f.py`. |
-| Fig. 3A–D | `python publication/check_release.py ARCHIVE OUTPUT --figures` or `python plots/draw_figures.py --select 3` in the prepared analysis directory | `figures/source_rows.csv` entries Figure_3A–D. Panel A includes patient differences and equal-study estimates. |
-| Figs. S1, S4 | `src/reporting/figures.py` (supplementary1, supplementary4) | Original display functions and tables indexed below |
+| Figs. 1–6 and S1–S8 | `python publication/check_release.py ARCHIVE OUTPUT --figures` | [Plotting guide](../publication/plots/README.md) and `Index.csv` in the archive. Use `--select` in the prepared analysis directory for individual figures. |
+| Fig. 1a | `publication/plots/draw_figures.py` | `results/cohort_flow_verified.csv`, `results/external_rna_flow.csv` and the four fixed schematic symbols |
+| Fig. 2c and Fig. 5c | `publication/plots/check_display_data.py` and `publication/plots/reproduce_figure5f.py` | `rna/sensitivity.csv` and the two pair tables in `figures/figure5f_pairs/` |
+| Fig. 3a–d | `publication/plots/figure3.py` and `publication/plots/draw_figures.py` | `figures/source_rows.csv`, keys `Figure_3A` through `Figure_3D`, including both patient differences and equal-study estimates |
+| Figs. S1 and S4 | `src/reporting/figures.py`, via the same plotting command | `figures/source_rows.csv`, keys `Figure_S1A` through `Figure_S1E` and `Figure_S4A` through `Figure_S4C` |
 | Table 1 | `src/reporting/table_sources.py` and public study accessions | Resource inventory `tables/D01.csv` and the cited source studies |
 | Table 2 | `publication/workflow/reports/primary/scripts/rna_identity.py` and `publication/workflow/reports/external_rna/scripts/` | See the four population-specific Table 2 entries in `Index.csv` |
 | Tables S1–S4 and A1–A2 | See `Index.csv` by table and the [workflow guide](revision.md) | Gene definitions, clinical measures, tissue protein and paired imaging summaries |

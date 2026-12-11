@@ -28,12 +28,13 @@ FEATURES = {'spp1_gene':'SPP1', 'spp1_excluded_program':'APOE / LGALS3 / TREM2',
  'legacy_apc':'Six-gene HLA-II', 'mhcii_transcription':'HLA-II transcription factors',
  'endosomal_processing_loading':'Processing / loading', 'surface_mhcii_heterodimers':'HLA-II heterodimer', 'costimulation':'Costimulation'}
 CACHE = {}; SOURCES = {}; RECORDS = []; PANELS = []; FIGURES = []; CURRENT = ''; CURRENT_FIG = ''
-plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':8, 'axes.labelsize':8,
+FIGURE_STYLE = {'font.family':'DejaVu Sans', 'font.size':8, 'axes.labelsize':8,
  'axes.titlesize':8.5, 'xtick.labelsize':8, 'ytick.labelsize':8, 'legend.fontsize':8,
  'pdf.fonttype':42, 'svg.fonttype':'none', 'axes.linewidth':.55,
  'axes.spines.top':False, 'axes.spines.right':False, 'axes.edgecolor':GREY,
  'text.color':INK, 'axes.labelcolor':INK, 'xtick.color':INK, 'ytick.color':INK,
- 'savefig.dpi':300, 'svg.hashsalt':'human-genomics-6plus6'})
+ 'savefig.dpi':300, 'svg.hashsalt':'human-genomics-6plus6'}
+plt.rcParams.update(FIGURE_STYLE)
 
 def js(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -370,36 +371,92 @@ def figure6():
     key(f,[('Before baseline adjustment (F)',INK,'o',False),('After baseline adjustment (F)',INK,'o',True)],y=0);save(f)
 
 
-def supplementary1():
+def archived_supplement(code, source, family):
+    """Render S1 or S4 from the same rows used by the original workflow."""
+    matplotlib.rcdefaults()
+    plt.rcParams.update(FIGURE_STYLE)
+    plt.rcParams.update({'font.family': family, 'pdf.compression': 9})
+    rows = pd.read_csv(source, low_memory=False, float_precision='round_trip')
+    panels = {key[-1]: table.dropna(axis=1, how='all') for key, table in
+              rows.groupby('Figure panel') if key.startswith('Figure_' + code)}
+    counts = {'S1': [15, 18, 6, 51, 4], 'S4': [12, 12, 168]}
+    assert [len(panels[k]) for k in sorted(panels)] == counts[code]
+    f = {'S1': supplementary1, 'S4': supplementary4}[code](panels)
+    # Keep the print tick positions independent of the local font metrics.
+    ticks = {'S1': [range(-40, 101, 20), (0, 50, 100), range(-10, 41, 10),
+                    range(0, 101, 20), (0, 10, 20)],
+             'S4': [(0, .2), (-.1, 0, .1, .2), np.linspace(0, 1, 6)]}
+    for ax, positions in zip(f.axes, ticks[code], strict=True):
+        ax.set_xticks(positions)
+    if code == 'S1':
+        f.axes[3].set_yticks([0, 50, 100])
+    # Figure coordinates in millimetres, before placement on the supplement page.
+    positions = {'S1': [(48.990, 52.485), (75.381, 78.855), (102.555, 105.943)],
+                 'S4': [(45.691, 49.088), (75.698, 79.116), (104.917, 108.280)]}
+    legend = f.legends[0]
+    for line, label, (x, tx) in zip(legend.legend_handles, legend.texts, positions[code], strict=True):
+        line.set_markevery(None)
+        line.set_data([x / 170], [4.1231 / f._height])
+        line.set_transform(f.transFigure)
+        f.add_artist(line)
+        f.text(tx / 170, 3.0895 / f._height, label.get_text(), fontsize=8)
+    legend.remove()
+    return f
+
+
+def supplementary1(panels=None):
     f=figure('S1',179);ax=panel(f,'A','SPP1 enrichment by source study',(1,0,168,65),left=42,bottom=9,top=9)
-    d=record(data(OR+'figure1_study_effects.tsv'));core=json.loads(frozen('results/atlas/manuscript_core_numbers.json').read_text(encoding='utf-8'))
+    if panels is None:
+        d = record(data(OR+'figure1_study_effects.tsv'))
+        discovery = json.loads(frozen('results/atlas/manuscript_core_numbers.json').read_text(encoding='utf-8'))['discovery']
+        atlas = data(OR+'figure1_external_summary.tsv')
+    else:
+        a = panels['A']
+        d = a[a.study.notna()].copy()
+        d['n_pairs'] = d.n_pairs.astype(int)
+        discovery = one(a, n=22)
+        atlas = a[a.equal_study_estimate.notna()]
     labels=[];rows=[]
     for group in ['Discovery','External']:
         for r in d[d.cohort.eq(group)].itertuples():labels.append(f'{short(r.study)} ({r.n_pairs})');rows.append((r.estimate,r.ci_low,r.ci_high,group,False))
         if group=='Discovery':
-            r=core['discovery'];v=(r['estimate'],r['ci_low'],r['ci_high']);source_row=pd.DataFrame([r]);source_row.attrs['source']='results/atlas/manuscript_core_numbers.json';record(source_row,'Discovery equal-study summary')
-        else:r=one(data(OR+'figure1_external_summary.tsv'),feature='SPP1');v=(r.equal_study_estimate,r.hierarchical_bootstrap_ci_low,r.hierarchical_bootstrap_ci_high)
+            v = tuple(discovery[k] for k in ('estimate', 'ci_low', 'ci_high'))
+            if panels is None:
+                source_row = pd.DataFrame([discovery])
+                source_row.attrs['source'] = 'results/atlas/manuscript_core_numbers.json'
+                record(source_row, 'Discovery equal-study summary')
+        else:r=one(atlas,feature='SPP1');v=(r.equal_study_estimate,r.hierarchical_bootstrap_ci_low,r.hierarchical_bootstrap_ci_high)
         labels.append(('Atlas' if group=='External' else group)+' mean');rows.append((*v,group,True))
     forest(ax,labels,(-40,105),'SPP1 detection difference (pp)')
     for i,(v,l,h,g,pool) in enumerate(rows):point(ax,i,pd.Series({'estimate':v,'ci_low':l,'ci_high':h}),SPP if g=='External' else INK,marker='D' if pool else 'o',scale=100)
     ax=panel(f,'B','Depth standardization by study',(1,69,82,52),left=28,top=10,bottom=9)
-    d=data(OR+'figureS1_depth_studies.tsv');studies=sorted(d.study.unique());forest(ax,[short(s) for s in studies],(-40,105),'SPP1 difference (pp)')
+    d = panels['B'] if panels is not None else data(OR+'figureS1_depth_studies.tsv')
+    studies = sorted(d.study.unique())
+    forest(ax, [short(s) for s in studies], (-40, 105), 'SPP1 difference (pp)')
     for i,s in enumerate(studies):
         for met,off in [('observed_detection',-.13),('fixed_depth_detection',.13)]:point(ax,i+off,one(d,study=s,metric=met),SPP,open_=met=='observed_detection',scale=100)
     ax=panel(f,'C','Expression and composition terms',(86,69,83,52),left=28)
-    forest(ax,['SPP1: total','Within type','Composition','HLA-II: total','Within type','Composition'],(-10,43),'Detection difference (pp)');d=data(OR+'figure1_lineage_components.tsv')
+    forest(ax,['SPP1: total','Within type','Composition','HLA-II: total','Within type','Composition'],(-10,43),'Detection difference (pp)')
+    d = panels['C'] if panels is not None else data(OR+'figure1_lineage_components.tsv')
     for j,ep in enumerate(['SPP1','apc_mhcii']):
         for i,term in enumerate(['total_difference','within_lineage_component','composition_component']):point(ax,3*j+i,one(d,feature=ep,component=term),[SPP,HLA][j],scale=100,cols=('equal_study_estimate','hierarchical_bootstrap_ci_low','hierarchical_bootstrap_ci_high'))
     ax=panel(f,'D','Shared-state coverage · 16 / 51 pairs',(1,125,82,46),left=19,bottom=10)
-    d=record(subset(data(OR+'figureS2_state_support.tsv'),k=4,mincell=5))
+    support = panels['D'] if panels is not None else data(OR+'figureS2_state_support.tsv')
+    d = record(subset(support, k=4, mincell=5))
+    if panels is not None:
+        assert len(d) == 51 and d.donor_id.nunique() == 51 and d.eligible.sum() == 16
     for flag,c,m in [(False,GREY,'x'),(True,T,'o')]:
         g=d[d.eligible.eq(flag)];ax.scatter(g.normal_coverage*100,g.tumor_coverage*100,c=c,s=14,marker=m,alpha=.7,lw=.7)
     ax.axvline(70,c=GREY,ls='--',lw=.55);ax.axhline(70,c=GREY,ls='--',lw=.55);ax.set(xlabel='Normal coverage (%)',ylabel='Tumour coverage (%)',xlim=(-3,103),ylim=(-3,103))
     ax=panel(f,'E','Within-state SPP1 differences',(86,125,83,46),left=29,top=14)
-    f.text(91/170,1-134/f._height,'Min. cells per state per tissue',fontsize=8)
-    forest(ax,['3 states; ≥5','4 states; ≥5','6 states; ≥5','4 states; ≥10'],(-2,24),'Within-state difference (pp)');d=data(OR+'figure2_state_decomposition.tsv')
+    f.text((89.709 if panels is not None else 91)/170,1-134/f._height,'Min. cells per state per tissue',fontsize=8)
+    forest(ax,['3 states; ≥5','4 states; ≥5','6 states; ≥5','4 states; ≥10'],(-2,24),'Within-state difference (pp)')
+    d = panels['E'] if panels is not None else data(OR+'figure2_state_decomposition.tsv')
     for i,(k,n) in enumerate([(3,5),(4,5),(6,5),(4,10)]):point(ax,i,one(d,endpoint='SPP1',component='within',k=k,mincell=n),SPP,scale=100,marker='D' if i==1 else 'o')
-    key(f,[('Observed (B)',SPP,'o',True),('1,500 UMI (B)',SPP,'o',False),('Eligible pairs (D)',T,'o',False)],y=0);save(f)
+    key(f,[('Observed (B)',SPP,'o',True),('1,500 UMI (B)',SPP,'o',False),('Eligible pairs (D)',T,'o',False)],y=0)
+    if panels is not None:
+        return f
+    save(f)
 
 def supplementary2():
     f=figure('S2',188);ax=panel(f,'A','SPP1 and CXCL9 across RNA specifications',(1,0,168,59),left=49,bottom=8,top=10);d=normalized(data(OR+'figureS3_normalization.tsv'))
@@ -450,8 +507,21 @@ def supplementary3():
     ax.set(xticks=range(9),xticklabels=[short(s).replace(' ','\n')+f'\n(n={int(counts[s])})' for s in studies],ylabel='Δ rank R²',xlim=(-.5,8.5));ax.margins(y=.18)
     key(f,[('Before (A)',GREY,'o',False),('After (A)',HLA,'o',False),('HLA-II (D)',HLA,'o',False),('DR (D)',HLA,'o',True)],y=0);save(f)
 
-def supplementary4():
-    f=figure('S4',135);ps=data(R6+'protein_summary.tsv');pa=data(R6+'protein_panel_summary.tsv')
+def supplementary4(panels=None):
+    f = figure('S4', 135)
+    if panels is None:
+        ps = baseline = data(R6+'protein_summary.tsv')
+        pa = data(R6+'protein_panel_summary.tsv')
+        d = data(RN+'protein/anchor_diagnostic_phenotypes.tsv')
+    else:
+        ps = panels['A']
+        baseline = panels['B'][panels['B'].adjustment.eq('SPP1')]
+        pa = panels['B'][panels['B'].adjustment.isna()]
+        d = panels['C']
+        assert len(baseline) == len(pa) == 6
+        group_keys = ['patient_id', 'variant', 'author_cell_type']
+        assert not d.duplicated(group_keys + ['assignment_group']).any()
+        assert d.groupby(group_keys).n_cells.transform('sum').eq(d.total).all()
     ax=panel(f,'A','FOLR2 after spatial adjustment',(1,0,82,70),left=39,bottom=10,top=10)
     labels=[rel+': '+de for rel in ['HLA-DR','T cells'] for de in ['gate','FOLR2-excluded\nclassifier','author']];forest(ax,labels,(-.16,.38))
     for i,rel in enumerate(['FOLR2_HLADR','FOLR2_totalT']):
@@ -461,10 +531,10 @@ def supplementary4():
     labels=[rel+': '+de for rel in ['FOLR2','HLA-DR'] for de in ['gate','FOLR2-excluded\nclassifier','author']];forest(ax,labels,(-.16,.23))
     for i,rel in enumerate(['FOLR2_totalT','HLADR_totalT_FOLR2']):
         for j,de in enumerate(DEFS):
-            point(ax,3*i+j-.13,one(ps,definition=de,relation=rel,site='all',adjustment='SPP1'),HLA if i==0 else T)
+            point(ax,3*i+j-.13,one(baseline,definition=de,relation=rel,site='all',adjustment='SPP1'),HLA if i==0 else T)
             point(ax,3*i+j+.13,one(pa,definition=de,relation=rel),HLA if i==0 else T,open_=True)
     ax=panel(f,'C','Assignment of source macrophage phenotypes',(1,75,168,48),left=51,top=10,bottom=9)
-    d=data(RN+'protein/anchor_diagnostic_phenotypes.tsv');labels=[]
+    labels=[]
     for i,(ph,v) in enumerate([(p,v) for p in ['FOLR2_MACs','SPP1_MACs'] for v in ['remove_phenotype_anchors','retain_phenotype_anchors']]):
         labels.append(('FOLR2' if ph=='FOLR2_MACs' else 'SPP1')+': anchors '+('withheld' if v.startswith('remove') else 'retained'))
         g=record(subset(d,variant=v,author_cell_type=ph));counts=g.groupby('assignment_group').n_cells.sum();total=counts.sum();left=0
@@ -473,7 +543,10 @@ def supplementary4():
             if fraction>.055:ax.text(left+fraction/2,i,f'{fraction:.1%}',ha='center',va='center',fontsize=8,color='white' if c!='#B4BDC3' else INK)
             left+=fraction
     ax.set(yticks=range(4),yticklabels=labels,xlim=(0,1),ylim=(3.6,-.6),xlabel='Cell-weighted assignment fraction');ax.tick_params(axis='y',length=0);ax.spines['left'].set_visible(False)
-    key(f,[('Macrophage (C)',HLA,'s',False),('Unassigned (C)','#B4BDC3','s',False),('Other lineage (C)',SPP,'s',False)],y=0);save(f)
+    key(f,[('Macrophage (C)',HLA,'s',False),('Unassigned (C)','#B4BDC3','s',False),('Other lineage (C)',SPP,'s',False)],y=0)
+    if panels is not None:
+        return f
+    save(f)
 
 def supplementary5():
     f=figure('S5',151);ps=data(R6+'protein_summary.tsv')

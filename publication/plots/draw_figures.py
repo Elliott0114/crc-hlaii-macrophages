@@ -1,34 +1,37 @@
 """Rebuild the quantitative figures from the distributed numerical tables.
 See plots/README.md for the input key, archived panel labels and data provenance.
 """
-import argparse, csv, json
+import argparse, csv, json, math, sys, warnings
+from io import BytesIO
+from PIL import Image
 from pathlib import Path
 import numpy as np
 import matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib import font_manager as fm
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
-from matplotlib.patches import Rectangle, FancyArrowPatch
+from matplotlib.patches import Rectangle, Polygon
 from matplotlib.ticker import FuncFormatter
 from matplotlib.text import Text
 parser=argparse.ArgumentParser()
 parser.add_argument('--data',type=Path,default=Path(__file__).resolve().parent.parent/'figures')
 parser.add_argument('--out',type=Path,default=Path('display_output'))
-figures = ['1','2','3','4','5','6','S2','S3','S5','S6','S7','S8']
+figures = ['1','2','3','4','5','6','S1','S2','S3','S4','S5','S6','S7','S8']
 parser.add_argument('--select',nargs='+',choices=figures,default=figures)
 parser.add_argument('--dpi',type=int,default=600)
 parser.add_argument('--preview',action='store_true')
 args=parser.parse_args()
 data = {'studies': []}
-if set(args.select) != {'3'}:
+if set(args.select) - {'3', 'S1', 'S4'}:
  data = json.loads((args.data/'display_data.json').read_text())
 def val(k):return data['values'][str(k)]
 def seq(i,n):return list(range(i,i+n))
 dest=args.out;dest.mkdir(parents=True,exist_ok=True)
 ink='#1C3443';mut='#4C6472';line='#B5C5CC';faint='#EFF4F6'
 teal='#007E80';rust='#B14A28';blue='#335D9A';ochre='#95610F';grey='#526D7F'
-mpl.rcParams.update({'font.family':'DejaVu Sans','font.size':7.25,'axes.linewidth':.55,'axes.edgecolor':mut,'text.color':ink,'axes.labelcolor':ink,'xtick.color':ink,'ytick.color':ink,'xtick.major.size':2.0,'ytick.major.size':2.0,'xtick.major.width':.5,'ytick.major.width':.5,'pdf.fonttype':42,'ps.fonttype':42,'axes.spines.top':False,'axes.spines.right':False,'xtick.labelsize':6.9,'ytick.labelsize':7.0,'axes.unicode_minus':True,'savefig.facecolor':'white','axes.labelsize':7.3})
+mpl.rcParams.update({'pdf.compression':9,'font.family':'DejaVu Sans','font.size':7.25,'axes.linewidth':.55,'axes.edgecolor':mut,'text.color':ink,'axes.labelcolor':ink,'xtick.color':ink,'ytick.color':ink,'xtick.major.size':2.0,'ytick.major.size':2.0,'xtick.major.width':.5,'ytick.major.width':.5,'pdf.fonttype':42,'ps.fonttype':42,'axes.spines.top':False,'axes.spines.right':False,'xtick.labelsize':6.9,'ytick.labelsize':7.0,'axes.unicode_minus':True,'savefig.facecolor':'white','axes.labelsize':7.3})
 def new(name,h):
  global F,W,H,fig_id,ts,limits
  W=170;H=h;fig_id=str(name);ts=[];limits=[]
@@ -70,62 +73,167 @@ def point(a,yy,v,c=teal,m='o',op=False,sz=3.85):
 def series(a,ids,col=teal,mark='o',op=False,dy=0,mul=1):
  for i,k in enumerate(ids):
   if k is not None:point(a,i+dy,np.array(val(k))*mul,col[i]if isinstance(col,list)else col,mark,op)
-def finish():
- F.canvas.draw();r=F.canvas.get_renderer()
- out=[]
- for obj in F.findobj(Text):
-  if not obj.get_visible() or not obj.get_text().strip():continue
-  bb=obj.get_window_extent(r)
-  if min(bb.x0,bb.y0)<-1 or bb.x1>F.bbox.x1+1 or bb.y1>F.bbox.y1+1:out.append(obj.get_text()[:32])
- print('Figure',fig_id,'outside',out,'CI clipping',limits,flush=True)
- if args.preview:F.savefig(dest/f'fig{fig_id}.png',dpi=146)
+def find_fonts():
+ for face in ('Arial','Liberation Sans','DejaVu Sans'):
+  try:
+   files=[str(fm.findfont(fm.FontProperties(family=face,weight=w),fallback_to_default=False))
+          for w in ('normal','bold')]
+  except ValueError:
+   continue
+  if face!='Arial':
+   warnings.warn(f'Arial unavailable. Using {face}. Glyph widths and line breaks may differ.')
+  return face,files
+ raise RuntimeError('No suitable plotting font found')
+
+family,fonts=find_fonts()
+
+def set_type(t,k,f):
+ value=t.get_text().strip()
+ size=t.get_fontsize()
+ bold=t.get_weight() in ('bold',700)
+ newsize=8
+ if bold and size>10 and len(value)==1 and value in 'ABCDEFG':
+  newsize=11
+ elif k=='1' and t in f.texts and (1-t.get_position()[1])*H<110 and value!='Study design and cohort selection':
+  newsize=8.5 if size==7.65 else 7.35 if size in (6.70,6.65) else size
+ elif (k=='3' and size==8.5) or (k!='3' and bold and size>=7.7):
+  newsize=8.5
+  bold=False
+ if k=='S8' and t in f.axes[0].texts:newsize=7.2
+ if k=='S8' and t.get_rotation()!=0:newsize=7.55
+ if k=='S2' and t in f.axes[1].texts:newsize=7.5
+ if k=='S3' and '\n' in value:newsize=7.45
+ if k=='S6' and value in ('Six chains, all (20)','Adjusted (20)','≥20 cells (16)','SPP1, all (20)'):newsize=7.55
+ if k=='6' and value in ('All myeloid (20)','MMR / regimen (20)','dMMR mono. (14)','Myeloid ≥20 (16)','Mono./mac. (20)','Mono./mac. ≥20 (10)'):newsize=7.65
+ # Compensate for scaling of the standalone plots in the typeset supplement.
+ if k in ('S1','S4'):newsize=size/.94846
+ elif k.startswith('S'):newsize/=1.06928
+ # DejaVu Sans has wider glyphs than the two metrically compatible faces.
+ if family=='DejaVu Sans' and len(value)>4:newsize*=.88
+ t.set_fontproperties(fm.FontProperties(family=family,fname=fonts[int(bold)],
+                                        weight='bold' if bold else 'normal',size=newsize))
+
+def export(f,k):
+ f.set_dpi(288)
+ f.canvas.draw()
+ for t in f.findobj(Text):
+  if t.get_visible() and t.get_text().strip():set_type(t,k,f)
+ f.canvas.draw()
+ renderer=f.canvas.get_renderer()
+ outside=[]
+ for t in f.findobj(Text):
+  if not t.get_visible() or not t.get_text().strip():continue
+  b=t.get_window_extent(renderer)
+  if min(b.x0,b.y0)<-1 or b.x1>f.bbox.x1+1 or b.y1>f.bbox.y1+1:outside.append(t.get_text())
+ if outside:warnings.warn(f'Figure {k}: labels outside plotting area {outside}')
+ if args.preview:
+  f.savefig(dest/f'fig{k}.png',dpi=146)
  else:
-  if not fig_id.startswith('S'):
-   from PIL import Image
-   from io import BytesIO
-   buf=BytesIO()
-   F.savefig(buf,format='tiff',dpi=args.dpi)
-   buf.seek(0)
-   Image.open(buf).convert('RGB').save(dest/f'{int(fig_id)+2:02d}_Figure_{fig_id}.tiff',dpi=(args.dpi,args.dpi),compression='tiff_lzw')
-  F.savefig(dest/f'Figure_{fig_id}.pdf',metadata={'Creator':None,'CreationDate':None,'Producer':None})
- plt.close(F)
+  f.savefig(dest/f'Figure_{k}.pdf',dpi=args.dpi,metadata={'Creator':None,'CreationDate':None,'Producer':None})
+  if not k.startswith('S'):
+   with BytesIO() as buf:
+    f.savefig(buf,format='tiff',dpi=args.dpi)
+    buf.seek(0)
+    with Image.open(buf) as im:
+     im.convert('RGB').save(dest/f'{int(k)+2:02d}_Figure_{k}.tiff',dpi=(args.dpi,args.dpi),compression='tiff_lzw')
+ plt.close(f)
+ print('Figure',k,family,flush=True)
+
+def finish():
+ if limits:raise ValueError(f'Clipped confidence intervals: {limits}')
+ export(F,fig_id)
+
 S=data['studies'];studynames=['Huang','Joanito','Liu','Innsbruck','Pelka','Qi','Qian','Uhlitz','Zheng']
 assert all(a.casefold() in b[0].casefold()for a,b in zip(studynames,S))
 studylabels=[f'{k} ({v[1]})'for k,v in zip(studynames,S)]
-def fig1():
- new(1,170)
- header(1,4,'A','Cohorts and cell selection')
- def node(x,y,w,head,d1,d2,c=teal):
-  rect(x,y,w,17.5,'#EFF6F5'if c==teal else '#F0F4F8')
-  rule(x,y,w,c,1);txt(x+2,y+3.55,head,7.3,c,True);txt(x+2,y+9.0,d1,7.0);txt(x+2,y+13.9,d2,6.95)
- def arrow(x,y,u,v):
-  F.add_artist(FancyArrowPatch((x/W,1-y/H),(u/W,1-v/H),lw=.8,arrowstyle='-|>',mutation_scale=7.2,fc=mut,ec=mut,shrinkA=0,shrinkB=0,transform=F.transFigure))
- node(1,10,49,'Paired myeloid cells','77 pairs, 10 Atlas studies','71,744 cells')
- node(61,10,47,'Paired macrophages','57 pairs, 9 studies','38,612 macrophages')
- node(119,10,50,'After depth filtering','57 pairs, ≥1,500 UMIs','34,806 macrophages')
- arrow(51,18.5,59.6,18.5);arrow(109,18.5,117.5,18.5)
- arrow(25,28,25,38);arrow(145,28,145,38)
- node(1,39,49,'Myeloid depth analysis','73 pairs, 9 studies','Both tissues at depth',blue)
- node(119,39,50,'Eligible pairs','51 pairs, 9 studies','33,712 macrophages')
- node(61,39,47,'Tumour macrophages','51 patients, 26,110 cells','7,602 normal cells set aside')
- arrow(118,47.5,109.3,47.5)
- txt(57,31.9,'20 pairs below the cell minimum',6.6,mut,False,'center')
- txt(131,31.9,'3,806 cells below depth',6.55,mut,False,'right')
- txt(141,36,'6 pairs below minimum',6.55,mut,False,'right')
- txt(149,36,'−1,094 cells',6.55,mut)
- txt(1,61,'Macrophage minimum: 20 cells per tissue. The myeloid depth and macrophage analyses use separate eligibility rules.',6.9,mut)
- rule(1,65,168)
- for x,head,tx1,tx2 in [(1,'Other RNA series','Discovery: 22 pairs','Additional Atlas: 14 patients'),(45,'External tumour RNA','GSE294300: 13 of 18','GSE302903: 11 of 12'),(88,'Spatial protein','Original: 14 patients','Invasive front: 34 adjusted'),(132,'Treatment','20 paired patients','PICC: 8 paired, 13 post')]:
-  txt(x,70,head,7.15,blue,True);txt(x,75,tx1,6.95);txt(x,79.6,tx2,6.95)
- rule(1,84,168)
- header(1,90,'B','Tumour–normal SPP1 detection',8.15);header(87,90,'C','Depth comparison in 73 pairs',8.15)
+delta=660*25.4/600
+def figure1_estimates():
+ header(1,90+delta,'B','Tumour–normal SPP1 detection',8.15);header(87,90+delta,'C','Depth comparison in 73 pairs',8.15)
  for x,l,ids in [(25,['Discovery (22)','Atlas (77)'],[2,3]),(112,['Observed','1,500 UMIs'],[4,5])]:
-  a=grid(x,95,55,17,l,(-3,50),[0,10,20,30,40,50],'Difference (percentage points)',7.05);series(a,ids,[teal,blue],'D',mul=100)
- header(1,129,'D','HLA-II expression within tumour macrophages')
- key(105,129,'SPP1 (51)',rust);key(137,129,'CXCL9 (50)',blue,'s')
- a=grid(32,134,133,25,['Six-gene HLA-II','DR','DP','DQ'],(-.47,.26),np.arange(-.4,.26,.1),band=True)
+  a=grid(x,95+delta,55,17,l,(-3,50),[0,10,20,30,40,50],'Difference (percentage points)',7.05);series(a,ids,[teal,blue],'D',mul=100)
+ header(1,129+delta,'D','HLA-II expression within tumour macrophages')
+ key(105,129+delta,'SPP1 (51)',rust);key(137,129+delta,'CXCL9 (50)',blue,'s')
+ a=grid(32,134+delta,133,25,['Six-gene HLA-II','DR','DP','DQ'],(-.47,.26),np.arange(-.4,.26,.1),band=True)
  series(a,[6,8,10,12],rust,dy=-.12);series(a,[7,9,11,13],blue,'s',dy=.12)
+def divider(x0,y0,x1,y1,col='#B7C8CF',lw=.52,z=1,style='-'):
+ l=Line2D([x0/W,x1/W],[1-y0/H,1-y1/H],lw=lw,c=col,ls=style,solid_capstyle='butt',transform=F.transFigure,zorder=z)
+ F.add_artist(l);return l
+def arr(x0,y0,x1,y1,c='#587383',lw=.83,size=1.45):
+ dx=x1-x0;dy=y1-y0;nn=math.hypot(dx,dy);dx/=nn;dy/=nn
+ tip=(x1,y1);base=(x1-dx*size,y1-dy*size)
+ a=(base[0]+dy*.52*size,base[1]-dx*.52*size);b=(base[0]-dy*.52*size,base[1]+dx*.52*size)
+ divider(x0,y0,base[0]+dx*.18,base[1]+dy*.18,c,lw,2)
+ F.add_artist(Polygon([(x/W,1-y/H)for x,y in (tip,a,b)],closed=True,lw=0,fc=c,transform=F.transFigure,zorder=2))
+def label(x,y,s,sz=7.0,c=ink,em=False,**kwargs):
+ return txt(x,y,s,sz,c,em,'center',**kwargs)
+def cohort_flow():
+ # Each row is (cells, patients, studies) from cohort_flow_verified.csv.
+ initial,mac,depth,paired,tumour=data['flow']
+ atlas=initial[1]
+ ext=data['external']
+ # Only the paired Atlas cohort is expanded below the vignettes.
+ header(1,4.1,'A','Study design and cohort selection')
+ GL='#C2CED2';quiet='#526976';mint='#125D60';slate='#365976'
+ cx=[22,64,106,148]
+ heads=['Paired tissues','Additional RNA cohorts','Proteins and T cells','Treatment response']
+ for x,s,tone in zip(cx,heads,['#126D70','#126D70','#365D86','#964729']):label(x,11.65,s,7.65,tone,True)
+ for x in (43,85,127):divider(x,9.3,x,49.4,'#D3DDDF',.45)
+ # Place the four intact illustrations and their original legends at native 600 dpi.
+ with Image.open(Path(__file__).with_name('figure1_symbols.png')) as im:
+  pixels=np.asarray(im)
+ px=25.4/600
+ u=0
+ for w,h,centre,top in [(868,404,22,19.84),(654,404,64,16.69),(760,417,106,16.4),(779,455,148,18.8)]:
+  area=pixels[:h,u:u+w]
+  u+=w
+  left=round(centre/px-w/2)*px;top=round(top/px)*px
+  a=F.add_axes([left/W,1-(top+h*px)/H,w*px/W,h*px/H])
+  a.set_axis_off();a.imshow(area,interpolation='none',origin='upper',aspect='auto',resample=False)
+
+ label(64,35.62,'Other Atlas studies: 14 patients',6.65,quiet)
+ label(106,35.62,'Adjusted CODEX comparisons',6.70,quiet)
+ for x,s,t in zip(cx,
+     ['Discovery: 22 pairs, 3 studies',ext['GSE294300'],'14 patients, 21 regions','GSE236581: 20 pairs'],
+     ['',ext['GSE302903'],'Invasive front: 34/35 patients','PICC: 8 pairs, 13 post-treatment']):
+  label(x,42.5,s,6.7,ink)
+  if x != 22:label(x,47.0,t,6.7,ink)
+ # The only incoming arrow starts in the CRC Atlas row, not at the other vignettes.
+ label(22,47.35,f'CRC Atlas: {atlas} pairs',8.25,teal,True)
+ divider(44.5,53.05,169,53.05,GL,.52)
+ arr(22,50.05,22,55.25,c=teal,lw=.95,size=1.6)
+ # One source, two branches. The right branch uses macrophages only.
+ label(22,58.72,'Paired comparison (B)',8.35,teal,True)
+ label(106,58.72,f'Macrophage selection ({mac[2]} studies)',8.45,teal,True)
+ divider(45.7,58.72,79.5,58.72,'#89B4B3',.68)
+ divider(132.5,58.72,166.3,58.72,'#89B4B3',.68)
+ label(22,65.20,f'Myeloid cells ({initial[2]} studies)',8,ink)
+ label(22,71.3,f'{atlas} pairs',9.30,ink,True)
+ label(22,76.85,f'{initial[0]:,} cells',8,ink)
+ for x,stage,n,cells in zip(cx[1:],['≥20 macrophages/tissue','≥1,500 UMIs per cell','≥20 per tissue after filtering'],[f'{e[1]} pairs' for e in (mac,depth,paired)],[f'{e[0]:,} cells' for e in (mac,depth,paired)]):
+  label(x,65.2,stage,8.0,ink)
+  label(x,71.3,n,9.3,ink,True)
+  label(x,76.85,cells,8,ink)
+ for x in [43,85,127]:arr(x-6.95,71.3,x+6.95,71.3,c='#51707D',lw=.84,size=1.66)
+ for x in [43,85,127]:divider(x,71.46,x,81.55,'#9AADB6',.49)
+ label(43,84.45,f'{atlas-mac[1]} pairs excluded',8,mut)
+ label(85,84.45,f'{mac[0]-depth[0]:,} cells excluded',8,mut)
+ label(127,84.45,f'{depth[1]-paired[1]} pairs ({depth[0]-paired[0]:,} cells) excluded',8,mut)
+ arr(22,80.35,22,92.15,c=blue,lw=.9,size=1.56)
+ arr(148,80.35,148,92.15,c=teal,lw=.9,size=1.56)
+ rect(1,93.05,52,15.05,'#EFF4F8')
+ rect(55,93.05,114,15.05,'#EDF5F4')
+ label(27,97.63,'Myeloid depth comparison (C)',8,slate,True)
+ label(27,103.43,'73 pairs from 9 studies',8,ink)
+ label(112,97.63,f'Tumour macrophage analysis (D) · {tumour[1]} patients',8,mint,True)
+ label(112,103.43,f'{tumour[0]:,} tumour macrophages analysed ({paired[0]-tumour[0]:,} from normal tissue excluded)',8,ink)
+ divider(1,delta+84,169,delta+84,GL,.65)
+
+def fig1():
+ new(1,170+delta)
+ cohort_flow()
+ figure1_estimates()
  finish()
+
 def fig2():
  new(2,197)
  header(1,4,'A','Two expression scores in the same 26,110 tumour macrophages')
@@ -148,6 +256,62 @@ def fig2():
    a.plot(delta,j+off,mk,ms=3.75,color=col,mew=0)
  a.axhline(8.5,lw=.6,c=line)
  point(a,8.82,val('hold18'),rust,'D',False,3.7);point(a,9.19,val('hold16'),teal,'D',False,3.7)
+ finish()
+
+def fig3():
+ from figure3 import PROGRAMS, ENDPOINTS, read_effects, swarm_positions
+ effects,summaries=read_effects(args.data/'source_rows.csv')
+ labels=['FOLR2-related','Inflammatory']
+ colors={'resident_associated':teal,'inflammatory':rust,'SPP1':rust}
+ def legend(x,y,marker,first,second,dx=31):
+  key(x,y,first,ink,marker,False,8)
+  key(x+dx,y,second,ink,marker,True,8)
+ def interval(panel,axis,y,p,ep,marker,opened,cohort=''):
+  values=summaries[panel,p,ep,cohort]
+  point(axis,y,values,colors[p],marker,opened)
+  return values
+
+ new(3,180)
+ F.set_dpi(288)
+ header(1,4,'A','Matched cells with high versus low scores',8.5)
+ txt(31,11.2,'Individual patients',8,mut,True)
+ txt(103,11.2,'Equal-study summaries',8,mut,True)
+ legend(104,4,'D','Six-gene HLA-II','DR')
+ lim=(-.4,.4)
+ ticks=[-.4,-.2,0,.2,.4]
+ names=[f'{z} ({len(effects[p])})' for z,p in zip(labels,PROGRAMS)]
+ left=grid(31,16,61,31,names,lim,ticks,'Six-gene HLA-II rank difference',8,True)
+ right=grid(103,16,61,31,['',''],lim,ticks,'Rank difference',8,True)
+ for j,p in enumerate(PROGRAMS):
+  vals=effects[p]
+  assert np.all((lim[0]<=vals)&(vals<=lim[1]))
+  left.scatter(vals,swarm_positions(left,vals,j),s=9.7,edgecolor='none',facecolor=colors[p],alpha=.74,zorder=3,lw=0)
+  for k,ep in enumerate(ENDPOINTS):
+   interval('A',right,j+(-.14,.14)[k],p,ep,'D',bool(k))
+
+ header(1,62,'B','Higher-SPP1 range (41 patients)',8.5)
+ header(87,62,'C','Additional Atlas studies (14 patients)',8.5)
+ for x in (5,91):legend(x,69,'o','Six-gene HLA-II','DR')
+ lim=(-.6,.6)
+ ticks=[-.6,-.4,-.2,0,.2,.4,.6]
+ b=grid(25,74,55,29,labels,lim,ticks,'Partial correlation',8,True)
+ c=grid(111,74,55,29,['SPP1',*labels],lim,ticks,'Partial correlation',8,True)
+ for panel,axis,scores,offset in [('B',b,PROGRAMS,.14),('C',c,('SPP1',*PROGRAMS),.16)]:
+  for j,p in enumerate(scores):
+   for k,ep in enumerate(ENDPOINTS):
+    interval(panel,axis,j+(-offset,offset)[k],p,ep,'o',bool(k))
+
+ header(1,118,'D','Fully adjusted associations in two reprocessed discovery cohorts',8.5)
+ legend(5,125,'s','GSE132465 (19 patients)','GSE200997 (6 patients)',47)
+ txt(143.6,125,'Partial ρ [95% CI]',8,mut,True,'center')
+ lab=[f'{z}, {ep}' for z in labels for ep in ('HLA-II','DR')]
+ d=grid(35,130,82,39,lab,lim,ticks,'Partial correlation',8,True)
+ for j,p in enumerate(PROGRAMS):
+  for k,ep in enumerate(('HLAII','DR')):
+   for h,cohort in enumerate(('GSE132465','GSE200997')):
+    y=j*2+k+(-.217,.217)[h]
+    v=interval('D',d,y,p,ep,'s',bool(h),cohort)
+    txt(143.6,130+(y+.5)*39/4,CI(v),8,ink,False,'center')
  finish()
 
 def fig4():
@@ -394,10 +558,20 @@ def figS8():
  txt(60,82.5,'Cells with detectable RNA (%)',7.05,mut,False,'right')
  finish()
 
+def source_figure(code):
+ # The original analysis and the archive reader share the same S1 and S4 panels.
+ root=Path(__file__).resolve().parents[1]
+ parent=str(root if (root/'src').is_dir() else root.parent)
+ if parent not in sys.path:sys.path.insert(0,parent)
+ from src.reporting.figures import archived_supplement
+ export(archived_supplement(code,args.data/'source_rows.csv',family),code)
 
-def fig3():
- from figure3 import draw_figure3
- draw_figure3(args.data/'source_rows.csv', dest, args.dpi, args.preview)
-
-for code in args.select:
- globals()['fig'+code]()
+for code in dict.fromkeys(args.select):
+ with mpl.rc_context():
+  if code in ('S1','S4'):
+   source_figure(code)
+  else:
+   if code=='3':
+    mpl.rcParams.update({'font.family':family,'font.size':8,'axes.labelsize':8,
+                         'xtick.labelsize':8,'ytick.labelsize':8,'legend.fontsize':8})
+   globals()['fig'+code]()

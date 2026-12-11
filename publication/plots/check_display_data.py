@@ -73,7 +73,24 @@ for row in csvz('rna/sensitivity.csv'):
   P[key]=[float(row[k]) for k in ('three','three_lo','three_hi')]
 assert math.isclose(P['score_original'][0],P[27][0],abs_tol=1e-12) and all(math.isclose(x,y,abs_tol=1e-12) for x,y in zip(P['score_original'],P[27]))
 assert 'score_strict' in P
-raw={'values':{str(k):v for k,v in P.items()},'study_rho':mat,'studies':go}
+# The numerator for each external series uses the low-monocyte gate.
+stages = ['paired_all_myeloid', 'paired_macrophages_before_depth',
+          'depth_filter_before_pair_requalification', 'eligible_pairs_after_depth',
+          'primary_tumor_only_measurements']
+cohort = csvz('results/cohort_flow_verified.csv')
+assert [r['stage'] for r in cohort] == stages
+flow = [[int(r[k]) for k in ('cells','patients','studies')] for r in cohort]
+assert flow[0][1:] == [D[3]['n_pairs'],D[3]['n_studies']]
+assert flow[3][1:] == flow[4][1:] == [51,9] and flow[4][0] == 26110
+external = {}
+for r in csvz('results/external_rna_flow.csv'):
+ if r['population']=='strict_monocyte_marker_low' and r['frame'] in ('primary','GEO'):
+  name = r['source']
+  assert name not in external
+  external[name] = f"{name}: {r['estimable']}/{r['source_patients']} evaluable"
+assert set(external)=={'GSE294300','GSE302903'}
+raw={'values':{str(k):v for k,v in P.items()},'study_rho':mat,'studies':go,
+     'flow':flow,'external':external}
 assert len(raw['values'])==len(P)
 (p/'figures/display_data.json').write_text(json.dumps(raw,allow_nan=False),encoding='utf-8')
 print('OK',len(P),'plot input groups,',len(go),'held-out studies and',len(mat),'study profiles')

@@ -64,7 +64,7 @@ Use Python 3.11 or later in the project environment. From the repository root ru
 
     python publication/check_release.py /path/to/CRC_macrophage_HLA-II_supporting_data.zip /path/to/new-output --figures
 
-This verifies the manifest and six pinned inputs, replays the seven summaries, checks numerical plotting inputs and both matched-pair calculations, and redraws Fig. 3A–D and Figs. S2, S3, S5, S6, S7 and S8 in `new-output/art`. Omit --figures for numerical checks alone. It combines the data and source files in new-output/analysis, restoring shared paths from publication/layout.json. Use that directory for the instructions below. The command can run without network access. It does not refit the cohorts. The original workflow is retained for provenance. Its historical workbook and panel numbers apply only to that workflow.
+This verifies the manifest and six pinned inputs, replays the seven summaries, checks numerical plotting inputs and both matched-pair calculations, and redraws Figs. 1–6 and S1–S8 in `new-output/art`. Omit --figures for numerical checks alone. It combines the data and source files in new-output/analysis, restoring shared paths from publication/layout.json. Use that directory for the instructions below. The command can run without network access. It does not refit the cohorts. The original workflow is retained for provenance. Its historical workbook and panel numbers apply only to that workflow.
 
 | Topic | In the analysis directory |
 |---|---|
@@ -76,7 +76,7 @@ This verifies the manifest and six pinned inputs, replays the seven summaries, c
 | Invasive front, ambient RNA and local exchange | workflow/companion/invasive_front/ and sensitivity/REPLAY.md |
 | CPTAC, PICC and tissue reconstruction | external_validation_followup/REPRODUCE.md |
 | Public spatial inputs and local matches | method/spatial_reproduction.md and method/figure5f.md |
-| Replotted panels, stable source keys and untouched original artwork | plots/README.md |
+| All main and supplementary figures, source keys and fonts | plots/README.md |
 
 Original microscopy remains with the authors of the source dataset. Reconstructed territories show a separate segmentation. CPTAC measurements are tissue-level. Public-source refits require separate downloads and the listed software versions.
 
