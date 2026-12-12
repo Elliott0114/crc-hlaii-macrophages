@@ -104,7 +104,7 @@ def set_type(t,k,f):
  if k=='S2' and t in f.axes[1].texts:newsize=7.5
  if k=='S3' and '\n' in value:newsize=7.45
  if k=='S6' and value in ('Six chains, all (20)','Adjusted (20)','≥20 cells (16)','SPP1, all (20)'):newsize=7.55
- if k=='6' and value in ('All myeloid (20)','MMR / regimen (20)','dMMR mono. (14)','Myeloid ≥20 (16)','Mono./mac. (20)','Mono./mac. ≥20 (10)'):newsize=7.65
+ if k=='6' and value in ('All myeloid (20)','MMR / regimen (20)','dMMR monotherapy (14)','Myeloid ≥20 (16)','Mono./mac. (20)','Mono./mac. ≥20 (10)'):newsize=7.65
  # Compensate for scaling of the standalone plots in the typeset supplement.
  if k in ('S1','S4'):newsize=size/.94846
  elif k.startswith('S'):newsize/=1.06928
@@ -390,7 +390,7 @@ def fig6():
  header(1,4,'A','Changes in whole-myeloid expression and radiographic shrinkage')
  a=grid(61,10,103,34,features,(-1,1),[-1,-.5,0,.5,1],'Correlation with shrinkage',7.25,True)
  series(a,seq(251,7),[rust,grey,blue,grey,grey,teal,grey])
- labels=['All myeloid (20)','MMR / regimen (20)','dMMR mono. (14)','Myeloid ≥20 (16)','Mono./mac. (20)','Mono./mac. ≥20 (10)']
+ labels=['All myeloid (20)','MMR / regimen (20)','dMMR monotherapy (14)','Myeloid ≥20 (16)','Mono./mac. (20)','Mono./mac. ≥20 (10)']
  for j in range(2):
   header(1+86*j,60,'BC'[j],['SPP1 change','Six-chain score change'][j],8.35)
   a=grid(32+86*j,66,47,28,labels,(-1,1),[-1,-.5,0,.5,1],'Correlation with shrinkage',6.85)
